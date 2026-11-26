@@ -1,0 +1,12 @@
+export { analyzeText } from "./core/detect.js";
+export { loadLexicon, compileLexicon, defaultLexiconPath } from "./core/lexicon.js";
+export { loadConfig } from "./config.js";
+export { Store, openStore } from "./storage/db.js";
+export { buildReport } from "./reports/build.js";
+export { renderMarkdown } from "./reports/markdown.js";
+export { renderHtml } from "./reports/html.js";
+export { renderLeaderboardCsv, renderItemsCsv } from "./reports/csv.js";
+export { scanTarget } from "./docs/scan.js";
+export { createMcpServer } from "./mcp/server.js";
+export { seedDatabase } from "./seed.js";
+export type { Analysis, FlaggedPhrase, Item, Category, Platform } from "./types.js";

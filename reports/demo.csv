@@ -1,0 +1,8 @@
+rank,author_name,author_id,platforms,messages,avg_score,flag_rate,flagged,load,top_phrase,top_phrase_count
+1,Dana Cho,U_DANA,slack|document,10,72.7,0.9000,9,727,align,3
+2,Lina Ortega,U_LINA,slack|document,8,51.1,0.8750,7,409,rightsizing,2
+3,Marcus Hale,U_MARCUS,slack|document,9,35.3,0.5556,5,318,close the loop,2
+4,Chris Adelman,U_CHRIS,slack,5,49.2,0.8000,4,246,10x,1
+5,Priya Shah,U_PRIYA,slack,6,23.7,0.5000,3,142,boil the ocean,1
+6,Samira Qureshi,T_SAMIRA,telegram,4,31.8,0.5000,2,127,boil the ocean,1
+7,Evan Brooks,U_EVAN,slack,5,6,0.0000,0,30,bandwidth,1

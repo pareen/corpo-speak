@@ -1,0 +1,163 @@
+import { App } from "@slack/bolt";
+import type { WebClient } from "@slack/web-api";
+import { runBotCommand } from "../bot-actions.js";
+import { loadConfig } from "../config.js";
+import { evaluateMessage } from "../pipeline.js";
+import { buildReport } from "../reports/build.js";
+import { formatChatReport } from "../format.js";
+import { weeklyDecision } from "../schedule.js";
+import { openStore } from "../storage/db.js";
+import { CorpoError, log } from "../util.js";
+
+const userNames = new Map<string, string>();
+const channelNames = new Map<string, string>();
+
+export function createSlackApp(tokens?: { botToken?: string; appToken?: string }): App {
+  const config = loadConfig();
+  const token = tokens?.botToken ?? config.slackBotToken;
+  const appToken = tokens?.appToken ?? config.slackAppToken;
+  if (!token || !appToken) {
+    throw new CorpoError(
+      "Slack needs SLACK_BOT_TOKEN (xoxb-…) and SLACK_APP_TOKEN (xapp-… with connections:write). Create the app from slack/manifest.yml, enable Socket Mode, and install it.",
+    );
+  }
+  const app = new App({ token, appToken, socketMode: true });
+  app.command("/corpo", async ({ command, ack, respond }) => {
+    await ack();
+    const store = openStore();
+    const text = await runBotCommand(
+      {
+        platform: "slack",
+        channelId: command.channel_id,
+        channelName: command.channel_name ? `#${command.channel_name}` : command.channel_id,
+        userId: command.user_id,
+        userName: command.user_name,
+        isDirect: command.channel_id.startsWith("D") || command.channel_name === "directmessage",
+        isAdmin: true,
+        text: command.text ?? "",
+      },
+      store,
+    );
+    await respond({ response_type: "ephemeral", text });
+  });
+  app.message(async ({ message, client }) => {
+    const incoming = readMessage(message);
+    if (!incoming) return;
+    const store = openStore();
+    const authorName = await lookupUser(client, incoming.user);
+    const channelName = await lookupChannel(client, incoming.channel);
+    const decision = await evaluateMessage(
+      {
+        platform: "slack",
+        channelId: incoming.channel,
+        channelName,
+        authorId: incoming.user,
+        authorName,
+        text: incoming.text,
+        timestamp: slackTime(incoming.ts),
+        sourceRef: `${incoming.channel}:${incoming.ts}`,
+      },
+      store,
+    );
+    if (!decision.react) return;
+    try {
+      await client.reactions.add({
+        channel: incoming.channel,
+        timestamp: incoming.ts,
+        name: loadConfig().slackReaction,
+      });
+    } catch (error) {
+      const detail = error instanceof Error ? error.message : String(error);
+      if (!detail.includes("already_reacted")) log(`Slack reaction failed: ${detail}`);
+    }
+  });
+  app.error(async (error) => {
+    log(`Slack error: ${error.message}`);
+  });
+  return app;
+}
+
+export async function startSlack(): Promise<void> {
+  const app = createSlackApp();
+  await app.start();
+  log("Slack bot connected with Socket Mode.");
+  const timer = setInterval(() => {
+    void postWeekly(app.client).catch((error: unknown) => {
+      log(`Weekly Slack report failed: ${error instanceof Error ? error.message : String(error)}`);
+    });
+  }, 60_000);
+  timer.unref();
+  await postWeekly(app.client);
+}
+
+async function postWeekly(client: WebClient): Promise<void> {
+  const config = loadConfig();
+  if (!config.slackWeeklyChannel) return;
+  const store = openStore();
+  const decision = weeklyDecision(new Date(), store.getMeta("slack_weekly_last"), {
+    weekday: config.slackWeeklyWeekday,
+    hour: config.slackWeeklyHour,
+    timeZone: config.slackTimeZone,
+  });
+  if (!decision.due || !decision.weekKey) return;
+  const now = Date.now();
+  const items = store.listItems({ platform: "slack", from: now - 7 * 24 * 60 * 60 * 1000, to: now });
+  const report = buildReport(items, {
+    threshold: config.threshold,
+    filter: { platform: "slack", from: now - 7 * 24 * 60 * 60 * 1000, to: now },
+  });
+  report.filterLabel = "slack · last 7 days";
+  await client.chat.postMessage({
+    channel: config.slackWeeklyChannel,
+    text: formatChatReport(report),
+  });
+  store.setMeta("slack_weekly_last", decision.weekKey);
+  log(`Posted the weekly Slack report (${decision.weekKey}).`);
+}
+
+interface SlackMessageBits {
+  text: string;
+  user: string;
+  channel: string;
+  ts: string;
+}
+
+function readMessage(message: unknown): SlackMessageBits | null {
+  if (!message || typeof message !== "object") return null;
+  const value = message as Record<string, unknown>;
+  if (typeof value.subtype === "string" || typeof value.bot_id === "string") return null;
+  if (typeof value.text !== "string" || !value.text.trim()) return null;
+  if (typeof value.user !== "string" || typeof value.channel !== "string" || typeof value.ts !== "string") return null;
+  return { text: value.text, user: value.user, channel: value.channel, ts: value.ts };
+}
+
+async function lookupUser(client: WebClient, userId: string): Promise<string> {
+  const cached = userNames.get(userId);
+  if (cached) return cached;
+  try {
+    const info = await client.users.info({ user: userId });
+    const name = info.user?.profile?.real_name || info.user?.real_name || info.user?.name || userId;
+    userNames.set(userId, name);
+    return name;
+  } catch {
+    return userId;
+  }
+}
+
+async function lookupChannel(client: WebClient, channelId: string): Promise<string> {
+  const cached = channelNames.get(channelId);
+  if (cached) return cached;
+  try {
+    const info = await client.conversations.info({ channel: channelId });
+    const name = info.channel?.name ? `#${info.channel.name}` : channelId;
+    channelNames.set(channelId, name);
+    return name;
+  } catch {
+    return channelId;
+  }
+}
+
+function slackTime(ts: string): number {
+  const seconds = Number(ts);
+  return Number.isFinite(seconds) ? Math.round(seconds * 1000) : Date.now();
+}

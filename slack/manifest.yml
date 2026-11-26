@@ -1,0 +1,43 @@
+display_information:
+  name: Corpo Speak Detector
+  description: Scores corporate jargon, tracks who uses it, and can react when a channel opts in.
+  background_color: "#1a1714"
+features:
+  bot_user:
+    display_name: Corpo Speak
+    always_online: true
+  slash_commands:
+    - command: /corpo
+      description: Check text, show a report, or opt in or out
+      usage_hint: "check <text> | report [channel] [period] | enable | disable | optout | optin | threshold <n>"
+      should_escape: false
+oauth_config:
+  scopes:
+    bot:
+      # Read messages in conversations the bot has been added to.
+      - channels:history
+      - groups:history
+      - im:history
+      - mpim:history
+      # Resolve display names and channel names for reports.
+      - users:read
+      - channels:read
+      - groups:read
+      - mpim:read
+      - im:read
+      # Post the optional weekly digest. Slash-command replies do not need this.
+      - chat:write
+      # Emoji reaction on flagged messages. Still opt-in per channel.
+      - reactions:write
+      # /corpo
+      - commands
+settings:
+  event_subscriptions:
+    bot_events:
+      - message.channels
+      - message.groups
+      - message.im
+      - message.mpim
+  org_deploy_enabled: false
+  socket_mode_enabled: true
+  token_rotation_enabled: false

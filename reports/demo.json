@@ -1,0 +1,1655 @@
+{
+  "generatedAt": "2026-11-26T08:49:57.799Z",
+  "filter": {},
+  "filterLabel": "all platforms · all time",
+  "threshold": 40,
+  "totals": {
+    "messages": 47,
+    "flagged": 30,
+    "flagRate": 0.6382978723404256,
+    "avgScore": 42.53191489361702,
+    "people": 7,
+    "load": 1999
+  },
+  "people": [
+    {
+      "authorId": "U_DANA",
+      "authorName": "Dana Cho",
+      "platforms": [
+        "slack",
+        "document"
+      ],
+      "channels": [
+        "#leadership",
+        "Q3 Strategy Memo"
+      ],
+      "count": 10,
+      "flagged": 9,
+      "flagRate": 0.9,
+      "avgScore": 72.7,
+      "load": 727,
+      "topPhrases": [
+        {
+          "phrase": "align",
+          "category": "buzzword",
+          "count": 3
+        },
+        {
+          "phrase": "leverage",
+          "category": "buzzword",
+          "count": 3
+        },
+        {
+          "phrase": "circle back",
+          "category": "meeting_speak",
+          "count": 2
+        },
+        {
+          "phrase": "going forward",
+          "category": "meeting_speak",
+          "count": 2
+        },
+        {
+          "phrase": "learnings",
+          "category": "buzzword",
+          "count": 2
+        }
+      ],
+      "worst": [
+        {
+          "text": "Let's circle back and leverage our synergies to move the needle.",
+          "translation": "Let's talk again later and use our teamwork to make a real difference.",
+          "score": 97,
+          "phrases": [
+            {
+              "phrase": "circle back",
+              "canonical": "circle back",
+              "category": "meeting_speak",
+              "start": 6,
+              "end": 17,
+              "weight": 26,
+              "plain": "talk again later"
+            },
+            {
+              "phrase": "leverage",
+              "canonical": "leverage",
+              "category": "buzzword",
+              "start": 22,
+              "end": 30,
+              "weight": 20,
+              "plain": "use"
+            },
+            {
+              "phrase": "synergies",
+              "canonical": "synergy",
+              "category": "buzzword",
+              "start": 35,
+              "end": 44,
+              "weight": 24,
+              "plain": "teamwork"
+            },
+            {
+              "phrase": "move the needle",
+              "canonical": "move the needle",
+              "category": "buzzword",
+              "start": 48,
+              "end": 63,
+              "weight": 24,
+              "plain": "make a real difference"
+            }
+          ],
+          "authorName": "Dana Cho",
+          "authorId": "U_DANA",
+          "platform": "slack",
+          "channelName": "#leadership",
+          "timestamp": 1795537200000
+        },
+        {
+          "text": "Let's circle back and take this offline so we can do a deep dive on the low-hanging fruit.",
+          "translation": "Let's talk again later and discuss it separately so we can do a detailed look at the easy wins.",
+          "score": 91,
+          "phrases": [
+            {
+              "phrase": "circle back",
+              "canonical": "circle back",
+              "category": "meeting_speak",
+              "start": 6,
+              "end": 17,
+              "weight": 26,
+              "plain": "talk again later"
+            },
+            {
+              "phrase": "take this offline",
+              "canonical": "take this offline",
+              "category": "meeting_speak",
+              "start": 22,
+              "end": 39,
+              "weight": 24,
+              "plain": "discuss it separately"
+            },
+            {
+              "phrase": "deep dive on",
+              "canonical": "deep dive",
+              "category": "meeting_speak",
+              "start": 55,
+              "end": 67,
+              "weight": 18,
+              "plain": "detailed look at"
+            },
+            {
+              "phrase": "low-hanging fruit",
+              "canonical": "low-hanging fruit",
+              "category": "buzzword",
+              "start": 72,
+              "end": 89,
+              "weight": 22,
+              "plain": "easy wins"
+            }
+          ],
+          "authorName": "Dana Cho",
+          "authorId": "U_DANA",
+          "platform": "slack",
+          "channelName": "#leadership",
+          "timestamp": 1793112000000
+        },
+        {
+          "text": "Per my last email, we should double-click on the paradigm shift and find bandwidth.",
+          "translation": "As I already wrote, we should look closer at the fundamental change and find time.",
+          "score": 90,
+          "phrases": [
+            {
+              "phrase": "Per my last email",
+              "canonical": "per my last email",
+              "category": "passive_deflection",
+              "start": 0,
+              "end": 17,
+              "weight": 24,
+              "plain": "as I already wrote"
+            },
+            {
+              "phrase": "double-click on",
+              "canonical": "double click",
+              "category": "meeting_speak",
+              "start": 29,
+              "end": 44,
+              "weight": 18,
+              "plain": "look closer at"
+            },
+            {
+              "phrase": "paradigm shift",
+              "canonical": "paradigm",
+              "category": "buzzword",
+              "start": 49,
+              "end": 63,
+              "weight": 18,
+              "plain": "fundamental change"
+            },
+            {
+              "phrase": "bandwidth",
+              "canonical": "bandwidth",
+              "category": "buzzword",
+              "start": 73,
+              "end": 82,
+              "weight": 16,
+              "plain": "time"
+            }
+          ],
+          "authorName": "Dana Cho",
+          "authorId": "U_DANA",
+          "platform": "slack",
+          "channelName": "#leadership",
+          "timestamp": 1794333900000
+        }
+      ],
+      "trend": [
+        {
+          "bucket": "Oct 12",
+          "start": 1791763200000,
+          "avgScore": 72,
+          "count": 1,
+          "flagged": 1
+        },
+        {
+          "bucket": "Oct 19",
+          "start": 1792368000000,
+          "avgScore": 66,
+          "count": 1,
+          "flagged": 1
+        },
+        {
+          "bucket": "Oct 26",
+          "start": 1792972800000,
+          "avgScore": 91,
+          "count": 1,
+          "flagged": 1
+        },
+        {
+          "bucket": "Nov 2",
+          "start": 1793577600000,
+          "avgScore": 60.75,
+          "count": 4,
+          "flagged": 3
+        },
+        {
+          "bucket": "Nov 9",
+          "start": 1794182400000,
+          "avgScore": 90,
+          "count": 1,
+          "flagged": 1
+        },
+        {
+          "bucket": "Nov 16",
+          "start": 1794787200000,
+          "avgScore": 68,
+          "count": 1,
+          "flagged": 1
+        },
+        {
+          "bucket": "Nov 23",
+          "start": 1795392000000,
+          "avgScore": 97,
+          "count": 1,
+          "flagged": 1
+        }
+      ]
+    },
+    {
+      "authorId": "U_LINA",
+      "authorName": "Lina Ortega",
+      "platforms": [
+        "slack",
+        "document"
+      ],
+      "channels": [
+        "#leadership",
+        "Hiring plan"
+      ],
+      "count": 8,
+      "flagged": 7,
+      "flagRate": 0.875,
+      "avgScore": 51.125,
+      "load": 409,
+      "topPhrases": [
+        {
+          "phrase": "rightsizing",
+          "category": "euphemism",
+          "count": 2
+        },
+        {
+          "phrase": "career transition",
+          "category": "euphemism",
+          "count": 1
+        },
+        {
+          "phrase": "headwinds",
+          "category": "euphemism",
+          "count": 1
+        },
+        {
+          "phrase": "it was decided",
+          "category": "passive_deflection",
+          "count": 1
+        },
+        {
+          "phrase": "lessons were learned",
+          "category": "passive_deflection",
+          "count": 1
+        }
+      ],
+      "worst": [
+        {
+          "text": "Mistakes were made during the rollout, and lessons were learned.",
+          "translation": "We made mistakes during the rollout, and we should have known better.",
+          "score": 75,
+          "phrases": [
+            {
+              "phrase": "Mistakes were made",
+              "canonical": "mistakes were made",
+              "category": "passive_deflection",
+              "start": 0,
+              "end": 18,
+              "weight": 24,
+              "plain": "we made mistakes"
+            },
+            {
+              "phrase": "lessons were learned",
+              "canonical": "lessons were learned",
+              "category": "passive_deflection",
+              "start": 43,
+              "end": 63,
+              "weight": 18,
+              "plain": "we should have known better"
+            }
+          ],
+          "authorName": "Lina Ortega",
+          "authorId": "U_LINA",
+          "platform": "slack",
+          "channelName": "#leadership",
+          "timestamp": 1792765200000
+        },
+        {
+          "text": "Thanks for your patience as steps are being taken on the payroll miss.",
+          "translation": "This is late as someone is doing something on the payroll miss.",
+          "score": 63,
+          "phrases": [
+            {
+              "phrase": "Thanks for your patience",
+              "canonical": "thanks for your patience",
+              "category": "passive_deflection",
+              "start": 0,
+              "end": 24,
+              "weight": 12,
+              "plain": "this is late"
+            },
+            {
+              "phrase": "steps are being taken",
+              "canonical": "steps are being taken",
+              "category": "passive_deflection",
+              "start": 28,
+              "end": 49,
+              "weight": 14,
+              "plain": "someone is doing something"
+            }
+          ],
+          "authorName": "Lina Ortega",
+          "authorId": "U_LINA",
+          "platform": "slack",
+          "channelName": "#leadership",
+          "timestamp": 1795513800000
+        },
+        {
+          "text": "Alex is on a career transition after a mutual separation.",
+          "translation": "Alex is on a job loss after a a forced exit.",
+          "score": 61,
+          "phrases": [
+            {
+              "phrase": "career transition",
+              "canonical": "career transition",
+              "category": "euphemism",
+              "start": 13,
+              "end": 30,
+              "weight": 16,
+              "plain": "job loss"
+            },
+            {
+              "phrase": "mutual separation",
+              "canonical": "mutual separation",
+              "category": "euphemism",
+              "start": 39,
+              "end": 56,
+              "weight": 22,
+              "plain": "a forced exit"
+            }
+          ],
+          "authorName": "Lina Ortega",
+          "authorId": "U_LINA",
+          "platform": "slack",
+          "channelName": "#leadership",
+          "timestamp": 1793635200000
+        }
+      ],
+      "trend": [
+        {
+          "bucket": "Oct 12",
+          "start": 1791763200000,
+          "avgScore": 51,
+          "count": 1,
+          "flagged": 1
+        },
+        {
+          "bucket": "Oct 19",
+          "start": 1792368000000,
+          "avgScore": 75,
+          "count": 1,
+          "flagged": 1
+        },
+        {
+          "bucket": "Oct 26",
+          "start": 1792972800000,
+          "avgScore": 0,
+          "count": 0,
+          "flagged": 0
+        },
+        {
+          "bucket": "Nov 2",
+          "start": 1793577600000,
+          "avgScore": 61,
+          "count": 1,
+          "flagged": 1
+        },
+        {
+          "bucket": "Nov 9",
+          "start": 1794182400000,
+          "avgScore": 47,
+          "count": 1,
+          "flagged": 1
+        },
+        {
+          "bucket": "Nov 16",
+          "start": 1794787200000,
+          "avgScore": 37.333333333333336,
+          "count": 3,
+          "flagged": 2
+        },
+        {
+          "bucket": "Nov 23",
+          "start": 1795392000000,
+          "avgScore": 63,
+          "count": 1,
+          "flagged": 1
+        }
+      ]
+    },
+    {
+      "authorId": "U_MARCUS",
+      "authorName": "Marcus Hale",
+      "platforms": [
+        "slack",
+        "document"
+      ],
+      "channels": [
+        "#product",
+        "All-hands script"
+      ],
+      "count": 9,
+      "flagged": 5,
+      "flagRate": 0.5555555555555556,
+      "avgScore": 35.333333333333336,
+      "load": 318,
+      "topPhrases": [
+        {
+          "phrase": "close the loop",
+          "category": "meeting_speak",
+          "count": 2
+        },
+        {
+          "phrase": "action item",
+          "category": "meeting_speak",
+          "count": 1
+        },
+        {
+          "phrase": "cadence",
+          "category": "meeting_speak",
+          "count": 1
+        },
+        {
+          "phrase": "circle back",
+          "category": "meeting_speak",
+          "count": 1
+        },
+        {
+          "phrase": "deliverable",
+          "category": "buzzword",
+          "count": 1
+        }
+      ],
+      "worst": [
+        {
+          "text": "We'll circle back on hiring after we close the loop with finance.",
+          "translation": "We'll return to hiring after we finish the follow-up with finance.",
+          "score": 69,
+          "phrases": [
+            {
+              "phrase": "circle back on",
+              "canonical": "circle back",
+              "category": "meeting_speak",
+              "start": 6,
+              "end": 20,
+              "weight": 26,
+              "plain": "return to"
+            },
+            {
+              "phrase": "close the loop",
+              "canonical": "close the loop",
+              "category": "meeting_speak",
+              "start": 37,
+              "end": 51,
+              "weight": 16,
+              "plain": "finish the follow-up"
+            }
+          ],
+          "authorName": "Marcus Hale",
+          "authorId": "U_MARCUS",
+          "platform": "document",
+          "channelName": "All-hands script",
+          "timestamp": 1794384300000
+        },
+        {
+          "text": "Let's put a pin in it and move pricing to the parking lot.",
+          "translation": "Let's pause this and move pricing to the later list.",
+          "score": 67,
+          "phrases": [
+            {
+              "phrase": "put a pin in it",
+              "canonical": "put a pin in it",
+              "category": "meeting_speak",
+              "start": 6,
+              "end": 21,
+              "weight": 20,
+              "plain": "pause this"
+            },
+            {
+              "phrase": "parking lot",
+              "canonical": "parking lot",
+              "category": "meeting_speak",
+              "start": 46,
+              "end": 57,
+              "weight": 16,
+              "plain": "later list"
+            }
+          ],
+          "authorName": "Marcus Hale",
+          "authorId": "U_MARCUS",
+          "platform": "slack",
+          "channelName": "#product",
+          "timestamp": 1792602000000
+        },
+        {
+          "text": "Can we sync up tomorrow and close the loop on the action items?",
+          "translation": "Can we meet briefly tomorrow and finish the follow-up on the tasks?",
+          "score": 66,
+          "phrases": [
+            {
+              "phrase": "sync up",
+              "canonical": "sync",
+              "category": "meeting_speak",
+              "start": 7,
+              "end": 14,
+              "weight": 14,
+              "plain": "meet briefly"
+            },
+            {
+              "phrase": "close the loop",
+              "canonical": "close the loop",
+              "category": "meeting_speak",
+              "start": 28,
+              "end": 42,
+              "weight": 16,
+              "plain": "finish the follow-up"
+            },
+            {
+              "phrase": "action items",
+              "canonical": "action item",
+              "category": "meeting_speak",
+              "start": 50,
+              "end": 62,
+              "weight": 8,
+              "plain": "tasks"
+            }
+          ],
+          "authorName": "Marcus Hale",
+          "authorId": "U_MARCUS",
+          "platform": "slack",
+          "channelName": "#product",
+          "timestamp": 1792056600000
+        }
+      ],
+      "trend": [
+        {
+          "bucket": "Oct 12",
+          "start": 1791763200000,
+          "avgScore": 33,
+          "count": 2,
+          "flagged": 1
+        },
+        {
+          "bucket": "Oct 19",
+          "start": 1792368000000,
+          "avgScore": 67,
+          "count": 1,
+          "flagged": 1
+        },
+        {
+          "bucket": "Oct 26",
+          "start": 1792972800000,
+          "avgScore": 65,
+          "count": 1,
+          "flagged": 1
+        },
+        {
+          "bucket": "Nov 2",
+          "start": 1793577600000,
+          "avgScore": 0,
+          "count": 1,
+          "flagged": 0
+        },
+        {
+          "bucket": "Nov 9",
+          "start": 1794182400000,
+          "avgScore": 40,
+          "count": 3,
+          "flagged": 2
+        },
+        {
+          "bucket": "Nov 16",
+          "start": 1794787200000,
+          "avgScore": 0,
+          "count": 0,
+          "flagged": 0
+        },
+        {
+          "bucket": "Nov 23",
+          "start": 1795392000000,
+          "avgScore": 0,
+          "count": 1,
+          "flagged": 0
+        }
+      ]
+    },
+    {
+      "authorId": "U_CHRIS",
+      "authorName": "Chris Adelman",
+      "platforms": [
+        "slack"
+      ],
+      "channels": [
+        "#sales"
+      ],
+      "count": 5,
+      "flagged": 4,
+      "flagRate": 0.8,
+      "avgScore": 49.2,
+      "load": 246,
+      "topPhrases": [
+        {
+          "phrase": "10x",
+          "category": "buzzword",
+          "count": 1
+        },
+        {
+          "phrase": "best-in-class",
+          "category": "buzzword",
+          "count": 1
+        },
+        {
+          "phrase": "game changer",
+          "category": "buzzword",
+          "count": 1
+        },
+        {
+          "phrase": "leverage",
+          "category": "buzzword",
+          "count": 1
+        },
+        {
+          "phrase": "mindshare",
+          "category": "buzzword",
+          "count": 1
+        }
+      ],
+      "worst": [
+        {
+          "text": "This is a best-in-class, world-class, truly transformative platform.",
+          "translation": "This is a excellent, excellent, significant platform.",
+          "score": 66,
+          "phrases": [
+            {
+              "phrase": "best-in-class",
+              "canonical": "best-in-class",
+              "category": "buzzword",
+              "start": 10,
+              "end": 23,
+              "weight": 16,
+              "plain": "excellent"
+            },
+            {
+              "phrase": "world-class",
+              "canonical": "world-class",
+              "category": "empty_intensifier",
+              "start": 25,
+              "end": 36,
+              "weight": 12,
+              "plain": "excellent"
+            },
+            {
+              "phrase": "truly transformative",
+              "canonical": "truly transformative",
+              "category": "empty_intensifier",
+              "start": 38,
+              "end": 58,
+              "weight": 14,
+              "plain": "significant"
+            }
+          ],
+          "authorName": "Chris Adelman",
+          "authorId": "U_CHRIS",
+          "platform": "slack",
+          "channelName": "#sales",
+          "timestamp": 1793121900000
+        },
+        {
+          "text": "Let's run it up the flagpole and get mindshare with the buyer.",
+          "translation": "Let's ask leadership and get attention with the buyer.",
+          "score": 63,
+          "phrases": [
+            {
+              "phrase": "run it up the flagpole",
+              "canonical": "run it up the flagpole",
+              "category": "meeting_speak",
+              "start": 6,
+              "end": 28,
+              "weight": 20,
+              "plain": "ask leadership"
+            },
+            {
+              "phrase": "mindshare",
+              "canonical": "mindshare",
+              "category": "buzzword",
+              "start": 37,
+              "end": 46,
+              "weight": 14,
+              "plain": "attention"
+            }
+          ],
+          "authorName": "Chris Adelman",
+          "authorId": "U_CHRIS",
+          "platform": "slack",
+          "channelName": "#sales",
+          "timestamp": 1794311700000
+        },
+        {
+          "text": "Our secret sauce is a game changer that will 10x pipeline.",
+          "translation": "Our special advantage is a important change that will greatly improve pipeline.",
+          "score": 61,
+          "phrases": [
+            {
+              "phrase": "secret sauce",
+              "canonical": "secret sauce",
+              "category": "buzzword",
+              "start": 4,
+              "end": 16,
+              "weight": 14,
+              "plain": "special advantage"
+            },
+            {
+              "phrase": "game changer",
+              "canonical": "game changer",
+              "category": "buzzword",
+              "start": 22,
+              "end": 34,
+              "weight": 12,
+              "plain": "important change"
+            },
+            {
+              "phrase": "10x",
+              "canonical": "10x",
+              "category": "buzzword",
+              "start": 45,
+              "end": 48,
+              "weight": 12,
+              "plain": "greatly improve"
+            }
+          ],
+          "authorName": "Chris Adelman",
+          "authorId": "U_CHRIS",
+          "platform": "slack",
+          "channelName": "#sales",
+          "timestamp": 1793720100000
+        }
+      ],
+      "trend": [
+        {
+          "bucket": "Oct 19",
+          "start": 1792368000000,
+          "avgScore": 0,
+          "count": 1,
+          "flagged": 0
+        },
+        {
+          "bucket": "Oct 26",
+          "start": 1792972800000,
+          "avgScore": 66,
+          "count": 1,
+          "flagged": 1
+        },
+        {
+          "bucket": "Nov 2",
+          "start": 1793577600000,
+          "avgScore": 61,
+          "count": 1,
+          "flagged": 1
+        },
+        {
+          "bucket": "Nov 9",
+          "start": 1794182400000,
+          "avgScore": 63,
+          "count": 1,
+          "flagged": 1
+        },
+        {
+          "bucket": "Nov 16",
+          "start": 1794787200000,
+          "avgScore": 56,
+          "count": 1,
+          "flagged": 1
+        }
+      ]
+    },
+    {
+      "authorId": "U_PRIYA",
+      "authorName": "Priya Shah",
+      "platforms": [
+        "slack"
+      ],
+      "channels": [
+        "#product"
+      ],
+      "count": 6,
+      "flagged": 3,
+      "flagRate": 0.5,
+      "avgScore": 23.666666666666668,
+      "load": 142,
+      "topPhrases": [
+        {
+          "phrase": "boil the ocean",
+          "category": "meeting_speak",
+          "count": 1
+        },
+        {
+          "phrase": "ecosystem",
+          "category": "buzzword",
+          "count": 1
+        },
+        {
+          "phrase": "holistic",
+          "category": "buzzword",
+          "count": 1
+        },
+        {
+          "phrase": "ideation",
+          "category": "buzzword",
+          "count": 1
+        },
+        {
+          "phrase": "single source of truth",
+          "category": "buzzword",
+          "count": 1
+        }
+      ],
+      "worst": [
+        {
+          "text": "I want to ideate on a more holistic ecosystem story for the launch.",
+          "translation": "I want to brainstorm on a more complete system story for the launch.",
+          "score": 50,
+          "phrases": [
+            {
+              "phrase": "ideate",
+              "canonical": "ideation",
+              "category": "buzzword",
+              "start": 10,
+              "end": 16,
+              "weight": 16,
+              "plain": "brainstorm"
+            },
+            {
+              "phrase": "holistic",
+              "canonical": "holistic",
+              "category": "buzzword",
+              "start": 27,
+              "end": 35,
+              "weight": 12,
+              "plain": "complete"
+            },
+            {
+              "phrase": "ecosystem",
+              "canonical": "ecosystem",
+              "category": "buzzword",
+              "start": 36,
+              "end": 45,
+              "weight": 12,
+              "plain": "system"
+            }
+          ],
+          "authorName": "Priya Shah",
+          "authorId": "U_PRIYA",
+          "platform": "slack",
+          "channelName": "#product",
+          "timestamp": 1792684200000
+        },
+        {
+          "text": "Can we unpack the single source of truth for plan limits?",
+          "translation": "Can we unpack the one canonical record for plan limits?",
+          "score": 46,
+          "phrases": [
+            {
+              "phrase": "single source of truth",
+              "canonical": "single source of truth",
+              "category": "buzzword",
+              "start": 18,
+              "end": 40,
+              "weight": 16,
+              "plain": "one canonical record"
+            }
+          ],
+          "authorName": "Priya Shah",
+          "authorId": "U_PRIYA",
+          "platform": "slack",
+          "channelName": "#product",
+          "timestamp": 1794586500000
+        },
+        {
+          "text": "Let's not boil the ocean. The useful change is the invite email, not a new platform.",
+          "translation": "Let's not try to do everything at once. The useful change is the invite email, not a new platform.",
+          "score": 46,
+          "phrases": [
+            {
+              "phrase": "boil the ocean",
+              "canonical": "boil the ocean",
+              "category": "meeting_speak",
+              "start": 10,
+              "end": 24,
+              "weight": 22,
+              "plain": "try to do everything at once"
+            }
+          ],
+          "authorName": "Priya Shah",
+          "authorId": "U_PRIYA",
+          "platform": "slack",
+          "channelName": "#product",
+          "timestamp": 1793973900000
+        }
+      ],
+      "trend": [
+        {
+          "bucket": "Oct 12",
+          "start": 1791763200000,
+          "avgScore": 0,
+          "count": 1,
+          "flagged": 0
+        },
+        {
+          "bucket": "Oct 19",
+          "start": 1792368000000,
+          "avgScore": 50,
+          "count": 1,
+          "flagged": 1
+        },
+        {
+          "bucket": "Oct 26",
+          "start": 1792972800000,
+          "avgScore": 0,
+          "count": 1,
+          "flagged": 0
+        },
+        {
+          "bucket": "Nov 2",
+          "start": 1793577600000,
+          "avgScore": 46,
+          "count": 1,
+          "flagged": 1
+        },
+        {
+          "bucket": "Nov 9",
+          "start": 1794182400000,
+          "avgScore": 46,
+          "count": 1,
+          "flagged": 1
+        },
+        {
+          "bucket": "Nov 16",
+          "start": 1794787200000,
+          "avgScore": 0,
+          "count": 1,
+          "flagged": 0
+        }
+      ]
+    },
+    {
+      "authorId": "T_SAMIRA",
+      "authorName": "Samira Qureshi",
+      "platforms": [
+        "telegram"
+      ],
+      "channels": [
+        "Design Guild"
+      ],
+      "count": 4,
+      "flagged": 2,
+      "flagRate": 0.5,
+      "avgScore": 31.75,
+      "load": 127,
+      "topPhrases": [
+        {
+          "phrase": "boil the ocean",
+          "category": "meeting_speak",
+          "count": 1
+        },
+        {
+          "phrase": "circle back",
+          "category": "meeting_speak",
+          "count": 1
+        },
+        {
+          "phrase": "take this offline",
+          "category": "meeting_speak",
+          "count": 1
+        }
+      ],
+      "worst": [
+        {
+          "text": "Let's take this offline. I don't want to boil the ocean in the group chat.",
+          "translation": "Let's discuss it separately. I don't want to try to do everything at once in the group chat.",
+          "score": 67,
+          "phrases": [
+            {
+              "phrase": "take this offline",
+              "canonical": "take this offline",
+              "category": "meeting_speak",
+              "start": 6,
+              "end": 23,
+              "weight": 24,
+              "plain": "discuss it separately"
+            },
+            {
+              "phrase": "boil the ocean",
+              "canonical": "boil the ocean",
+              "category": "meeting_speak",
+              "start": 41,
+              "end": 55,
+              "weight": 22,
+              "plain": "try to do everything at once"
+            }
+          ],
+          "authorName": "Samira Qureshi",
+          "authorId": "T_SAMIRA",
+          "platform": "telegram",
+          "channelName": "Design Guild",
+          "timestamp": 1795111200000
+        },
+        {
+          "text": "Can we circle back on the logo after critique?",
+          "translation": "Can we return to the logo after critique?",
+          "score": 60,
+          "phrases": [
+            {
+              "phrase": "circle back on",
+              "canonical": "circle back",
+              "category": "meeting_speak",
+              "start": 7,
+              "end": 21,
+              "weight": 26,
+              "plain": "return to"
+            }
+          ],
+          "authorName": "Samira Qureshi",
+          "authorId": "T_SAMIRA",
+          "platform": "telegram",
+          "channelName": "Design Guild",
+          "timestamp": 1793905500000
+        },
+        {
+          "text": "The hero line is vague. I rewrote it to say what the product does.",
+          "translation": "The hero line is vague. I rewrote it to say what the product does.",
+          "score": 0,
+          "phrases": [],
+          "authorName": "Samira Qureshi",
+          "authorId": "T_SAMIRA",
+          "platform": "telegram",
+          "channelName": "Design Guild",
+          "timestamp": 1794514500000
+        }
+      ],
+      "trend": [
+        {
+          "bucket": "Oct 19",
+          "start": 1792368000000,
+          "avgScore": 0,
+          "count": 1,
+          "flagged": 0
+        },
+        {
+          "bucket": "Oct 26",
+          "start": 1792972800000,
+          "avgScore": 0,
+          "count": 0,
+          "flagged": 0
+        },
+        {
+          "bucket": "Nov 2",
+          "start": 1793577600000,
+          "avgScore": 60,
+          "count": 1,
+          "flagged": 1
+        },
+        {
+          "bucket": "Nov 9",
+          "start": 1794182400000,
+          "avgScore": 0,
+          "count": 1,
+          "flagged": 0
+        },
+        {
+          "bucket": "Nov 16",
+          "start": 1794787200000,
+          "avgScore": 67,
+          "count": 1,
+          "flagged": 1
+        }
+      ]
+    },
+    {
+      "authorId": "U_EVAN",
+      "authorName": "Evan Brooks",
+      "platforms": [
+        "slack"
+      ],
+      "channels": [
+        "#product"
+      ],
+      "count": 5,
+      "flagged": 0,
+      "flagRate": 0,
+      "avgScore": 6,
+      "load": 30,
+      "topPhrases": [
+        {
+          "phrase": "bandwidth",
+          "category": "buzzword",
+          "count": 1
+        }
+      ],
+      "worst": [
+        {
+          "text": "I can look on Thursday. I don't have the bandwidth before then.",
+          "translation": "I can look on Thursday. I don't have the time before then.",
+          "score": 30,
+          "phrases": [
+            {
+              "phrase": "bandwidth",
+              "canonical": "bandwidth",
+              "category": "buzzword",
+              "start": 41,
+              "end": 50,
+              "weight": 16,
+              "plain": "time"
+            }
+          ],
+          "authorName": "Evan Brooks",
+          "authorId": "U_EVAN",
+          "platform": "slack",
+          "channelName": "#product",
+          "timestamp": 1793958000000
+        },
+        {
+          "text": "I don't have a strong opinion on the banner color.",
+          "translation": "I don't have a strong opinion on the banner color.",
+          "score": 0,
+          "phrases": [],
+          "authorName": "Evan Brooks",
+          "authorId": "U_EVAN",
+          "platform": "slack",
+          "channelName": "#product",
+          "timestamp": 1795014300000
+        },
+        {
+          "text": "Latency p95 went from 420ms to 180ms after the index.",
+          "translation": "Latency p95 went from 420ms to 180ms after the index.",
+          "score": 0,
+          "phrases": [],
+          "authorName": "Evan Brooks",
+          "authorId": "U_EVAN",
+          "platform": "slack",
+          "channelName": "#product",
+          "timestamp": 1793215800000
+        }
+      ],
+      "trend": [
+        {
+          "bucket": "Oct 12",
+          "start": 1791763200000,
+          "avgScore": 0,
+          "count": 1,
+          "flagged": 0
+        },
+        {
+          "bucket": "Oct 19",
+          "start": 1792368000000,
+          "avgScore": 0,
+          "count": 1,
+          "flagged": 0
+        },
+        {
+          "bucket": "Oct 26",
+          "start": 1792972800000,
+          "avgScore": 0,
+          "count": 1,
+          "flagged": 0
+        },
+        {
+          "bucket": "Nov 2",
+          "start": 1793577600000,
+          "avgScore": 30,
+          "count": 1,
+          "flagged": 0
+        },
+        {
+          "bucket": "Nov 9",
+          "start": 1794182400000,
+          "avgScore": 0,
+          "count": 0,
+          "flagged": 0
+        },
+        {
+          "bucket": "Nov 16",
+          "start": 1794787200000,
+          "avgScore": 0,
+          "count": 1,
+          "flagged": 0
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "phrase": "circle back",
+      "category": "meeting_speak",
+      "count": 4
+    },
+    {
+      "phrase": "leverage",
+      "category": "buzzword",
+      "count": 4
+    },
+    {
+      "phrase": "align",
+      "category": "buzzword",
+      "count": 3
+    },
+    {
+      "phrase": "bandwidth",
+      "category": "buzzword",
+      "count": 2
+    },
+    {
+      "phrase": "boil the ocean",
+      "category": "meeting_speak",
+      "count": 2
+    },
+    {
+      "phrase": "close the loop",
+      "category": "meeting_speak",
+      "count": 2
+    },
+    {
+      "phrase": "ecosystem",
+      "category": "buzzword",
+      "count": 2
+    },
+    {
+      "phrase": "going forward",
+      "category": "meeting_speak",
+      "count": 2
+    },
+    {
+      "phrase": "holistic",
+      "category": "buzzword",
+      "count": 2
+    },
+    {
+      "phrase": "ideation",
+      "category": "buzzword",
+      "count": 2
+    },
+    {
+      "phrase": "learnings",
+      "category": "buzzword",
+      "count": 2
+    },
+    {
+      "phrase": "move the needle",
+      "category": "buzzword",
+      "count": 2
+    },
+    {
+      "phrase": "north star",
+      "category": "buzzword",
+      "count": 2
+    },
+    {
+      "phrase": "operationalize",
+      "category": "buzzword",
+      "count": 2
+    },
+    {
+      "phrase": "rightsizing",
+      "category": "euphemism",
+      "count": 2
+    },
+    {
+      "phrase": "socialize",
+      "category": "meeting_speak",
+      "count": 2
+    },
+    {
+      "phrase": "stakeholder",
+      "category": "buzzword",
+      "count": 2
+    },
+    {
+      "phrase": "synergy",
+      "category": "buzzword",
+      "count": 2
+    },
+    {
+      "phrase": "take this offline",
+      "category": "meeting_speak",
+      "count": 2
+    },
+    {
+      "phrase": "10x",
+      "category": "buzzword",
+      "count": 1
+    }
+  ],
+  "trend": [
+    {
+      "bucket": "Oct 12",
+      "start": 1791763200000,
+      "avgScore": 31.5,
+      "count": 6,
+      "flagged": 3
+    },
+    {
+      "bucket": "Oct 19",
+      "start": 1792368000000,
+      "avgScore": 36.857142857142854,
+      "count": 7,
+      "flagged": 4
+    },
+    {
+      "bucket": "Oct 26",
+      "start": 1792972800000,
+      "avgScore": 44.4,
+      "count": 5,
+      "flagged": 3
+    },
+    {
+      "bucket": "Nov 2",
+      "start": 1793577600000,
+      "avgScore": 50.1,
+      "count": 10,
+      "flagged": 7
+    },
+    {
+      "bucket": "Nov 9",
+      "start": 1794182400000,
+      "avgScore": 45.75,
+      "count": 8,
+      "flagged": 6
+    },
+    {
+      "bucket": "Nov 16",
+      "start": 1794787200000,
+      "avgScore": 37.875,
+      "count": 8,
+      "flagged": 5
+    },
+    {
+      "bucket": "Nov 23",
+      "start": 1795392000000,
+      "avgScore": 53.333333333333336,
+      "count": 3,
+      "flagged": 2
+    }
+  ],
+  "worst": [
+    {
+      "text": "Let's circle back and leverage our synergies to move the needle.",
+      "translation": "Let's talk again later and use our teamwork to make a real difference.",
+      "score": 97,
+      "phrases": [
+        {
+          "phrase": "circle back",
+          "canonical": "circle back",
+          "category": "meeting_speak",
+          "start": 6,
+          "end": 17,
+          "weight": 26,
+          "plain": "talk again later"
+        },
+        {
+          "phrase": "leverage",
+          "canonical": "leverage",
+          "category": "buzzword",
+          "start": 22,
+          "end": 30,
+          "weight": 20,
+          "plain": "use"
+        },
+        {
+          "phrase": "synergies",
+          "canonical": "synergy",
+          "category": "buzzword",
+          "start": 35,
+          "end": 44,
+          "weight": 24,
+          "plain": "teamwork"
+        },
+        {
+          "phrase": "move the needle",
+          "canonical": "move the needle",
+          "category": "buzzword",
+          "start": 48,
+          "end": 63,
+          "weight": 24,
+          "plain": "make a real difference"
+        }
+      ],
+      "authorName": "Dana Cho",
+      "authorId": "U_DANA",
+      "platform": "slack",
+      "channelName": "#leadership",
+      "timestamp": 1795537200000
+    },
+    {
+      "text": "Let's circle back and take this offline so we can do a deep dive on the low-hanging fruit.",
+      "translation": "Let's talk again later and discuss it separately so we can do a detailed look at the easy wins.",
+      "score": 91,
+      "phrases": [
+        {
+          "phrase": "circle back",
+          "canonical": "circle back",
+          "category": "meeting_speak",
+          "start": 6,
+          "end": 17,
+          "weight": 26,
+          "plain": "talk again later"
+        },
+        {
+          "phrase": "take this offline",
+          "canonical": "take this offline",
+          "category": "meeting_speak",
+          "start": 22,
+          "end": 39,
+          "weight": 24,
+          "plain": "discuss it separately"
+        },
+        {
+          "phrase": "deep dive on",
+          "canonical": "deep dive",
+          "category": "meeting_speak",
+          "start": 55,
+          "end": 67,
+          "weight": 18,
+          "plain": "detailed look at"
+        },
+        {
+          "phrase": "low-hanging fruit",
+          "canonical": "low-hanging fruit",
+          "category": "buzzword",
+          "start": 72,
+          "end": 89,
+          "weight": 22,
+          "plain": "easy wins"
+        }
+      ],
+      "authorName": "Dana Cho",
+      "authorId": "U_DANA",
+      "platform": "slack",
+      "channelName": "#leadership",
+      "timestamp": 1793112000000
+    },
+    {
+      "text": "Per my last email, we should double-click on the paradigm shift and find bandwidth.",
+      "translation": "As I already wrote, we should look closer at the fundamental change and find time.",
+      "score": 90,
+      "phrases": [
+        {
+          "phrase": "Per my last email",
+          "canonical": "per my last email",
+          "category": "passive_deflection",
+          "start": 0,
+          "end": 17,
+          "weight": 24,
+          "plain": "as I already wrote"
+        },
+        {
+          "phrase": "double-click on",
+          "canonical": "double click",
+          "category": "meeting_speak",
+          "start": 29,
+          "end": 44,
+          "weight": 18,
+          "plain": "look closer at"
+        },
+        {
+          "phrase": "paradigm shift",
+          "canonical": "paradigm",
+          "category": "buzzword",
+          "start": 49,
+          "end": 63,
+          "weight": 18,
+          "plain": "fundamental change"
+        },
+        {
+          "phrase": "bandwidth",
+          "canonical": "bandwidth",
+          "category": "buzzword",
+          "start": 73,
+          "end": 82,
+          "weight": 16,
+          "plain": "time"
+        }
+      ],
+      "authorName": "Dana Cho",
+      "authorId": "U_DANA",
+      "platform": "slack",
+      "channelName": "#leadership",
+      "timestamp": 1794333900000
+    },
+    {
+      "text": "This quarter we will leverage our synergies to move the needle on retention and operationalize the learnings.",
+      "translation": "This quarter we will use our teamwork to make a real difference on retention and put into practice the lessons.",
+      "score": 86,
+      "phrases": [
+        {
+          "phrase": "leverage",
+          "canonical": "leverage",
+          "category": "buzzword",
+          "start": 21,
+          "end": 29,
+          "weight": 20,
+          "plain": "use"
+        },
+        {
+          "phrase": "synergies",
+          "canonical": "synergy",
+          "category": "buzzword",
+          "start": 34,
+          "end": 43,
+          "weight": 24,
+          "plain": "teamwork"
+        },
+        {
+          "phrase": "move the needle",
+          "canonical": "move the needle",
+          "category": "buzzword",
+          "start": 47,
+          "end": 62,
+          "weight": 24,
+          "plain": "make a real difference"
+        },
+        {
+          "phrase": "operationalize",
+          "canonical": "operationalize",
+          "category": "buzzword",
+          "start": 80,
+          "end": 94,
+          "weight": 18,
+          "plain": "put into practice"
+        },
+        {
+          "phrase": "learnings",
+          "canonical": "learnings",
+          "category": "buzzword",
+          "start": 99,
+          "end": 108,
+          "weight": 12,
+          "plain": "lessons"
+        }
+      ],
+      "authorName": "Dana Cho",
+      "authorId": "U_DANA",
+      "platform": "document",
+      "channelName": "Q3 Strategy Memo",
+      "timestamp": 1793779200000
+    },
+    {
+      "text": "Going forward, leaders should socialize this with stakeholders and align on the north star.",
+      "translation": "From now on, leaders should share this with people involved and agree on the main goal.",
+      "score": 85,
+      "phrases": [
+        {
+          "phrase": "Going forward",
+          "canonical": "going forward",
+          "category": "meeting_speak",
+          "start": 0,
+          "end": 13,
+          "weight": 12,
+          "plain": "from now on"
+        },
+        {
+          "phrase": "socialize this",
+          "canonical": "socialize",
+          "category": "meeting_speak",
+          "start": 30,
+          "end": 44,
+          "weight": 18,
+          "plain": "share this"
+        },
+        {
+          "phrase": "stakeholders",
+          "canonical": "stakeholder",
+          "category": "buzzword",
+          "start": 50,
+          "end": 62,
+          "weight": 8,
+          "plain": "people involved"
+        },
+        {
+          "phrase": "align",
+          "canonical": "align",
+          "category": "buzzword",
+          "start": 67,
+          "end": 72,
+          "weight": 14,
+          "plain": "agree"
+        },
+        {
+          "phrase": "north star",
+          "canonical": "north star",
+          "category": "buzzword",
+          "start": 80,
+          "end": 90,
+          "weight": 16,
+          "plain": "main goal"
+        }
+      ],
+      "authorName": "Dana Cho",
+      "authorId": "U_DANA",
+      "platform": "document",
+      "channelName": "Q3 Strategy Memo",
+      "timestamp": 1793779800000
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+# Slack bot, Telegram bot, and the MCP HTTP server share one SQLite file.
+# Copy .env.example to .env first. A blank token just makes that service exit.
+
+services:
+  slack:
+    build: .
+    command: ["slack"]
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      CORPO_DB_PATH: /data/corpo.sqlite
+    volumes:
+      - corpo-data:/data
+    restart: unless-stopped
+
+  telegram:
+    build: .
+    command: ["telegram"]
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      CORPO_DB_PATH: /data/corpo.sqlite
+    volumes:
+      - corpo-data:/data
+    restart: unless-stopped
+
+  mcp:
+    build: .
+    command: ["mcp", "--http", "8787", "--host", "0.0.0.0"]
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      CORPO_DB_PATH: /data/corpo.sqlite
+      CORPO_MCP_PORT: "8787"
+    ports:
+      - "8787:8787"
+    volumes:
+      - corpo-data:/data
+    restart: unless-stopped
+
+volumes:
+  corpo-data:

@@ -1,3 +1,221 @@
-# New repo
+# Corpo Speak Detector
 
-This repo was created by a Cursor cloud agent.
+Scores workplace writing for corporate jargon, keeps a record of who does it, and can react when a channel asks it to. One rules engine is shared by the CLI, Slack, Telegram, document scans, reports, and an MCP server. It runs with no API key. An OpenAI-compatible model is optional.
+
+![Sample report from the demo corpus](docs/report-preview.png)
+
+## Try it
+
+Requires Node.js 22 or newer.
+
+```bash
+npm install
+npm run build
+node dist/cli.js check "Let's circle back and leverage our synergies to move the needle"
+```
+
+That prints a score, the phrases (`circle back`, `leverage`, `synergies`, `move the needle`), and a plain-English translation, using only the local lexicon.
+
+```bash
+npm run demo
+open reports/demo.html
+```
+
+`npm run demo` loads 47 sample messages and writes `reports/demo.md`, `reports/demo.html`, `reports/demo.csv`, and `reports/demo-items.csv`. `corpo report` does the same load automatically when the database is empty.
+
+During development you can skip the build:
+
+```bash
+npm run corpo -- check "per my last email, let's take this offline"
+```
+
+Node prints an experimental warning for its built-in SQLite. The database still works.
+
+## What you need to supply
+
+| Piece | Required secrets | Without them |
+| --- | --- | --- |
+| Scorer, CLI, reports, MCP | none | works |
+| Optional nuance and a smoother translation | `CORPO_LLM_API_KEY` | rules only |
+| Slack bot | `SLACK_BOT_TOKEN`, `SLACK_APP_TOKEN` | `corpo slack` exits and says so |
+| Telegram bot | `TELEGRAM_BOT_TOKEN` | `corpo telegram` exits and says so |
+| Google Docs | service-account file or OAuth refresh token | local files still scan |
+
+Copy `.env.example` to `.env`. Nothing in `.env` is committed.
+
+## How a score is made
+
+`config/lexicon.json` is the phrase list: an id, a category, a weight (usually 4–28), and one or more surface forms with a plain-English substitute. Categories are buzzword, empty intensifier, euphemism, passive deflection, and meeting-speak. Longer forms win over shorter ones inside them, so "drive alignment" does not also count as "align".
+
+The score, from 0 to 100, adds three things:
+
+- how heavy the average matched phrase is
+- how much of the message those phrases cover
+- a bonus for each phrase after the first
+
+The default flag line is 40 (`CORPO_THRESHOLD`). One mild word such as "align" in a short sentence stays under it. A stack such as "circle back / leverage / synergies / move the needle" lands in the 90s. Edit the JSON, or point `CORPO_LEXICON_PATH` at your own file, to change the list. The shape is described at the top of `config/lexicon.json`.
+
+When `CORPO_LLM_API_KEY` is set, the text also goes to an OpenAI-compatible chat endpoint (`CORPO_LLM_BASE_URL`, default `https://api.openai.com/v1`, model `CORPO_LLM_MODEL`). The model can adjust the score and replace the translation. If the call fails or the key is blank, the rules result is used unchanged. A rules hit cannot be talked down below 85% of the rules score.
+
+The rules translation is a substitution, not a paraphrase. "Let's circle back and leverage our synergies to move the needle" becomes "Let's talk again later and use our teamwork to make a real difference". The model is there when you want that sentence to sound more like a person wrote it.
+
+## CLI
+
+```bash
+node dist/cli.js check "text"          # or: check -   to read stdin
+node dist/cli.js check "text" --json
+node dist/cli.js scan ./memo.md --author "Dana Cho"
+node dist/cli.js scan ./notes.docx
+node dist/cli.js scan ./brief.pdf
+node dist/cli.js scan "https://docs.google.com/document/d/DOC_ID/edit"
+node dist/cli.js report --platform slack --from 2026-10-01 --format all --out reports/q4
+node dist/cli.js seed                  # add the demo corpus
+node dist/cli.js seed --reset          # wipe the database, then add it
+node dist/cli.js slack
+node dist/cli.js telegram
+node dist/cli.js mcp                   # stdio
+node dist/cli.js mcp --http 8787       # Streamable HTTP
+```
+
+`scan` reads `.md`, `.txt`, `.markdown`, `.docx`, and `.pdf`. Docx and PDF authors are read from file metadata when present; `--author` overrides that. Passages are stored unless you pass `--no-save`. A Google Doc's body is attributed to the owner. Comments are attributed to the people who wrote them. Revision history is listed as contributors; the Docs API does not expose per-paragraph authorship.
+
+`report` filters: `--platform`, `--channel`, `--person`, `--from`, `--to`. Formats: `md`, `html`, `csv`, `json`, or `all`. People are ranked by total score (load), with average, flag rate, top phrases, the worst examples, and a weekly trend.
+
+## Privacy
+
+Reactions are off until someone opts a channel in. Scoring for the local report still happens.
+
+- Slack: `/corpo enable` and `/corpo disable` in a channel. Restrict who can run the slash command in the Slack app settings if you do not want every member to flip it.
+- Telegram: `/enable` and `/disable` work only for a group admin.
+- Anyone: `/corpo optout` or Telegram `/optout` deletes that person's stored messages and skips them from then on. `optin` resumes scoring. It does not restore deleted history.
+- `/corpo threshold 55` sets a channel flag line. `threshold default` returns to `CORPO_THRESHOLD`. On Telegram, only an admin can change it.
+
+Reports omit opted-out people. The weekly Slack post is a separate switch: it runs only if `SLACK_WEEKLY_CHANNEL` is set.
+
+## Slack
+
+Socket Mode, so the bot does not need a public URL.
+
+1. Go to [api.slack.com/apps](https://api.slack.com/apps) → **Create New App** → **From a manifest**. Paste `slack/manifest.yml`.
+2. Install the app to the workspace. Copy the **Bot User OAuth Token** (`xoxb-…`) to `SLACK_BOT_TOKEN`.
+3. **Basic Information → App-level tokens → Generate Token and Scopes**, with the scope `connections:write`. Copy the `xapp-…` token to `SLACK_APP_TOKEN`. The manifest turns Socket Mode on; this token is what the socket uses.
+4. Invite **@Corpo Speak** to a channel.
+5. `node dist/cli.js slack`
+6. In that channel, `/corpo enable`.
+
+Bot scopes in the manifest:
+
+- `channels:history`, `groups:history`, `im:history`, `mpim:history` — read messages where the bot has been added
+- `channels:read`, `groups:read`, `im:read`, `mpim:read`, `users:read` — names for the report
+- `chat:write` — the optional weekly digest
+- `reactions:write` — the emoji, only after `/corpo enable`
+- `commands` — `/corpo`
+
+`/corpo` subcommands: `check <text>`, `report [channel] [period]`, `enable`, `disable`, `optout`, `optin`, `threshold <n>`, `help`. Periods look like `7d`, `30d`, `90d`, or `ever`. `report all` is every channel. Replies are ephemeral. The default reaction is `:briefcase:` (`SLACK_REACTION`, name only, no colons).
+
+Set `SLACK_WEEKLY_CHANNEL` to a channel ID (`C…`) to post last week's leaderboard once during `SLACK_WEEKLY_HOUR` (default 9) on `SLACK_WEEKLY_WEEKDAY` (1 = Monday) in `SLACK_TIMEZONE`.
+
+## Telegram
+
+1. Message [@BotFather](https://t.me/BotFather), `/newbot`, and put the token in `TELEGRAM_BOT_TOKEN`.
+2. `/setprivacy`, choose the bot, **Disable**. Privacy mode hides ordinary group messages from the bot. Turning it off, or making the bot a group admin, is what lets it score the room. Then remove and re-add the bot so Telegram applies the change.
+3. `node dist/cli.js telegram`
+4. In the group, an admin runs `/enable`.
+
+Commands: `/check`, `/report`, `/enable`, `/disable`, `/optout`, `/optin`, `/threshold`, `/help`.
+
+Flagged messages get a reaction via `setMessageReaction`. The default is 🤡. `TELEGRAM_REACTION` must be one of 🤡 💩 👀 🤔 🔥 💯 🗿 🤓, which are in Telegram's built-in reaction set. A group that has disabled reactions will reject the call; the message is still stored and the error is logged.
+
+## Google Docs
+
+Enable the Google Docs API and the Google Drive API on the cloud project.
+
+**Service account.** Create a key, save the JSON somewhere outside the repo, and set `GOOGLE_APPLICATION_CREDENTIALS` to that path. Share each document with the service account's email as a viewer.
+
+**OAuth refresh token.** Create a desktop OAuth client, then:
+
+```text
+https://accounts.google.com/o/oauth2/v2/auth?client_id=CLIENT_ID&redirect_uri=http://localhost&response_type=code&access_type=offline&prompt=consent&scope=https://www.googleapis.com/auth/documents.readonly%20https://www.googleapis.com/auth/drive.readonly
+```
+
+Open that URL, approve, and copy the `code` from the localhost redirect (the browser will fail to connect; the code is in the address bar). Exchange it:
+
+```bash
+curl -s https://oauth2.googleapis.com/token \
+  -d client_id=CLIENT_ID \
+  -d client_secret=CLIENT_SECRET \
+  -d code=CODE \
+  -d grant_type=authorization_code \
+  -d redirect_uri=http://localhost
+```
+
+Put `client_id`, `client_secret`, and `refresh_token` in `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, and `GOOGLE_REFRESH_TOKEN`.
+
+```bash
+node dist/cli.js scan "https://docs.google.com/document/d/DOC_ID/edit"
+```
+
+## MCP
+
+Stdio, for Cursor or any other MCP client:
+
+```json
+{
+  "mcpServers": {
+    "corpo-speak": {
+      "command": "node",
+      "args": ["/absolute/path/to/dist/cli.js", "mcp"],
+      "env": {
+        "CORPO_DB_PATH": "/absolute/path/to/data/corpo.sqlite"
+      }
+    }
+  }
+}
+```
+
+HTTP, after `node dist/cli.js mcp --http 8787`:
+
+```json
+{
+  "mcpServers": {
+    "corpo-speak": {
+      "url": "http://127.0.0.1:8787/mcp"
+    }
+  }
+}
+```
+
+`GET /health` returns `{ "ok": true }`. The HTTP server checks the Host header (`CORPO_MCP_HOSTS`, default `localhost,127.0.0.1,::1`).
+
+Tools:
+
+| Tool | What it does |
+| --- | --- |
+| `score_text` | Score, phrases with spans, translation |
+| `translate_corpo_speak` | Plain-English rewrite and the phrase glosses |
+| `scan_document` | Local file or Google Docs URL |
+| `get_report` | Leaderboard, trend, worst examples. Filters: `platform`, `channel`, `person`, `from`, `to` |
+| `get_leaderboard` | The same filters, people only |
+
+## Docker
+
+Slack, Telegram, and the MCP HTTP server share one SQLite file.
+
+```bash
+cp .env.example .env
+docker compose up --build
+```
+
+MCP is published on port 8787. The bots exit on startup if their tokens are blank, and Compose restarts them, so leave a service out of the file if you are not using it.
+
+## Storage
+
+Messages land in SQLite at `CORPO_DB_PATH` (default `./data/corpo.sqlite`), with WAL and a busy timeout so the bots and MCP can share the file. Each row has platform, channel, author id, display name, time, text, score, phrases, and translation. `src/storage/db.ts` is the only place that talks to SQL. Swap it if you outgrow one file.
+
+## Tests
+
+```bash
+npm test
+```
+
+The suite covers the scorer (including the canonical sentence and the LLM fallback), the report math and the three exports, opt-in reactions and opt-out deletion, document and PDF reading, the weekly clock, the MCP tools over an in-memory transport, HTTP `/health`, and the CLI.
