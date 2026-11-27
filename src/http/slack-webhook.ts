@@ -3,7 +3,12 @@ import { parseBotCommand } from "../commands.js";
 import { analyzeText } from "../core/detect.js";
 import { formatAnalysis, formatChatReport } from "../format.js";
 import { seedReport } from "./report-data.js";
-import { resolveTelegramReaction } from "../telegram/app.js";
+
+const TELEGRAM_REACTIONS = new Set(["🤡", "💩", "👀", "🤔", "🔥", "💯", "🗿", "🤓"]);
+
+function telegramEmoji(value: string): string {
+  return TELEGRAM_REACTIONS.has(value) ? value : "🤡";
+}
 
 export function verifySlackSignature(rawBody: string, timestamp: string | null, signature: string | null, secret: string): boolean {
   if (!timestamp || !signature) return false;
@@ -128,7 +133,7 @@ export async function handleTelegramUpdate(update: unknown, env: NodeJS.ProcessE
   }
   const analysis = await analyzeText(text, { useLlm: false });
   if (analysis.flagged && telegramReactionsAllowed(chatId, env) && env.TELEGRAM_BOT_TOKEN) {
-    const emoji = resolveTelegramReaction(env.TELEGRAM_REACTION ?? "🤡");
+    const emoji = telegramEmoji(env.TELEGRAM_REACTION ?? "🤡");
     await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/setMessageReaction`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
