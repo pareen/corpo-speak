@@ -6,7 +6,6 @@ COPY package.json package-lock.json ./
 RUN npm ci
 
 COPY tsconfig.json ./
-COPY config ./config
 COPY slack ./slack
 COPY src ./src
 RUN npm run build

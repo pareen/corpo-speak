@@ -1,30 +1,76 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import { runBotCommand } from "../src/bot-actions.js";
 import { parseBotCommand } from "../src/commands.js";
 import { evaluateMessage } from "../src/pipeline.js";
+import { clearSeen } from "../src/seen.js";
+import { NullStore } from "../src/storage/null-store.js";
 import { Store } from "../src/storage/db.js";
+
+afterEach(() => {
+  clearSeen();
+  delete process.env.CORPO_RETENTION;
+  delete process.env.SLACK_REACTION_CHANNELS;
+});
 
 const text = "Let's circle back and leverage our synergies to move the needle";
 
 describe("privacy and reactions", () => {
-  it("records a flagged message but does not react until the channel opts in", async () => {
+  it("reacts by default, stops after an admin disables the channel, and ignores a duplicate", async () => {
     const store = new Store(":memory:");
     const first = await evaluateMessage(incoming("1"), store, { useLlm: false });
     expect(first.analysis.flagged).toBe(true);
     expect(first.recorded).toBe(true);
-    expect(first.react).toBe(false);
-    expect(first.reason).toBe("reactions_disabled");
+    expect(first.react).toBe(true);
+    expect(first.reason).toBe("flagged");
     expect(store.countItems()).toBe(1);
 
-    store.setReactions("slack", "C1", true);
-    const second = await evaluateMessage(incoming("2"), store, { useLlm: false });
-    expect(second.react).toBe(true);
-    expect(second.reason).toBe("flagged");
+    store.setReactions("slack", "C1", false);
+    const held = await evaluateMessage(incoming("2"), store, { useLlm: false });
+    expect(held.react).toBe(false);
+    expect(held.reason).toBe("reactions_disabled");
 
-    const repeat = await evaluateMessage(incoming("2"), store, { useLlm: false });
+    store.setReactions("slack", "C1", true);
+    const second = await evaluateMessage(incoming("3"), store, { useLlm: false });
+    expect(second.react).toBe(true);
+
+    const repeat = await evaluateMessage(incoming("3"), store, { useLlm: false });
     expect(repeat.react).toBe(false);
     expect(repeat.reason).toBe("duplicate");
-    expect(store.countItems()).toBe(2);
+    expect(store.countItems()).toBe(3);
+    store.close();
+  });
+
+  it("still reacts when nothing is stored, and dedupes on the message id", async () => {
+    const empty = new NullStore();
+    const first = await evaluateMessage(incoming("n1"), empty, { useLlm: false });
+    expect(first.recorded).toBe(false);
+    expect(first.react).toBe(true);
+    expect(first.reason).toBe("flagged");
+    const again = await evaluateMessage(incoming("n1"), empty, { useLlm: false });
+    expect(again.reason).toBe("duplicate");
+    expect(again.react).toBe(false);
+
+    process.env.CORPO_RETENTION = "none";
+    const store = new Store(":memory:");
+    const scored = await evaluateMessage(incoming("n2"), store, { useLlm: false });
+    expect(scored.react).toBe(true);
+    expect(scored.recorded).toBe(false);
+    expect(store.countItems()).toBe(0);
+    store.close();
+  });
+
+  it("keeps the author and a short span when retention is scores, not the message", async () => {
+    process.env.CORPO_RETENTION = "scores";
+    const store = new Store(":memory:");
+    const decision = await evaluateMessage(incoming("s1"), store, { useLlm: false });
+    expect(decision.recorded).toBe(true);
+    const row = store.listItems()[0];
+    expect(row?.authorName).toBe("Dana Cho");
+    expect(row?.text).toBe("");
+    expect(row?.rewrite).toBe("");
+    const span = (row?.findings ?? []).map((finding) => finding.text).join("");
+    expect(span.length).toBeLessThanOrEqual(80);
+    expect(span).not.toBe(text);
     store.close();
   });
 
@@ -69,16 +115,21 @@ describe("privacy and reactions", () => {
     store.close();
   });
 
-  it("refuses to enable reactions in a direct message and requires a telegram admin", async () => {
+  it("refuses to enable reactions in a direct message and requires an admin", async () => {
     const store = new Store(":memory:");
+    store.setReactions("slack", "C1", false);
     const direct = await runBotCommand({ ...command("enable"), isDirect: true }, store);
     expect(direct.text).toContain("channels and groups");
     expect(store.getChannel("slack", "C1").reactionsEnabled).toBe(false);
     const denied = await runBotCommand({ ...command("enable"), platform: "telegram", isAdmin: false }, store);
     expect(denied.text).toContain("admin");
+    const slackDenied = await runBotCommand({ ...command("enable"), isAdmin: false }, store);
+    expect(slackDenied.text).toContain("admin");
     const allowed = await runBotCommand({ ...command("enable"), platform: "telegram", isAdmin: true }, store);
     expect(allowed.text).toContain("Reactions are on");
     expect(store.getChannel("telegram", "C1").reactionsEnabled).toBe(true);
+    const missing = await runBotCommand({ ...command("card") }, new NullStore());
+    expect(missing.text).toContain("neon.tech");
     store.close();
   });
 });

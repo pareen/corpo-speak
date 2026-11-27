@@ -11,7 +11,7 @@ import { renderLeaderboardCsv } from "./reports/csv.js";
 import { renderHtml } from "./reports/html.js";
 import { renderMarkdown } from "./reports/markdown.js";
 import { writeReport, type ReportFormat } from "./reports/write.js";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { buildCultureCard, readLogo } from "./card/render.js";
 import { loadOrCreateListingKey } from "./card/sign.js";
@@ -21,6 +21,8 @@ import { startSlack } from "./slack/app.js";
 import { openDatabase } from "./storage/open.js";
 import { startTelegram } from "./telegram/app.js";
 import { CorpoError, log } from "./util.js";
+
+loadEnvFile();
 
 const program = new Command();
 program
@@ -215,6 +217,23 @@ program.parseAsync(process.argv).catch((error: unknown) => {
   else log(error instanceof Error ? (error.stack ?? error.message) : String(error));
   process.exitCode = 1;
 });
+
+function loadEnvFile(): void {
+  const file = process.env.CORPO_ENV_FILE || ".env";
+  if (!existsSync(file)) return;
+  for (const line of readFileSync(file, "utf8").split(/\r?\n/)) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith("#")) continue;
+    const eq = trimmed.indexOf("=");
+    if (eq <= 0) continue;
+    const key = trimmed.slice(0, eq).trim();
+    if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(key)) continue;
+    if (process.env[key] !== undefined) continue;
+    let value = trimmed.slice(eq + 1).trim();
+    if ((value.startsWith("\"") && value.endsWith("\"")) || (value.startsWith("'") && value.endsWith("'"))) value = value.slice(1, -1);
+    process.env[key] = value;
+  }
+}
 
 function parseThreshold(value: string): number {
   const number = Number(value);

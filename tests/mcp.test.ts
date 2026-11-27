@@ -3,7 +3,8 @@ import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { describe, expect, it } from "vitest";
+import type { Server } from "node:http";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createMcpServer, startMcpHttp } from "../src/mcp/server.js";
 import { seedDatabase } from "../src/seed.js";
 import { Store } from "../src/storage/db.js";
@@ -54,17 +55,29 @@ describe("MCP server", () => {
     store.close();
   });
 
-  it("starts the HTTP server and answers /health", async () => {
-    const store = new Store(":memory:");
-    const server = await startMcpHttp({ port: 8791, host: "127.0.0.1", store });
-    try {
-      const response = await fetch("http://127.0.0.1:8791/health");
-      expect(response.status).toBe(200);
-      await expect(response.json()).resolves.toMatchObject({ ok: true });
-    } finally {
-      await new Promise<void>((resolve, reject) => server.close((error) => (error ? reject(error) : resolve())));
-      store.close();
-    }
+});
+
+describe("MCP HTTP", () => {
+  let server: Server;
+  let store: Store;
+  let port = 0;
+
+  beforeAll(async () => {
+    store = new Store(":memory:");
+    server = await startMcpHttp({ port: 0, host: "127.0.0.1", store });
+    const address = server.address();
+    port = typeof address === "object" && address ? address.port : 0;
+  });
+
+  afterAll(async () => {
+    await new Promise<void>((resolve, reject) => server.close((error) => (error ? reject(error) : resolve())));
+    store.close();
+  });
+
+  it("answers /health on an ephemeral port", async () => {
+    const response = await fetch(`http://127.0.0.1:${port}/health`);
+    expect(response.status).toBe(200);
+    await expect(response.json()).resolves.toMatchObject({ ok: true });
   });
 });
 

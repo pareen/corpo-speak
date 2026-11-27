@@ -1,5 +1,9 @@
 import { analyzeText, type AnalyzeOptions } from "./core/detect.js";
+import { channelMayReact } from "./reactions.js";
+import { alreadySeen, markSeen } from "./seen.js";
+import { loadConfig } from "./config.js";
 import type { AnyStore } from "./storage/open.js";
+import { NullStore } from "./storage/null-store.js";
 import type { Analysis, Platform } from "./types.js";
 
 export interface Incoming {
@@ -32,6 +36,11 @@ export async function evaluateMessage(incoming: Incoming, store: AnyStore, optio
     const analysis = await analyzeText(text, { ...options, useLlm: false });
     return { analysis, recorded: false, inserted: false, react: false, reason: "opted_out" };
   }
+  const messageId = incoming.sourceRef || `${incoming.platform}:${incoming.channelId}:${incoming.authorId}:${incoming.timestamp ?? 0}`;
+  if (alreadySeen(messageId)) {
+    const analysis = await analyzeText(text, { ...options, useLlm: false });
+    return { analysis, recorded: false, inserted: false, react: false, reason: "duplicate" };
+  }
   const channel = await Promise.resolve(store.getChannel(incoming.platform, incoming.channelId));
   const threshold = options.threshold ?? channel.threshold ?? undefined;
   const analysis = await analyzeText(text, { ...options, threshold, context: incoming.context });
@@ -54,14 +63,18 @@ export async function evaluateMessage(incoming: Incoming, store: AnyStore, optio
     tier: analysis.tier,
     sourceRef: incoming.sourceRef ?? null,
   }));
-  if (!saved.inserted) {
+  const ephemeral = loadConfig().retention === "none" || store instanceof NullStore;
+  markSeen(messageId);
+  if (!ephemeral && !saved.inserted) {
     return { analysis, recorded: true, inserted: false, react: false, reason: "duplicate" };
   }
+  const recorded = !ephemeral && saved.inserted;
   if (!analysis.flagged) {
-    return { analysis, recorded: true, inserted: true, react: false, reason: "below_threshold" };
+    return { analysis, recorded, inserted: recorded, react: false, reason: "below_threshold" };
   }
-  if (!channel.reactionsEnabled) {
-    return { analysis, recorded: true, inserted: true, react: false, reason: "reactions_disabled" };
+  const env = options.env ?? process.env;
+  if (!channelMayReact(incoming.platform, incoming.channelId, channel.reactionsEnabled, env)) {
+    return { analysis, recorded, inserted: recorded, react: false, reason: "reactions_disabled" };
   }
-  return { analysis, recorded: true, inserted: true, react: true, reason: "flagged" };
+  return { analysis, recorded, inserted: recorded, react: true, reason: "flagged" };
 }

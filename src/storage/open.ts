@@ -15,7 +15,7 @@ export async function openDatabase(): Promise<AnyStore> {
     singleton = new NullStore();
     return singleton;
   }
-  const usePostgres = config.storage === "postgres" || (config.storage === "auto" && Boolean(config.databaseUrl) && !config.dbPath);
+  const usePostgres = config.storage === "postgres" || (config.storage === "auto" && Boolean(config.databaseUrl));
   if (usePostgres) {
     if (!config.databaseUrl) throw new CorpoError("Postgres storage needs CORPO_DATABASE_URL or DATABASE_URL.");
     singleton = await PostgresStore.connect(config.databaseUrl);
@@ -27,4 +27,18 @@ export async function openDatabase(): Promise<AnyStore> {
   }
   singleton = new NullStore();
   return singleton;
+}
+
+const webhookPools = new Map<string, PostgresStore>();
+
+/** Postgres when CORPO_DATABASE_URL is set on this request. Otherwise nothing is stored. */
+export async function openWebhookStore(env: NodeJS.ProcessEnv = process.env): Promise<AnyStore> {
+  if (env.CORPO_STORAGE?.trim() === "none") return new NullStore();
+  const url = env.CORPO_DATABASE_URL?.trim() || env.DATABASE_URL?.trim();
+  if (!url) return new NullStore();
+  const existing = webhookPools.get(url);
+  if (existing) return existing;
+  const store = await PostgresStore.connect(url);
+  webhookPools.set(url, store);
+  return store;
 }

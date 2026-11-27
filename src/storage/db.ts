@@ -2,6 +2,7 @@ import { mkdirSync } from "node:fs";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { loadConfig } from "../config.js";
+import { forStorage } from "./retain.js";
 import { CorpoError } from "../util.js";
 import type { ChannelSetting, Finding, Item, ItemFilter, NewItem, Platform, Verdict } from "../types.js";
 import { isTactic } from "../types.js";
@@ -91,12 +92,12 @@ export class Store {
 
   upsertItem(item: NewItem): { id: number; inserted: boolean } {
     const config = loadConfig();
-    if (config.retention === "none") return { id: 0, inserted: false };
+    const stored = forStorage(item, config.retention);
+    if (!stored) return { id: 0, inserted: true };
     if (config.retentionDays > 0) {
       const cutoff = Date.now() - config.retentionDays * 24 * 60 * 60 * 1000;
       this.db.prepare("DELETE FROM scored_items WHERE timestamp < ?").run(cutoff);
     }
-    const stored = config.retention === "scores" ? { ...item, text: item.findings.map((finding) => finding.text).join(" · ") } : item;
     const existing = stored.sourceRef
       ? (this.db
           .prepare("SELECT id FROM scored_items WHERE platform = $platform AND source_ref = $ref")
@@ -211,7 +212,7 @@ export class Store {
     return {
       platform,
       channelId,
-      reactionsEnabled: row ? row.reactions_enabled === 1 : false,
+      reactionsEnabled: row ? row.reactions_enabled === 1 : true,
       threshold: row?.threshold ?? null,
     };
   }

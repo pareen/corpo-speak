@@ -13,6 +13,8 @@ export interface AppConfig {
   threshold: number;
   llmApiKey?: string;
   llmBaseUrl: string;
+  /** True when CORPO_LLM_BASE_URL was set, so a local server can be called with no key. */
+  llmExplicitBase: boolean;
   llmModel: string;
   llmPrefilter: boolean;
   slackBotToken?: string;
@@ -63,15 +65,18 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
   const retention = readRetention(env.CORPO_RETENTION);
   const dbPath = blank(env.CORPO_DB_PATH);
   const databaseUrl = blank(env.CORPO_DATABASE_URL) ?? blank(env.DATABASE_URL);
+  const explicitBase = blank(env.CORPO_LLM_BASE_URL);
+  const defaultSqlite = storage === "sqlite" || (storage === "auto" && !databaseUrl);
   return {
     storage,
-    dbPath: dbPath ? path.resolve(dbPath) : undefined,
+    dbPath: dbPath ? path.resolve(dbPath) : defaultSqlite ? path.resolve("data/corpo.sqlite") : undefined,
     databaseUrl,
     retention,
     retentionDays: integerIn("CORPO_RETENTION_DAYS", env.CORPO_RETENTION_DAYS, 90, 0, 3650),
     threshold,
     llmApiKey: blank(env.CORPO_LLM_API_KEY),
-    llmBaseUrl: (blank(env.CORPO_LLM_BASE_URL) ?? "https://api.openai.com/v1").replace(/\/$/, ""),
+    llmBaseUrl: (explicitBase ?? "https://api.openai.com/v1").replace(/\/$/, ""),
+    llmExplicitBase: Boolean(explicitBase),
     llmModel: blank(env.CORPO_LLM_MODEL) ?? "gpt-4o-mini",
     llmPrefilter: blank(env.CORPO_LLM_PREFILTER) !== "false",
     slackBotToken: blank(env.SLACK_BOT_TOKEN),

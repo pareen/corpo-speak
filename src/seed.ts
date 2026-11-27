@@ -12,8 +12,18 @@ export interface SeedMessage {
   text: string;
 }
 
+const SEED_ORIGIN = Date.UTC(2026, 9, 13);
+const SEED_END = Date.UTC(2026, 10, 24);
+
+/** Map the original October–November dates into the last 29 days, ending today. */
 function at(month: number, day: number, hour = 15, minute = 0): number {
-  return Date.UTC(2026, month - 1, day, hour, minute);
+  const original = Date.UTC(2026, month - 1, day, hour, minute);
+  const now = new Date();
+  const today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), hour, minute);
+  const windowMs = 29 * 24 * 60 * 60 * 1000;
+  const ratio = (original - SEED_ORIGIN) / (SEED_END - SEED_ORIGIN);
+  const clamped = Math.min(1, Math.max(0, ratio));
+  return today - windowMs + Math.round(clamped * windowMs);
 }
 
 export const SEED: SeedMessage[] = [

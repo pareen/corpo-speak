@@ -2,6 +2,7 @@ import pg from "pg";
 import type { ChannelSetting, Finding, Item, ItemFilter, NewItem, Platform, Verdict } from "../types.js";
 import { isTactic } from "../types.js";
 import { loadConfig } from "../config.js";
+import { forStorage } from "./retain.js";
 import { CorpoError, likePrefix } from "../util.js";
 
 export class PostgresStore {
@@ -60,12 +61,12 @@ export class PostgresStore {
 
   async upsertItem(item: NewItem): Promise<{ id: number; inserted: boolean }> {
     const config = loadConfig();
-    if (config.retention === "none") return { id: 0, inserted: false };
+    const stored = forStorage(item, config.retention);
+    if (!stored) return { id: 0, inserted: true };
     if (config.retentionDays > 0) {
       const cutoff = Date.now() - config.retentionDays * 24 * 60 * 60 * 1000;
       await this.pool.query("DELETE FROM scored_items WHERE timestamp < $1", [cutoff]);
     }
-    const stored = config.retention === "scores" ? { ...item, text: item.findings.map((finding) => finding.text).join(" · ") } : item;
     const payload = JSON.stringify({ findings: stored.findings, hiding: stored.hiding, questions: stored.questions, verdict: stored.verdict });
     if (stored.sourceRef) {
       const existing = await this.pool.query("SELECT id FROM scored_items WHERE platform = $1 AND source_ref = $2", [stored.platform, stored.sourceRef]);
@@ -100,7 +101,7 @@ export class PostgresStore {
   async getChannel(platform: string, channelId: string): Promise<ChannelSetting> {
     const result = await this.pool.query("SELECT reactions_enabled, threshold FROM channel_settings WHERE platform = $1 AND channel_id = $2", [platform, channelId]);
     const row = result.rows[0];
-    return { platform, channelId, reactionsEnabled: row ? row.reactions_enabled === 1 : false, threshold: row?.threshold ?? null };
+    return { platform, channelId, reactionsEnabled: row ? row.reactions_enabled === 1 : true, threshold: row?.threshold ?? null };
   }
 
   async setReactions(platform: string, channelId: string, enabled: boolean): Promise<void> {

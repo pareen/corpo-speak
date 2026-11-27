@@ -8,7 +8,7 @@ export class NullStore {
   }
 
   upsertItem(_item: NewItem): { id: number; inserted: boolean } {
-    return { id: 0, inserted: false };
+    return { id: 0, inserted: true };
   }
 
   deleteBySourcePrefix(): number {
@@ -26,7 +26,7 @@ export class NullStore {
   }
 
   getChannel(platform: string, channelId: string): ChannelSetting {
-    return { platform, channelId, reactionsEnabled: false, threshold: null };
+    return { platform, channelId, reactionsEnabled: true, threshold: null };
   }
 
   setReactions(): void {}
