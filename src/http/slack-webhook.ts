@@ -132,13 +132,20 @@ async function handleSlackAction(raw: string, env: NodeJS.ProcessEnv): Promise<s
 }
 
 async function addSlackReaction(token: string, channel: string, timestamp: string, name: string): Promise<boolean> {
-  const response = await fetch("https://slack.com/api/reactions.add", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ channel, timestamp, name }),
-  });
-  const payload = (await response.json()) as { ok?: boolean; error?: string };
-  return Boolean(payload.ok) || payload.error === "already_reacted";
+  try {
+    const response = await fetch("https://slack.com/api/reactions.add", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ channel, timestamp, name }),
+    });
+    const payload = (await response.json()) as { ok?: boolean; error?: string };
+    if (payload.ok || payload.error === "already_reacted") return true;
+    log(`Slack reaction failed: ${payload.error ?? `HTTP ${response.status}`}`);
+    return false;
+  } catch (error) {
+    log(`Slack reaction failed: ${error instanceof Error ? error.message : String(error)}`);
+    return false;
+  }
 }
 
 async function uploadSlackFiles(token: string, channel: string, images: Array<{ filename: string; png: Buffer }>): Promise<void> {
@@ -215,15 +222,7 @@ export async function handleTelegramUpdate(update: unknown, env: NodeJS.ProcessE
   );
   if (decision.react && env.TELEGRAM_BOT_TOKEN) {
     const emoji = telegramEmoji(env.TELEGRAM_REACTION ?? "👀");
-    await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/setMessageReaction`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        chat_id: message.chat.id,
-        message_id: message.message_id,
-        reaction: [{ type: "emoji", emoji }],
-      }),
-    });
+    await addTelegramReaction(env.TELEGRAM_BOT_TOKEN, message.chat.id, message.message_id, emoji);
   }
   return { status: 200, text: "" };
 }
@@ -245,6 +244,25 @@ async function telegramIsAdmin(token: string | undefined, chatId: string, userId
     return status === "administrator" || status === "creator";
   } catch {
     return false;
+  }
+}
+
+async function addTelegramReaction(token: string, chatId: number, messageId: number, emoji: string): Promise<void> {
+  try {
+    const response = await fetch(`https://api.telegram.org/bot${token}/setMessageReaction`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        chat_id: chatId,
+        message_id: messageId,
+        reaction: [{ type: "emoji", emoji }],
+      }),
+    });
+    const payload = (await response.json()) as { ok?: boolean; description?: string };
+    if (payload.ok) return;
+    log(`Telegram reaction failed: ${payload.description ?? `HTTP ${response.status}`}`);
+  } catch (error) {
+    log(`Telegram reaction failed: ${error instanceof Error ? error.message : String(error)}`);
   }
 }
 

@@ -84,6 +84,48 @@ describe("serverless http", () => {
     store.close();
   });
 
+  it("logs a Slack reaction the API refuses", async () => {
+    const errors: string[] = [];
+    const logged = vi.spyOn(console, "error").mockImplementation((message?: unknown) => {
+      errors.push(String(message));
+    });
+    const fetched = vi.spyOn(globalThis, "fetch").mockResolvedValue(Response.json({ ok: false, error: "invalid_name" }));
+    const result = await handleSlackEvent(
+      {
+        type: "event_callback",
+        event_id: "Ev-react",
+        event: { type: "message", text: "Let's circle back and leverage our synergies to move the needle", user: "U1", channel: "C9", ts: "8.8" },
+      },
+      { SLACK_BOT_TOKEN: "xoxb-test", SLACK_REACTION: "not-an-emoji" },
+    );
+    expect(result.json).toMatchObject({ flagged: true, reacted: false });
+    expect(errors.join("\n")).toContain("Slack reaction failed: invalid_name");
+    logged.mockRestore();
+    fetched.mockRestore();
+  });
+
+  it("logs a Telegram reaction the API refuses", async () => {
+    const errors: string[] = [];
+    const logged = vi.spyOn(console, "error").mockImplementation((message?: unknown) => {
+      errors.push(String(message));
+    });
+    const fetched = vi.spyOn(globalThis, "fetch").mockResolvedValue(Response.json({ ok: false, description: "Bad Request: REACTION_INVALID" }));
+    await handleTelegramUpdate(
+      {
+        message: {
+          message_id: 8,
+          text: "Let's circle back and leverage our synergies to move the needle",
+          chat: { id: 42 },
+          from: { is_bot: false, first_name: "Samira" },
+        },
+      },
+      { TELEGRAM_BOT_TOKEN: "token", TELEGRAM_REACTION: "👀" },
+    );
+    expect(errors.join("\n")).toContain("Telegram reaction failed: Bad Request: REACTION_INVALID");
+    logged.mockRestore();
+    fetched.mockRestore();
+  });
+
   it("scores a slash-command check against the rules", async () => {
     const text = await handleSlackCommand(new URLSearchParams({ text: "check We're exploring options and will share more when appropriate.", channel_id: "C1", channel_name: "leadership" }), {});
     expect(text).toContain("EVASIVE");
