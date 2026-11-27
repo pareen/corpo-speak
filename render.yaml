@@ -1,0 +1,15 @@
+services:
+  - type: worker
+    name: corpo-speak-slack
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerCommand: node dist/cli.js slack
+    envVars:
+      - key: SLACK_BOT_TOKEN
+        sync: false
+      - key: SLACK_APP_TOKEN
+        sync: false
+      - key: CORPO_ORG_NAME
+        sync: false
+      - key: CORPO_DATABASE_URL
+        sync: false

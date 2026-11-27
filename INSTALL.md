@@ -4,7 +4,11 @@ Not technical? Start here.
 
 You end up with the bot in your Slack, your Telegram, or both. You bring your own model key. Message text stays on your machine. We do not store it.
 
-If you would rather hand the work to an AI, copy the prompt below into Cursor, Claude Code, Codex, Windsurf, ChatGPT, or a similar tool.
+Pick one host. They all run the same bot.
+
+- **Vercel.** Click a button. Slack talks to a public URL. Cards need a free Postgres database.
+- **Railway or Render.** A small server that stays on. Slack connects out. No public URL.
+- **Docker on a computer you control.** Same idea, on your own machine.
 
 ## Copy this into your AI
 
@@ -14,56 +18,81 @@ Set up Corpo Speak Detector for someone who is not an engineer. Use plain langua
 The public repo is https://github.com/pareen/corpo-speak
 The fork page is https://github.com/pareen/corpo-speak/fork
 
-Do these steps in order.
+First question, and wait for the answer: which host? Vercel, an always-on host (Railway or Render), or Docker on their own server. Then follow only that path. Also ask Slack, Telegram, or both, and set up only what they chose.
 
-1. Fork the repo into their GitHub account. If the gh command is already logged in, run: gh repo fork pareen/corpo-speak --clone
-If gh is not logged in, open https://github.com/pareen/corpo-speak/fork and tell them which button to click. Then clone their fork onto this machine. Do not clone into a folder you cannot write.
+Shared rules for every path:
+- Fork first. If gh is logged in: gh repo fork pareen/corpo-speak --clone
+  If not, they open https://github.com/pareen/corpo-speak/fork and click Fork, then clone their fork.
+- A model is optional. OpenAI, Groq, Gemini, or Ollama at http://127.0.0.1:11434/v1 all work. A local server can leave CORPO_LLM_API_KEY blank and set CORPO_LLM_BASE_URL. They type the key on the host, not in this chat.
+- Company name and website (CORPO_ORG_NAME, CORPO_ORG_WEBSITE) go on the culture card. CORPO_BOARD_URL can stay https://corpo-speak-blond.vercel.app. Set CORPO_HIRING=true and CORPO_CAREERS_URL only if they are hiring.
+- Two test messages after the bot is in a channel. Direct: "The export failed at 14:10. I own the fix. It ships Friday." Evasive: "We're exploring options and will share more when appropriate." Slack: /corpo check, then the sentence. Telegram: /check, then the sentence.
+- A culture card needs 40 scored messages across 7 days, and a database that keeps them. Then /corpo card 30d, or /card 30d, or npx tsx src/cli.ts card 30d. Publish sends totals, period, sample size, company, site, logo, hiring link, and the card image. Message text stays on their host.
+- If a step fails, stop and say what you see. Do not invent tokens. Do not print a secret back.
 
-2. Ask whether they want Slack, Telegram, or both. Wait for the answer. Set up only the channels they chose.
-
-3. Slack, only if they chose it. Open https://api.slack.com/apps. Click Create New App, then From an app manifest. They pick their workspace. For Vercel or any HTTPS host, paste slack/manifest.webhook.yml and replace every YOUR-HOST with their deployment origin (no trailing slash) before they click Next. For a long-running bot on their own machine, paste slack/manifest.socket.yml instead. Click Create. Open Basic Information and have them copy the Signing Secret into the host's environment settings, not into this chat. Open OAuth and Permissions, install the app to the workspace, and have them copy the Bot User OAuth Token the same way. Invite the bot to the channel they care about. Reactions are on in every channel the bot joins unless an admin runs /corpo disable, or they set SLACK_REACTION_CHANNELS to a list of channel ids.
-
-4. Telegram, only if they chose it. Open Telegram and message @BotFather. Send /newbot. They pick a display name and a username that ends in "bot". BotFather replies with a token. They put that token in the host's environment settings, not in this chat. If the bot will sit in a group, they send /setprivacy to BotFather, choose the bot, and turn privacy off. Then they remove the bot from the group and add it again, or it will not see ordinary messages.
-
-5. Get an OpenAI-compatible model key. OpenAI works. Cheaper or free options work too: Groq, Gemini's OpenAI-compatible endpoint, or a local server such as Ollama at http://127.0.0.1:11434/v1. They type the key on the host's settings screen. Do not ask them to paste it here. A local model can leave CORPO_LLM_API_KEY blank and set CORPO_LLM_BASE_URL to that server.
-
-6. Deploy. For webhooks with no server to babysit, open this link. It creates a Vercel project on their account:
+Path A. Vercel.
+1. Deploy first, so there is a real URL. Open:
 https://vercel.com/new/clone?repository-url=https://github.com/pareen/corpo-speak&project-name=corpo-speak&env=CORPO_LLM_API_KEY,CORPO_LLM_BASE_URL,CORPO_LLM_MODEL,CORPO_LLM_PREFILTER,CORPO_THRESHOLD,CORPO_STORAGE,CORPO_RETENTION,CORPO_RETENTION_DAYS,CORPO_DATABASE_URL,SLACK_BOT_TOKEN,SLACK_SIGNING_SECRET,SLACK_REACTION,SLACK_REACTION_CHANNELS,TELEGRAM_BOT_TOKEN,TELEGRAM_WEBHOOK_SECRET,TELEGRAM_REACTION,TELEGRAM_REACTION_CHATS,CORPO_ORG_NAME,CORPO_ORG_WEBSITE,CORPO_ORG_SECTOR,CORPO_ORG_LOGO,CORPO_HIRING,CORPO_CAREERS_URL,CORPO_PUBLIC_URL,CORPO_BOARD_URL,BLOB_READ_WRITE_TOKEN
-After they fork, change repository-url to their fork if they want Vercel to track their copy. Framework: Other. Leave the build command empty. They fill env vars on the Vercel form. A culture card requires CORPO_DATABASE_URL. Create a free Postgres project at https://neon.tech, copy the connection string, and set that variable. Without it the bot still scores and reacts, and /corpo card explains what to add. Leave BLOB_READ_WRITE_TOKEN blank unless this deployment hosts its own board.
-If they want a machine they control, use Docker from the fork: docker compose up --build. They create a .env file on that machine. They do not paste it into this chat.
+After they fork, change repository-url to their fork. Framework: Other. Leave the build command empty.
+2. Cards need Postgres. They create a free project at https://neon.tech, copy the connection string, and set CORPO_DATABASE_URL on Vercel. Leave BLOB_READ_WRITE_TOKEN blank unless this deployment hosts its own board.
+3. Read the deployment URL (https://something.vercel.app, no trailing slash). Open slack/manifest.webhook.yml and replace every YOUR-HOST with that URL. Show them the filled file. They open https://api.slack.com/apps, Create New App, From an app manifest, paste that file, and create it. Signing secret and bot token go into the Vercel env settings, not this chat. Then they invite the bot.
+4. Telegram, if they chose it: @BotFather /newbot. Token goes in the Vercel settings. In a group, /setprivacy off, then remove and re-add the bot. They set TELEGRAM_WEBHOOK_SECRET, then run the setWebhook command from SELF_HOSTING.md in their own terminal.
 
-7. Set the env vars for the channels they chose, plus CORPO_ORG_NAME and CORPO_ORG_WEBSITE (the name and site on the culture card). CORPO_BOARD_URL can stay https://corpo-speak-blond.vercel.app if they want the public board. Set CORPO_HIRING=true and CORPO_CAREERS_URL only if they are hiring.
+Path B. Railway or Render (always on, Socket Mode).
+1. They do not need a public URL. The bot connects out to Slack.
+2. Railway: https://railway.com/new — New project, Deploy from their GitHub fork, Dockerfile. Set the start command to: node dist/cli.js slack
+   Render: https://render.com/deploy?repo=https://github.com/pareen/corpo-speak and point the repo at their fork. render.yaml starts the Slack worker. Add a second worker with start command node dist/cli.js telegram only if they chose Telegram.
+3. Slack manifest is slack/manifest.socket.yml. No YOUR-HOST to replace. They paste it at https://api.slack.com/apps, create the app, install it, and put the bot token (xoxb-) and the app-level token (xapp-, connections:write) in the host's env. Not in this chat.
+4. SQLite needs a disk, or they set CORPO_DATABASE_URL to Neon (https://neon.tech) if they want a card. Without storage the bot still scores and reacts, and /corpo card explains what to add.
 
-8. Point the webhooks at their host, after it is up. Slack Event Subscriptions: https://THEIR-HOST/api/slack/events. Slack slash command: https://THEIR-HOST/api/slack/command. Telegram: they run the setWebhook command from SELF_HOSTING.md in their own terminal, with their token, not in this chat. Set TELEGRAM_WEBHOOK_SECRET first and use that same value in the command.
+Path C. Docker on their own server.
+1. From their fork: cp .env.example .env and they fill tokens in that file on the machine. They do not paste the file here.
+2. docker compose up --build
+   That runs Slack, Telegram, and the MCP server, sharing /data/corpo.sqlite. A blank token makes that service exit. Delete the service from docker-compose.yml if they do not want it.
+3. Slack uses slack/manifest.socket.yml, same as Path B. No public URL.
+4. Postgres is optional. Set CORPO_DATABASE_URL and CORPO_STORAGE=postgres if they would rather not keep a SQLite file. Cards need one or the other.
 
-9. Verify with two messages. Direct: "The export failed at 14:10. I own the fix. It ships Friday." Evasive: "We're exploring options and will share more when appropriate." In Slack the command is /corpo check, then the sentence. In Telegram it is /check, then the sentence. The first should score as direct. The second should score as evasive.
-
-10. Culture card. It needs at least 40 scored messages across 7 days. Then, in Slack, /corpo card 30d. In Telegram, /card 30d. Or on the host: npx tsx src/cli.ts card 30d. Click Publish to board, or add --publish. Tell them what leaves the building: the totals, the period, the sample size, the company name, the site, the logo, the hiring link, and the card image. Message text stays on their machine.
-
-If a step fails, stop and say what you see. Do not invent tokens. Do not print a secret back.
+Reactions are on in every channel the bot joins. A workspace admin runs /corpo disable to turn that off for one channel. Set SLACK_REACTION_CHANNELS to a comma-separated list of channel ids to limit it, or to none to react nowhere.
 ```
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/pareen/corpo-speak&project-name=corpo-speak&env=CORPO_LLM_API_KEY,CORPO_LLM_BASE_URL,CORPO_LLM_MODEL,CORPO_LLM_PREFILTER,CORPO_THRESHOLD,CORPO_STORAGE,CORPO_RETENTION,CORPO_RETENTION_DAYS,CORPO_DATABASE_URL,SLACK_BOT_TOKEN,SLACK_SIGNING_SECRET,SLACK_REACTION,SLACK_REACTION_CHANNELS,TELEGRAM_BOT_TOKEN,TELEGRAM_WEBHOOK_SECRET,TELEGRAM_REACTION,TELEGRAM_REACTION_CHATS,CORPO_ORG_NAME,CORPO_ORG_WEBSITE,CORPO_ORG_SECTOR,CORPO_ORG_LOGO,CORPO_HIRING,CORPO_CAREERS_URL,CORPO_PUBLIC_URL,CORPO_BOARD_URL,BLOB_READ_WRITE_TOKEN)
 
-## Do it yourself
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/pareen/corpo-speak)
 
-1. Open https://github.com/pareen/corpo-speak/fork and click Fork. You now have your own copy.
-2. Decide: Slack, Telegram, or both.
-3. Slack: go to https://api.slack.com/apps, Create New App, From an app manifest. For Vercel, paste `slack/manifest.webhook.yml` and replace every `YOUR-HOST` with your site origin. For a machine you keep running, paste `slack/manifest.socket.yml`. Create it, install it. Put the bot token and the signing secret in the host's settings, not in a chat.
-4. Telegram: message @BotFather, send /newbot, follow the prompts. Put the token in the host's settings. In a group, turn privacy mode off with /setprivacy, then remove and re-add the bot.
-5. Get a model key from OpenAI, or a cheaper one from Groq or Gemini, or run Ollama on your own machine. Type the key into the host's settings.
-6. Click the Deploy with Vercel button above, or run `docker compose up --build` from your fork.
-7. Fill the env vars the form asks for. Company name and website are for the culture card. For a card, set CORPO_DATABASE_URL from a free Neon project (https://neon.tech). Leave it blank only if you do not want messages saved. Leave BLOB_READ_WRITE_TOKEN blank unless you host the board.
-8. If you used slack/manifest.webhook.yml, YOUR-HOST in that file is already the event URL and the slash command URL. Replace it before you create the app. For Telegram, run the setWebhook command in SELF_HOSTING.md on your own machine.
-9. Send two tests. `/corpo check The export failed at 14:10. I own the fix. It ships Friday.` should look direct. `/corpo check We're exploring options and will share more when appropriate.` should look evasive.
-10. After 40 messages and 7 days, run `/corpo card 30d` and click Publish to board.
+## Vercel
+
+Deploy first. You need the URL before you create the Slack app.
+
+1. Fork https://github.com/pareen/corpo-speak/fork.
+2. Click Deploy with Vercel. After you fork, point the link at your fork.
+3. Create a free database at https://neon.tech and set `CORPO_DATABASE_URL`. Cards need it. Leave `BLOB_READ_WRITE_TOKEN` blank unless you host the board yourself.
+4. Copy the deployment URL. In `slack/manifest.webhook.yml`, replace every `YOUR-HOST` with that URL and no trailing slash.
+5. At https://api.slack.com/apps, Create New App, From an app manifest, paste the filled file. Put the signing secret and the bot token in Vercel's settings.
+6. Invite the bot to a channel.
+
+## Railway or Render
+
+The bot stays running and opens the Slack connection itself. You do not publish a URL.
+
+1. Fork the repo.
+2. Railway: new project from your fork, Dockerfile, start command `node dist/cli.js slack`. Render: use the button above, then point it at your fork. `render.yaml` starts the Slack worker.
+3. Paste `slack/manifest.socket.yml` at https://api.slack.com/apps. You also need an app-level token (`xapp-`, scope `connections:write`) in `SLACK_APP_TOKEN`.
+4. For a culture card, add a disk for SQLite or set `CORPO_DATABASE_URL` to a Neon Postgres URL.
+
+## Docker on your own server
+
+1. Fork, clone, `cp .env.example .env`, and fill the tokens in that file.
+2. `docker compose up --build`
+3. Slack app from `slack/manifest.socket.yml`, same tokens as Railway.
+4. Messages sit in `/data/corpo.sqlite` unless you set `CORPO_DATABASE_URL`.
 
 ## FAQ
 
-**What does this cost?** The software is free. You pay your model provider, if you use one. A small model or a local one can be free. Vercel's hobby plan is enough for the webhook site. Docker on a computer you already have costs nothing extra.
+**Can I just use a Slack connector in my AI tool?** No. A connector lets your assistant read Slack for you. The detector needs its own Slack app installed in the workspace so it can see channel messages and react. Setup is pasting one prefilled manifest.
 
-**What is stored, and where?** On your host, only if you set a database. Full mode keeps message text. Scores mode keeps the score, the tactics, and short spans (80 characters total), not the message and not the rewrite. None keeps nothing. The public board, only if you click Publish, keeps the totals, the period, the sample size, your company name, site, logo, hiring link, and the card image. It does not keep message text or people's names. Cards need `CORPO_DATABASE_URL`. A free Postgres project is at https://neon.tech.
+**What does this cost?** The software is free. You pay your model provider, if you use one. A small model or a local one can be free. Vercel, Railway, and Render each have a free or cheap tier. Docker on a computer you already have costs nothing extra.
+
+**What is stored, and where?** On your host, only if you set a database. Full mode keeps message text. Scores mode keeps the score, the tactics, and short spans (80 characters total), not the message and not the rewrite. None keeps nothing. The public board, only if you click Publish, keeps the totals, the period, the sample size, your company name, site, logo, hiring link, and the card image. It does not keep message text or people's names. Cards need a database. A free Postgres project is at https://neon.tech. Docker can use the SQLite file instead.
 
 **Who sees the reports?** People in the Slack channel or Telegram chat where the bot is allowed to post. The public board shows only what you published.
 
-**How do I remove it?** Uninstall the Slack app, delete the Telegram bot in BotFather, and delete the Vercel project or stop Docker. `corpo card --unpublish` takes your row off the public board. Delete your database file if you stored messages.
+**How do I remove it?** Uninstall the Slack app, delete the Telegram bot in BotFather, and delete the host project or stop Docker. `corpo card --unpublish` takes your row off the public board. Delete your database if you stored messages.

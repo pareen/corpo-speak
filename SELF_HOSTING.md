@@ -58,6 +58,8 @@ Publish is the only way onto the public board. It posts a signed aggregate to `C
 
 ## 3. Slack app
 
+Vercel is one option. Railway, Render, and Docker on your own machine are the others. The non-technical steps are in `INSTALL.md`.
+
 **Socket Mode (a process that stays up).** Create the app from `slack/manifest.socket.yml`. Install it. Put the bot token and the app-level token in the environment. Invite the bot. Reactions are on in every channel it joins. A workspace admin runs `/corpo disable` to turn them off for one channel. Slack has no personal opt-out.
 
 **Webhooks (Vercel or any HTTPS host).** Create the app from `slack/manifest.webhook.yml`. Replace every `YOUR-HOST` with your origin, with no trailing slash, before you paste the manifest.
