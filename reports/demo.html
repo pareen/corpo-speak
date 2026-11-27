@@ -43,15 +43,6 @@
     box-shadow: var(--shadow);
     border: 1px solid rgba(27, 24, 20, 0.06);
   }
-  .eyebrow {
-    margin: 0 0 14px;
-    font-family: "Avenir Next", "Segoe UI", sans-serif;
-    font-size: 12px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--flag);
-    font-weight: 600;
-  }
   h1 {
     margin: 0;
     font-size: clamp(40px, 6vw, 68px);
@@ -135,16 +126,6 @@
     font-size: 28px;
     font-weight: 500;
     letter-spacing: -0.03em;
-  }
-  h2 span {
-    display: block;
-    margin-bottom: 4px;
-    font-family: "Avenir Next", "Segoe UI", sans-serif;
-    font-size: 11px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--brass);
-    font-weight: 600;
   }
   .table-wrap { overflow-x: auto; }
   table { width: 100%; border-collapse: collapse; font-size: 15px; }
@@ -266,7 +247,6 @@
 </head>
 <body>
 <main>
-  <p class="eyebrow">Internal memo · Corpo Speak Detector</p>
   <h1>Who is actually <em>saying</em> something.</h1>
   <p class="dek">47 messages from 7 people. 34 crossed the line (72%). The number under each name is how much jargon they carried, not a performance rating.</p>
   <p class="meta">
@@ -278,7 +258,7 @@
     <p class="quote"><mark title="no_commitment: No quantity. A direct note has a number.">Let&#39;s circle back and ta</mark><mark title="no_commitment: No date. &quot;Soon&quot; and &quot;when appropriate&quot; are not deadlines.">Let&#39;s circle back and ta</mark><mark title="no_owner: No one is on the hook. Name the person who does the next action.">Let&#39;s circle back and ta</mark><mark title="hedge: Defers the conversation without a time.">circle back</mark> and <mark title="hedge: Moves the decision out of the room.">take this offline</mark> so we can do a deep dive on the low-hanging fruit.</p>
     <p class="means">Direct: Say the fact in the first sentence. Name the owner. Name the date. Name the number.</p>
     <p class="who">Dana Cho · slack · #leadership · score 68 · Oct 27, 2026</p>
-  </blockquote><h2><span>Ranked by total score</span>Leaderboard</h2>
+  </blockquote><h2>Leaderboard</h2>
   <div class="table-wrap"><table>
     <thead><tr><th></th><th>Person</th><th>Messages</th><th>Avg</th><th>Flag rate</th><th>Load</th><th>Pattern</th></tr></thead>
     <tbody><tr>
@@ -338,14 +318,14 @@
         <td>62</td>
         <td>hedges commitments</td>
       </tr></tbody>
-  </table></div><h2><span>Average score by week</span>Over time</h2>
+  </table></div><h2>Over time</h2>
   <div class="chart"><svg viewBox="0 0 960 240" role="img" aria-label="Average corpo score by week"><line x1="32" y1="204" x2="944" y2="204" stroke="#e4dacb" stroke-width="1"/>
         <text x="24" y="208" text-anchor="end" font-size="11" fill="#6d645b" font-family="ui-monospace, Menlo, monospace">0</text><line x1="32" y1="157.5" x2="944" y2="157.5" stroke="#e4dacb" stroke-width="1"/>
         <text x="24" y="161.5" text-anchor="end" font-size="11" fill="#6d645b" font-family="ui-monospace, Menlo, monospace">25</text><line x1="32" y1="111" x2="944" y2="111" stroke="#e4dacb" stroke-width="1"/>
         <text x="24" y="115" text-anchor="end" font-size="11" fill="#6d645b" font-family="ui-monospace, Menlo, monospace">50</text><line x1="32" y1="64.5" x2="944" y2="64.5" stroke="#e4dacb" stroke-width="1"/>
         <text x="24" y="68.5" text-anchor="end" font-size="11" fill="#6d645b" font-family="ui-monospace, Menlo, monospace">75</text><line x1="32" y1="18" x2="944" y2="18" stroke="#e4dacb" stroke-width="1"/>
         <text x="24" y="22" text-anchor="end" font-size="11" fill="#6d645b" font-family="ui-monospace, Menlo, monospace">100</text><polyline fill="none" stroke="#1b1814" stroke-width="2.5" points="32.0,155.6 184.0,134.4 336.0,153.0 488.0,132.0 640.0,111.2 792.0,123.8 944.0,121.5"/><circle cx="32" cy="155.64" r="4" fill="#1b1814"><title>Oct 12: 26</title></circle><circle cx="184" cy="134.38285714285712" r="4" fill="#1b1814"><title>Oct 19: 37.4</title></circle><circle cx="336" cy="153.036" r="4" fill="#1b1814"><title>Oct 26: 27.4</title></circle><circle cx="488" cy="132.018" r="4" fill="#1b1814"><title>Nov 2: 38.7</title></circle><circle cx="640" cy="111.2325" r="4" fill="#9c2c1a"><title>Nov 9: 49.9</title></circle><circle cx="792" cy="123.7875" r="4" fill="#9c2c1a"><title>Nov 16: 43.1</title></circle><circle cx="944" cy="121.53999999999999" r="4" fill="#9c2c1a"><title>Nov 23: 44.3</title></circle><text x="32" y="228" text-anchor="middle" font-size="11" fill="#6d645b" font-family="ui-monospace, Menlo, monospace">Oct 12</text><text x="184" y="228" text-anchor="middle" font-size="11" fill="#6d645b" font-family="ui-monospace, Menlo, monospace">Oct 19</text><text x="336" y="228" text-anchor="middle" font-size="11" fill="#6d645b" font-family="ui-monospace, Menlo, monospace">Oct 26</text><text x="488" y="228" text-anchor="middle" font-size="11" fill="#6d645b" font-family="ui-monospace, Menlo, monospace">Nov 2</text><text x="640" y="228" text-anchor="middle" font-size="11" fill="#6d645b" font-family="ui-monospace, Menlo, monospace">Nov 9</text><text x="792" y="228" text-anchor="middle" font-size="11" fill="#6d645b" font-family="ui-monospace, Menlo, monospace">Nov 16</text><text x="944" y="228" text-anchor="middle" font-size="11" fill="#6d645b" font-family="ui-monospace, Menlo, monospace">Nov 23</text></svg></div>
-  <table class="sr-only"><caption>Weekly averages</caption><thead><tr><th>Week</th><th>Messages</th><th>Average</th><th>Flagged</th></tr></thead><tbody><tr><td>Oct 12</td><td>6</td><td>26</td><td>3</td></tr><tr><td>Oct 19</td><td>7</td><td>37.4</td><td>5</td></tr><tr><td>Oct 26</td><td>5</td><td>27.4</td><td>2</td></tr><tr><td>Nov 2</td><td>10</td><td>38.7</td><td>7</td></tr><tr><td>Nov 9</td><td>8</td><td>49.9</td><td>8</td></tr><tr><td>Nov 16</td><td>8</td><td>43.1</td><td>7</td></tr><tr><td>Nov 23</td><td>3</td><td>44.3</td><td>2</td></tr></tbody></table><h2><span>How people avoid the point</span>Tactics</h2><div class="phrases"><div class="phrase">
+  <table class="sr-only"><caption>Weekly averages</caption><thead><tr><th>Week</th><th>Messages</th><th>Average</th><th>Flagged</th></tr></thead><tbody><tr><td>Oct 12</td><td>6</td><td>26</td><td>3</td></tr><tr><td>Oct 19</td><td>7</td><td>37.4</td><td>5</td></tr><tr><td>Oct 26</td><td>5</td><td>27.4</td><td>2</td></tr><tr><td>Nov 2</td><td>10</td><td>38.7</td><td>7</td></tr><tr><td>Nov 9</td><td>8</td><td>49.9</td><td>8</td></tr><tr><td>Nov 16</td><td>8</td><td>43.1</td><td>7</td></tr><tr><td>Nov 23</td><td>3</td><td>44.3</td><td>2</td></tr></tbody></table><h2>Tactics</h2><div class="phrases"><div class="phrase">
         <div><b>names no date or number</b><br><small>names no date or number</small></div>
         <div class="track"><i style="width:100%"></i></div>
         <em>47</em>
@@ -369,7 +349,7 @@
         <div><b>stays abstract</b><br><small>stays abstract</small></div>
         <div class="track"><i style="width:4%"></i></div>
         <em>1</em>
-      </div></div><h2><span>Highest scores</span>Worst examples</h2><div class="examples"><article class="example">
+      </div></div><h2>Worst examples</h2><div class="examples"><article class="example">
         <p class="line"><mark title="no_commitment: No quantity. A direct note has a number.">Let&#39;s circle back and ta</mark><mark title="no_commitment: No date. &quot;Soon&quot; and &quot;when appropriate&quot; are not deadlines.">Let&#39;s circle back and ta</mark><mark title="no_owner: No one is on the hook. Name the person who does the next action.">Let&#39;s circle back and ta</mark><mark title="hedge: Defers the conversation without a time.">circle back</mark> and <mark title="hedge: Moves the decision out of the room.">take this offline</mark> so we can do a deep dive on the low-hanging fruit.</p>
         <p class="means">Direct: Say the fact in the first sentence. Name the owner. Name the date. Name the number.</p>
         <p class="who">It avoids naming the owner, the deadline, the number.</p>

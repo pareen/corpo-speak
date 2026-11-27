@@ -51,15 +51,6 @@ export function renderHtml(report: Report): string {
     box-shadow: var(--shadow);
     border: 1px solid rgba(27, 24, 20, 0.06);
   }
-  .eyebrow {
-    margin: 0 0 14px;
-    font-family: "Avenir Next", "Segoe UI", sans-serif;
-    font-size: 12px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--flag);
-    font-weight: 600;
-  }
   h1 {
     margin: 0;
     font-size: clamp(40px, 6vw, 68px);
@@ -143,16 +134,6 @@ export function renderHtml(report: Report): string {
     font-size: 28px;
     font-weight: 500;
     letter-spacing: -0.03em;
-  }
-  h2 span {
-    display: block;
-    margin-bottom: 4px;
-    font-family: "Avenir Next", "Segoe UI", sans-serif;
-    font-size: 11px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--brass);
-    font-weight: 600;
   }
   .table-wrap { overflow-x: auto; }
   table { width: 100%; border-collapse: collapse; font-size: 15px; }
@@ -274,7 +255,6 @@ export function renderHtml(report: Report): string {
 </head>
 <body>
 <main>
-  <p class="eyebrow">Internal memo · Corpo Speak Detector</p>
   <h1>Who is actually <em>saying</em> something.</h1>
   <p class="dek">${escapeHtml(intro(report))}</p>
   <p class="meta">
@@ -344,7 +324,7 @@ function leaderboard(report: Report): string {
       </tr>`;
     })
     .join("");
-  return `<h2><span>Ranked by total score</span>Leaderboard</h2>
+  return `<h2>Leaderboard</h2>
   <div class="table-wrap"><table>
     <thead><tr><th></th><th>Person</th><th>Messages</th><th>Avg</th><th>Flag rate</th><th>Load</th><th>Pattern</th></tr></thead>
     <tbody>${rows}</tbody>
@@ -352,7 +332,7 @@ function leaderboard(report: Report): string {
 }
 
 function trendBlock(report: Report): string {
-  return `<h2><span>Average score by week</span>Over time</h2>
+  return `<h2>Over time</h2>
   <div class="chart">${trendSvg(report.trend)}</div>
   ${trendTable(report.trend)}`;
 }
@@ -413,7 +393,7 @@ function phraseBlock(report: Report): string {
       </div>`;
     })
     .join("");
-  return `<h2><span>How people avoid the point</span>Tactics</h2><div class="phrases">${rows || "<p class=\"empty\">No avoidance tactics in this range.</p>"}</div>`;
+  return `<h2>Tactics</h2><div class="phrases">${rows || "<p class=\"empty\">No avoidance tactics in this range.</p>"}</div>`;
 }
 
 function examples(report: Report): string {
@@ -427,5 +407,5 @@ function examples(report: Report): string {
       </article>`,
     )
     .join("");
-  return `<h2><span>Highest scores</span>Worst examples</h2><div class="examples">${cards}</div>`;
+  return `<h2>Worst examples</h2><div class="examples">${cards}</div>`;
 }

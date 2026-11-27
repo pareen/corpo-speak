@@ -28,7 +28,7 @@ export function renderCardSvg(face: CardFace, size: CardSize): string {
   const orgSize = compact ? 46 : 54;
   const tierSize = compact ? 34 : 40;
   const statSize = compact ? 64 : 76;
-  const yOrg = compact ? 118 : 132;
+  const yOrg = compact ? 86 : 96;
   const yTier = yOrg + (compact ? 52 : 62);
   const yStats = yTier + (compact ? 108 : 124);
   const yPills = yStats + (compact ? 88 : 100);
@@ -64,9 +64,6 @@ export function renderCardSvg(face: CardFace, size: CardSize): string {
   </defs>
   <rect width="${size.width}" height="${size.height}" fill="#12110e"/>
   <rect width="${size.width}" height="${size.height}" fill="url(#glow)"/>
-  <text x="${pad}" y="42" fill="#e2a53a" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-size="13" letter-spacing="3">CORPO SPEAK</text>
-  <text x="${size.width - pad}" y="42" text-anchor="end" fill="#b7ab9a" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-size="13" letter-spacing="2">SELF-REPORTED · ${esc(face.stats.periodLabel.toUpperCase())}</text>
-  <line x1="${pad}" y1="58" x2="${size.width - pad}" y2="58" stroke="#2c2822"/>
   ${logo}
   <text x="${nameX}" y="${yOrg}" fill="#f3ecdf" font-family="Liberation Serif, DejaVu Serif, serif" font-size="${orgSize}">${esc(face.orgName)}</text>
   <text x="${pad}" y="${yTier}" fill="${tierColor}" font-family="Liberation Serif, DejaVu Serif, serif" font-size="${tierSize}" font-style="italic">${esc(face.stats.tierLabel)}</text>
