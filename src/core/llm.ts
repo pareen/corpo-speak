@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { z } from "zod";
 import type { Analysis } from "../types.js";
 import { isTactic } from "../types.js";
+import { mergeFindings } from "../reports/highlight.js";
 import { log } from "../util.js";
 
 const findingSchema = z.object({
@@ -104,7 +105,7 @@ export async function llmEvaluate(request: LlmRequest): Promise<Analysis | null>
         evasion: clampScore(parsed.dimensions?.evasion ?? score),
         signal: clampScore(parsed.dimensions?.signal ?? 100 - score),
       },
-      findings,
+      findings: mergeFindings(request.text, findings),
       hiding: parsed.hiding?.trim() || request.heuristic.hiding,
       questions: (parsed.questions ?? request.heuristic.questions).map((item) => item.trim()).filter(Boolean).slice(0, 5),
       rewrite: parsed.rewrite?.trim() || request.heuristic.rewrite,
@@ -128,7 +129,7 @@ Dimensions are 0-100. specificity, directness, ownership, commitment, candour, a
 
 Tactics, use only these: vagueness, hedge, no_owner, no_commitment, buried_news, deflection, padding.
 findings.quote must be an exact substring of the message.
-rewrite is the same content in a direct style: fact first, owner named, number, date, bad news in plain words. Do not add facts that were not implied. If the original hid a fact, the rewrite says the fact is missing ("Owner: unnamed. Date: none.").
+rewrite is this message only, in a direct style: fact first, owner, number, date, bad news in plain words. Do not reuse a stock sentence. Do not invent facts. Where the message hid a fact, use the placeholders [owner], [date], and [number]. hiding names the tactics in this message and what is missing.
 
 Reply with JSON only:
 {"score": number, "verdict": "direct"|"mixed"|"evasive", "dimensions": {"specificity": n, "directness": n, "ownership": n, "commitment": n, "candour": n, "evasion": n, "signal": n}, "findings": [{"quote": string, "tactic": string, "why": string}], "hiding": string, "questions": [string], "rewrite": string}`;

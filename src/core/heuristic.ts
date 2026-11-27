@@ -1,4 +1,6 @@
 import type { Analysis, Dimensions, Finding, Tactic } from "../types.js";
+import { tacticLabel } from "../types.js";
+import { mergeFindings } from "../reports/highlight.js";
 import { clamp } from "../util.js";
 
 const HEDGE_PATTERNS: Array<{ re: RegExp; why: string }> = [
@@ -133,10 +135,10 @@ export function evaluateHeuristic(text: string, options: { threshold?: number; c
   score = clamp(Math.round(score), 0, 100);
 
   const questions = directQuestions({ number, date, owner, context: options.context });
-  const hiding = hidingLine(findings, { number, date, owner });
-  const rewrite = roughRewrite(trimmed, { number, date, owner, questions });
+  const hiding = hidingLine(trimmed, findings, { number, date, owner });
+  const rewrite = roughRewrite(trimmed, { number, date, owner });
   const dimensions = dimensionsFrom(score, { number, date, owner, candour, nominalRatio, deflection: Boolean(unanswered) });
-  return finish(trimmed, score, threshold, "heuristic", dedupe(findings), hiding, questions, rewrite, options.context, dimensions);
+  return finish(trimmed, score, threshold, "heuristic", mergeFindings(trimmed, dedupe(findings)), hiding, questions, rewrite, options.context, dimensions);
 }
 
 function hasNumber(text: string): boolean {
@@ -188,28 +190,38 @@ function directQuestions(facts: { number: boolean; date: boolean; owner: boolean
   return questions.slice(0, 4);
 }
 
-function hidingLine(findings: Finding[], facts: { number: boolean; date: boolean; owner: boolean }): string {
-  if (findings.length === 0 && facts.number && facts.owner) return "The message states a fact and an owner.";
-  const missing = [
-    !facts.owner ? "the owner" : "",
-    !facts.date ? "the deadline" : "",
-    !facts.number ? "the number" : "",
-  ].filter(Boolean);
-  if (missing.length === 0) return "A hedge is doing the work of a decision.";
-  return `It avoids naming ${missing.join(", ")}.`;
+function hidingLine(text: string, findings: Finding[], facts: { number: boolean; date: boolean; owner: boolean }): string {
+  const quoted = new Map<Tactic, string[]>();
+  for (const finding of findings) {
+    if (finding.start === 0 && finding.end === text.length) continue;
+    const quote = text.slice(finding.start, finding.end).trim();
+    if (!quote) continue;
+    const list = quoted.get(finding.tactic) ?? [];
+    if (!list.includes(quote)) list.push(quote);
+    quoted.set(finding.tactic, list);
+  }
+  const parts = [...quoted.entries()].map(([tactic, quotes]) => `${tacticLabel(tactic)} (${quotes.map((quote) => `"${quote}"`).join(", ")})`);
+  const missing = [!facts.owner ? "the owner" : "", !facts.date ? "the date" : "", !facts.number ? "the number" : ""].filter(Boolean);
+  if (missing.length > 0) parts.push(`Missing ${missing.join(", ")}.`);
+  if (parts.length === 0) {
+    return facts.number && facts.owner ? "The message states a fact and an owner." : "A hedge is doing the work of a decision.";
+  }
+  return parts.join(". ").replace(/\.\./g, ".");
 }
 
-function roughRewrite(text: string, facts: { number: boolean; date: boolean; owner: boolean; questions: string[] }): string {
-  if (facts.number && facts.date && facts.owner && !PADDING.test(text) && !/\bexploring options\b/i.test(text)) {
-    return text;
+function roughRewrite(text: string, facts: { number: boolean; date: boolean; owner: boolean }): string {
+  const clean = text.trim().replace(/\s+/g, " ");
+  if (facts.number && facts.date && facts.owner && !PADDING.test(clean) && !HEDGE_PATTERNS.some((hedge) => hedge.re.test(clean))) {
+    return clean;
   }
-  const bits = [
-    "Say the fact in the first sentence.",
-    facts.owner ? "" : "Name the owner.",
-    facts.date ? "" : "Name the date.",
-    facts.number ? "" : "Name the number.",
+  const extras = [
+    !facts.owner && !facts.date ? "[owner] owns this by [date]." : "",
+    !facts.owner && facts.date ? "[owner] owns the next step." : "",
+    facts.owner && !facts.date ? "The date is [date]." : "",
+    !facts.number ? "The number is [number]." : "",
   ].filter(Boolean);
-  return bits.join(" ");
+  const sentence = /[.!?]$/.test(clean) ? clean : `${clean}.`;
+  return [sentence, ...extras].join(" ");
 }
 
 function dimensionsFrom(

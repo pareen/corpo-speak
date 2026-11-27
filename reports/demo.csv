@@ -1,8 +1,8 @@
 rank,author_name,author_id,platforms,messages,avg_score,flag_rate,flagged,load,pattern,top_tactic,top_tactic_count
-1,Dana Cho,U_DANA,slack|document,10,54.7,1.0000,10,547,mostly avoids ownership,no_owner,10
-2,Lina Ortega,U_LINA,slack|document,8,51.5,1.0000,8,412,mostly avoids ownership,no_owner,8
-3,Marcus Hale,U_MARCUS,slack|document,9,28.7,0.4444,4,258,hedges commitments,no_commitment,9
-4,Priya Shah,U_PRIYA,slack,6,32,0.6667,4,192,hedges commitments,no_commitment,6
-5,Chris Adelman,U_CHRIS,slack,5,36.4,0.8000,4,182,mostly avoids ownership,no_owner,5
-6,Samira Qureshi,T_SAMIRA,telegram,4,41.5,0.7500,3,166,hedges commitments,no_commitment,4
-7,Evan Brooks,U_EVAN,slack,5,12.4,0.2000,1,62,hedges commitments,no_commitment,5
+1,Dana Cho,U_DANA,slack|document,10,68,0.9000,9,680,mostly avoids ownership,no_owner,6
+2,Lina Ortega,U_LINA,slack|document,8,66,1.0000,8,528,mostly avoids ownership,no_owner,6
+3,Marcus Hale,U_MARCUS,slack|document,9,40.2,0.5556,5,362,mostly avoids ownership,no_owner,5
+4,Chris Adelman,U_CHRIS,slack,5,49.2,0.8000,4,246,mostly avoids ownership,no_owner,5
+5,Priya Shah,U_PRIYA,slack,6,40.7,0.6667,4,244,mostly avoids ownership,no_owner,4
+6,Samira Qureshi,T_SAMIRA,telegram,4,57.5,0.7500,3,230,hedges commitments,hedge,2
+7,Evan Brooks,U_EVAN,slack,5,5.2,0.0000,0,26,hedges commitments,no_commitment,2
