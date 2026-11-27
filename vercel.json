@@ -5,7 +5,6 @@
   "rewrites": [{ "source": "/mcp", "destination": "/api/mcp" }],
   "functions": {
     "api/**/*.ts": {
-      "includeFiles": "config/lexicon.json",
       "maxDuration": 30
     }
   }

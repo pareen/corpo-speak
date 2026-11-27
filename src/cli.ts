@@ -12,7 +12,7 @@ import { renderMarkdown } from "./reports/markdown.js";
 import { writeReport, type ReportFormat } from "./reports/write.js";
 import { seedDatabase } from "./seed.js";
 import { startSlack } from "./slack/app.js";
-import { openStore } from "./storage/db.js";
+import { openDatabase } from "./storage/open.js";
 import { startTelegram } from "./telegram/app.js";
 import { CorpoError, log } from "./util.js";
 
@@ -24,7 +24,7 @@ program
 
 program
   .command("check")
-  .description("Score text and print the flagged phrases plus a plain-English translation")
+  .description("Score a message for evasion and print a direct rewrite")
   .argument("[text...]", "text to score; use - or omit it to read stdin")
   .option("-t, --threshold <number>", "flag line from 0 to 100", parseThreshold)
   .option("--json", "print the analysis as JSON")
@@ -45,7 +45,7 @@ program
   .option("--json", "print the scan as JSON")
   .option("--no-llm", "stay on the rules scorer")
   .action(async (target: string, options: { author?: string; save?: boolean; json?: boolean; llm?: boolean }) => {
-    const store = options.save === false ? undefined : openStore();
+    const store = options.save === false ? undefined : await openDatabase();
     const result = await scanTarget(target, {
       author: options.author,
       save: options.save,
@@ -79,8 +79,8 @@ program
       seed?: boolean;
     }) => {
       const format = parseFormat(options.format);
-      const store = openStore();
-      if (options.seed !== false && store.countItems() === 0) {
+      const store = await openDatabase();
+      if (options.seed !== false && (await Promise.resolve(store.countItems())) === 0) {
         const count = await seedDatabase(store);
         log(`Database was empty. Loaded ${count} demo messages. Pass --no-seed to skip that.`);
       }
@@ -91,7 +91,7 @@ program
         from: parseBoundary(options.from, false),
         to: parseBoundary(options.to, true),
       };
-      const items = store.listItems(filter);
+      const items = await Promise.resolve(store.listItems(filter));
       const report = buildReport(items, { filter, threshold: loadConfig().threshold });
       const out = format === "all" && !options.out ? "reports/corpo-report" : options.out;
       if (out) {
@@ -111,7 +111,7 @@ program
   .description("Load the demo corpus so reports have something to show")
   .option("--reset", "delete every stored row before loading the demo")
   .action(async (options: { reset?: boolean }) => {
-    const count = await seedDatabase(openStore(), { reset: options.reset });
+    const count = await seedDatabase(await openDatabase(), { reset: options.reset });
     log(options.reset ? `Reset the database and loaded ${count} demo messages.` : `Loaded ${count} demo messages.`);
   });
 

@@ -1,5 +1,5 @@
 import { analyzeText, type AnalyzeOptions } from "./core/detect.js";
-import type { Store } from "./storage/db.js";
+import type { AnyStore } from "./storage/open.js";
 import type { Analysis, Platform } from "./types.js";
 
 export interface Incoming {
@@ -11,6 +11,7 @@ export interface Incoming {
   text: string;
   timestamp?: number;
   sourceRef?: string | null;
+  context?: string;
 }
 
 export interface Decision {
@@ -21,20 +22,20 @@ export interface Decision {
   reason: "empty" | "opted_out" | "below_threshold" | "reactions_disabled" | "duplicate" | "flagged";
 }
 
-export async function evaluateMessage(incoming: Incoming, store: Store, options: AnalyzeOptions = {}): Promise<Decision> {
+export async function evaluateMessage(incoming: Incoming, store: AnyStore, options: AnalyzeOptions = {}): Promise<Decision> {
   const text = incoming.text.trim();
   if (!text) {
     const analysis = await analyzeText("", { ...options, useLlm: false });
     return { analysis, recorded: false, inserted: false, react: false, reason: "empty" };
   }
-  if (store.isOptedOut(incoming.platform, incoming.authorId)) {
+  if (incoming.platform !== "slack" && (await Promise.resolve(store.isOptedOut(incoming.platform, incoming.authorId)))) {
     const analysis = await analyzeText(text, { ...options, useLlm: false });
     return { analysis, recorded: false, inserted: false, react: false, reason: "opted_out" };
   }
-  const channel = store.getChannel(incoming.platform, incoming.channelId);
+  const channel = await Promise.resolve(store.getChannel(incoming.platform, incoming.channelId));
   const threshold = options.threshold ?? channel.threshold ?? undefined;
-  const analysis = await analyzeText(text, { ...options, threshold });
-  const saved = store.upsertItem({
+  const analysis = await analyzeText(text, { ...options, threshold, context: incoming.context });
+  const saved = await Promise.resolve(store.upsertItem({
     platform: incoming.platform,
     channelId: incoming.channelId,
     channelName: incoming.channelName,
@@ -45,11 +46,14 @@ export async function evaluateMessage(incoming: Incoming, store: Store, options:
     score: analysis.score,
     flagged: analysis.flagged,
     threshold: analysis.threshold,
-    phrases: analysis.phrases,
-    translation: analysis.translation,
+    findings: analysis.findings,
+    rewrite: analysis.rewrite,
+    hiding: analysis.hiding,
+    questions: analysis.questions,
+    verdict: analysis.verdict,
     tier: analysis.tier,
     sourceRef: incoming.sourceRef ?? null,
-  });
+  }));
   if (!saved.inserted) {
     return { analysis, recorded: true, inserted: false, react: false, reason: "duplicate" };
   }

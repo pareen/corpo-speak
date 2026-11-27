@@ -36,9 +36,9 @@ describe("serverless http", () => {
   });
 
   it("scores a slash-command check against the rules", async () => {
-    const text = await handleSlackCommand(new URLSearchParams({ text: "check Let's circle back and leverage our synergies", channel_id: "C1", channel_name: "leadership" }), {});
-    expect(text).toContain("FLAGGED");
-    expect(text).toContain("talk again later");
+    const text = await handleSlackCommand(new URLSearchParams({ text: "check We're exploring options and will share more when appropriate.", channel_id: "C1", channel_name: "leadership" }), {});
+    expect(text).toContain("EVASIVE");
+    expect(text).toContain("exploring options");
   });
 
   it("answers Telegram /check without calling Telegram when no token is set", async () => {
@@ -68,7 +68,7 @@ describe("serverless http", () => {
       method: "tools/call",
       params: { name: "score_text", arguments: { text: "Let's circle back and leverage our synergies to move the needle" } },
     });
-    expect(JSON.stringify(scored.body)).toContain("talk again later");
+    expect(JSON.stringify(scored.body)).toContain("heuristic");
     const notice = await handleMcpRpc({ jsonrpc: "2.0", method: "notifications/initialized" });
     expect(notice.status).toBe(202);
   });

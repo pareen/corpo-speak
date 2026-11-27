@@ -18,19 +18,20 @@ function item(partial: Partial<Item> & Pick<Item, "authorId" | "authorName" | "s
     score: partial.score,
     flagged: partial.flagged ?? partial.score >= 40,
     threshold: partial.threshold ?? 40,
-    phrases: partial.phrases ?? [
+    findings: partial.findings ?? [
       {
-        phrase: "circle back",
-        canonical: "circle back",
-        category: "meeting_speak",
+        text: "circle back",
         start: 6,
         end: 17,
-        weight: 26,
-        plain: "talk again later",
+        tactic: "hedge",
+        why: "Defers the point.",
       },
     ],
-    translation: partial.translation ?? "Let's talk again later.",
-    tier: "rules",
+    rewrite: partial.rewrite ?? "Name the date.",
+    hiding: partial.hiding ?? "the date",
+    questions: partial.questions ?? ["By when?"],
+    verdict: partial.verdict ?? "evasive",
+    tier: "heuristic",
     sourceRef: partial.sourceRef ?? null,
   };
 }
@@ -61,8 +62,11 @@ describe("report generator", () => {
       timestamp: Date.UTC(2026, 9, 14, 16),
       text: "The fix is deployed.",
       flagged: false,
-      phrases: [],
-      translation: "The fix is deployed.",
+      findings: [],
+      rewrite: "The fix is deployed.",
+      hiding: "",
+      questions: [],
+      verdict: "direct",
     }),
   ];
 
@@ -74,12 +78,13 @@ describe("report generator", () => {
     expect(dana.avgScore).toBe(70);
     expect(dana.flagRate).toBe(1);
     expect(dana.load).toBe(140);
-    expect(dana.topPhrases[0]?.phrase).toBe("circle back");
+    expect(dana.topTactics[0]?.tactic).toBe("hedge");
+    expect(dana.pattern).toContain("hedges");
     expect(dana.worst[0]?.score).toBe(90);
     expect(report.totals.messages).toBe(3);
     expect(report.totals.flagged).toBe(2);
     expect(report.totals.flagRate).toBeCloseTo(2 / 3);
-    expect(report.phrases[0]?.phrase).toBe("circle back");
+    expect(report.tactics[0]?.tactic).toBe("hedge");
     expect(report.trend.map((point) => point.bucket)).toEqual(["Oct 12", "Oct 19"]);
     expect(report.trend[0]?.count).toBe(2);
     expect(report.worst[0]?.authorName).toBe("Dana Cho");

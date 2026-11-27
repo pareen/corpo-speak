@@ -1,0 +1,10 @@
+# Contributing
+
+Corpo Speak is a small tool. Changes should stay small.
+
+- The detector judges avoidance: missing owner, date, number, buried news, or a reply that does not answer the question. Do not bring back a buzzword list as the score.
+- Keep the heuristic honest and labeled `heuristic`. It is the path with no API key.
+- The LLM prompt lives next to the rubric in `docs/research.md`. If you change the dimensions, update the research note and `evals/corpus.json`.
+- Run `npm test` and `npm run eval`. The eval must keep flagging buzzword-free evasion and must not flag a direct message only because it contains jargon.
+- Do not add telemetry, a default remote host, or a call to anyone else's deployment.
+- Secrets stay in the environment. Do not commit `.env`.

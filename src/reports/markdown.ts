@@ -1,5 +1,5 @@
 import type { Report } from "./build.js";
-import { categoryLabel } from "../types.js";
+import { tacticLabel } from "../types.js";
 import { formatNumber, formatPercent, formatStamp } from "../util.js";
 import { highlightMarkdown } from "./highlight.js";
 
@@ -20,10 +20,10 @@ export function renderMarkdown(report: Report): string {
   lines.push("");
   lines.push("## Leaderboard");
   lines.push("");
-  lines.push("| Rank | Person | Messages | Avg | Flag rate | Load | Top phrase |");
+  lines.push("| Rank | Person | Messages | Avg | Flag rate | Load | Pattern |");
   lines.push("| ---: | --- | ---: | ---: | ---: | ---: | --- |");
   report.people.forEach((person, index) => {
-    const top = person.topPhrases[0]?.phrase ?? "—";
+    const top = person.pattern;
     lines.push(
       `| ${index + 1} | ${escapePipes(person.authorName)} | ${person.count} | ${formatNumber(person.avgScore)} | ${formatPercent(person.flagRate)} | ${person.load} | ${escapePipes(top)} |`,
     );
@@ -37,13 +37,13 @@ export function renderMarkdown(report: Report): string {
     lines.push(`| ${point.bucket} | ${point.count} | ${formatNumber(point.avgScore)} | ${point.flagged} |`);
   }
   lines.push("");
-  lines.push("## Phrases");
+  lines.push("## Avoidance tactics");
   lines.push("");
-  if (report.phrases.length === 0) {
-    lines.push("No phrases flagged.");
+  if (report.tactics.length === 0) {
+    lines.push("No avoidance tactics in this range.");
   } else {
-    for (const phrase of report.phrases) {
-      lines.push(`- **${phrase.phrase}** · ${categoryLabel(phrase.category)} · ${phrase.count}`);
+    for (const tactic of report.tactics) {
+      lines.push(`- **${tactic.label}** · ${tacticLabel(tactic.tactic)} · ${tactic.count}`);
     }
   }
   lines.push("");
@@ -52,9 +52,11 @@ export function renderMarkdown(report: Report): string {
   for (const example of report.worst) {
     lines.push(`### ${example.authorName} · ${example.score} · ${example.platform} · ${example.channelName}`);
     lines.push("");
-    lines.push(`> ${highlightMarkdown(example.text, example.phrases)}`);
+    lines.push(`> ${highlightMarkdown(example.text, example.findings)}`);
     lines.push("");
-    lines.push(`Means: ${example.translation}`);
+    lines.push(`Direct version: ${example.rewrite}`);
+    lines.push("");
+    lines.push(example.hiding);
     lines.push("");
     lines.push(`${formatStamp(example.timestamp)}`);
     lines.push("");

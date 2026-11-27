@@ -2,7 +2,7 @@ import { analyzeText } from "../core/detect.js";
 import { formatScan, scanTarget } from "../docs/scan.js";
 import { buildReport, type Report } from "../reports/build.js";
 import { renderMarkdown } from "../reports/markdown.js";
-import type { Store } from "../storage/db.js";
+import type { AnyStore } from "../storage/open.js";
 import { loadConfig } from "../config.js";
 import { CorpoError } from "../util.js";
 
@@ -21,18 +21,21 @@ export async function scoreTextTool(text: string, threshold?: number) {
 export async function translateTool(text: string) {
   const analysis = await analyzeText(text);
   return {
-    translation: analysis.translation,
+    rewrite: analysis.rewrite,
     score: analysis.score,
     tier: analysis.tier,
-    phrases: analysis.phrases.map((phrase) => ({
-      phrase: phrase.phrase,
-      plain: phrase.plain,
-      category: phrase.category,
+    verdict: analysis.verdict,
+    hiding: analysis.hiding,
+    questions: analysis.questions,
+    findings: analysis.findings.map((finding) => ({
+      text: finding.text,
+      tactic: finding.tactic,
+      why: finding.why,
     })),
   };
 }
 
-export async function scanDocumentTool(target: string, store: Store, save = true) {
+export async function scanDocumentTool(target: string, store: AnyStore, save = true) {
   const result = await scanTarget(target, { store, save, useLlm: true });
   return {
     title: result.title,
@@ -48,14 +51,14 @@ export async function scanDocumentTool(target: string, store: Store, save = true
         score: passage.analysis.score,
         flagged: passage.analysis.flagged,
         text: passage.text,
-        translation: passage.analysis.translation,
-        phrases: passage.analysis.phrases.map((phrase) => phrase.phrase),
+        rewrite: passage.analysis.rewrite,
+        tactics: passage.analysis.findings.map((finding) => finding.tactic),
       })),
     text: formatScan(result),
   };
 }
 
-export function reportFromStore(store: Store, query: ReportQuery): { report: Report; markdown: string } {
+export async function reportFromStore(store: AnyStore, query: ReportQuery): Promise<{ report: Report; markdown: string }> {
   const filter = {
     platform: query.platform,
     channel: query.channel,
@@ -63,7 +66,7 @@ export function reportFromStore(store: Store, query: ReportQuery): { report: Rep
     from: parseBoundary(query.from, false),
     to: parseBoundary(query.to, true),
   };
-  const items = store.listItems(filter);
+  const items = await Promise.resolve(store.listItems(filter));
   const report = buildReport(items, { filter, threshold: loadConfig().threshold });
   return { report, markdown: renderMarkdown(report) };
 }

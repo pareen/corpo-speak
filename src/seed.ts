@@ -1,5 +1,5 @@
 import { analyzeText } from "./core/detect.js";
-import type { Store } from "./storage/db.js";
+import type { AnyStore } from "./storage/open.js";
 import type { Item, Platform } from "./types.js";
 
 export interface SeedMessage {
@@ -442,12 +442,12 @@ export const SEED: SeedMessage[] = [
   },
 ];
 
-export async function seedDatabase(store: Store, options: { reset?: boolean } = {}): Promise<number> {
-  if (options.reset) store.reset();
-  else store.deleteSeed();
+export async function seedDatabase(store: AnyStore, options: { reset?: boolean } = {}): Promise<number> {
+  if (options.reset) await Promise.resolve(store.reset());
+  else await Promise.resolve(store.deleteSeed());
   for (const [index, message] of SEED.entries()) {
     const analysis = await analyzeText(message.text, { useLlm: false });
-    store.upsertItem({
+    await Promise.resolve(store.upsertItem({
       platform: message.platform,
       channelId: message.channelId,
       channelName: message.channelName,
@@ -458,11 +458,14 @@ export async function seedDatabase(store: Store, options: { reset?: boolean } = 
       score: analysis.score,
       flagged: analysis.flagged,
       threshold: analysis.threshold,
-      phrases: analysis.phrases,
-      translation: analysis.translation,
-      tier: "rules",
+      findings: analysis.findings,
+      rewrite: analysis.rewrite,
+      hiding: analysis.hiding,
+      questions: analysis.questions,
+      verdict: analysis.verdict,
+      tier: analysis.tier,
       sourceRef: `seed:${String(index + 1).padStart(3, "0")}`,
-    });
+    }));
   }
   return SEED.length;
 }
@@ -489,9 +492,12 @@ export async function seedItems(): Promise<Item[]> {
       score: analysis.score,
       flagged: analysis.flagged,
       threshold: analysis.threshold,
-      phrases: analysis.phrases,
-      translation: analysis.translation,
-      tier: "rules",
+      findings: analysis.findings,
+      rewrite: analysis.rewrite,
+      hiding: analysis.hiding,
+      questions: analysis.questions,
+      verdict: analysis.verdict,
+      tier: analysis.tier,
       sourceRef: `seed:${String(index + 1).padStart(3, "0")}`,
     });
   }

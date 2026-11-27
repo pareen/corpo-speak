@@ -1,36 +1,50 @@
 import type { Analysis } from "./types.js";
-import { categoryLabel } from "./types.js";
+import { tacticLabel } from "./types.js";
 import type { Report } from "./reports/build.js";
 import { highlightPlain } from "./reports/highlight.js";
 import { formatNumber, formatPercent } from "./util.js";
 
-export const HELP = [
-  "Corpo Speak Detector",
-  "check <text>          score a sentence",
-  "report [channel] [period]   leaderboard. Periods: 7d, 30d, 90d, ever. Channel `all` is every channel.",
-  "enable / disable      opt this channel in or out of emoji reactions",
-  "optout / optin        stop or resume scoring you. Opting out deletes your stored messages.",
-  "threshold <0-100>     channel flag line. `threshold default` uses the server setting.",
-  "help",
-].join("\n");
+export function helpText(platform: "slack" | "telegram" | "cli" = "cli"): string {
+  const lines = [
+    "Corpo Speak",
+    "check <text>          score a message for evasion",
+    "report [channel] [period]   leaderboard. Periods: 7d, 30d, 90d, ever.",
+    "enable / disable      reactions for this channel",
+    "threshold <0-100>     channel flag line",
+  ];
+  if (platform === "telegram") {
+    lines.push("optout / optin        stop or resume scoring you. Opt-out deletes your stored messages.");
+  }
+  if (platform === "slack") {
+    lines.push("There is no personal opt-out on Slack. Reactions are on or off for the whole channel.");
+  }
+  return lines.join("\n");
+}
+
+export const HELP = helpText("cli");
 
 export function formatAnalysis(analysis: Analysis, color = false): string {
-  const status = analysis.flagged ? paint("FLAGGED", "31", color) : paint("clear", "32", color);
+  const status = analysis.flagged ? paint(analysis.verdict.toUpperCase(), "31", color) : paint("direct", "32", color);
   const lines = [
     `Score ${analysis.score}/100  ${status}  threshold ${analysis.threshold}  via ${analysis.tier}`,
-    `Translation: ${analysis.translation || "(empty)"}`,
+    `Hiding: ${analysis.hiding || "(nothing called out)"}`,
+    `Direct version: ${analysis.rewrite || "(empty)"}`,
     "",
   ];
-  if (analysis.phrases.length === 0) {
-    lines.push("No corpo-speak phrases found.");
+  if (analysis.questions.length > 0) {
+    lines.push("Ask:");
+    for (const question of analysis.questions) lines.push(`  - ${question}`);
+    lines.push("");
+  }
+  if (analysis.findings.length === 0) {
+    lines.push(analysis.tier === "heuristic" ? "Heuristic found no avoidance tactics. This tier is rougher than the LLM." : "No avoidance tactics called out.");
   } else {
-    lines.push("Phrases:");
-    for (const phrase of analysis.phrases) {
-      lines.push(
-        `  - "${phrase.phrase}"  ${categoryLabel(phrase.category)}  weight ${phrase.weight}  means "${phrase.plain}"  [${phrase.start}:${phrase.end}]`,
-      );
+    lines.push("Tactics:");
+    for (const finding of analysis.findings) {
+      lines.push(`  - ${tacticLabel(finding.tactic)}  "${finding.text}"  ${finding.why}`);
     }
   }
+  if (analysis.tier === "heuristic") lines.push("", "Engine: structural heuristic (no LLM key, or the pre-filter skipped the model).");
   return lines.join("\n");
 }
 
@@ -40,26 +54,21 @@ export function formatChatReport(report: Report, limit = 3500): string {
   }
   const lines = [
     `Corpo speak · ${report.filterLabel}`,
-    `${report.totals.messages} messages · ${report.totals.flagged} flagged · average ${formatNumber(report.totals.avgScore)}`,
+    `${report.totals.messages} messages · ${report.totals.flagged} evasive · average ${formatNumber(report.totals.avgScore)}`,
     "",
   ];
   report.people.slice(0, 8).forEach((person, index) => {
-    const top = person.topPhrases[0]?.phrase ?? "none";
-    lines.push(
-      `${index + 1}. ${person.authorName} — avg ${formatNumber(person.avgScore)} · flag ${formatPercent(person.flagRate)} · ${person.count} msgs · ${top}`,
-    );
+    lines.push(`${index + 1}. ${person.authorName} — avg ${formatNumber(person.avgScore)} · flag ${formatPercent(person.flagRate)} · ${person.pattern}`);
   });
-  if (report.people.length > 8) lines.push(`… ${report.people.length - 8} more`);
   const worst = report.worst[0];
   if (worst) {
     lines.push("");
     lines.push(`Worst, ${worst.score}, ${worst.authorName}:`);
-    lines.push(highlightPlain(worst.text, worst.phrases));
-    lines.push(`Means: ${worst.translation}`);
+    lines.push(highlightPlain(worst.text, worst.findings));
+    lines.push(`Direct: ${worst.rewrite}`);
   }
   const text = lines.join("\n");
-  if (text.length <= limit) return text;
-  return `${text.slice(0, limit - 20)}\n… truncated`;
+  return text.length <= limit ? text : `${text.slice(0, limit - 20)}\n… truncated`;
 }
 
 function paint(text: string, code: string, enabled: boolean): string {

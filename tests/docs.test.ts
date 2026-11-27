@@ -54,7 +54,7 @@ describe("documents", () => {
       "word/document.xml",
       `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
       <w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
-        <w:body><w:p><w:r><w:t>Let's circle back and leverage our synergies.</w:t></w:r></w:p></w:body>
+        <w:body><w:p><w:r><w:t>We're exploring options and will share more when appropriate.</w:t></w:r></w:p></w:body>
       </w:document>`,
     );
     zip.file(
@@ -74,13 +74,11 @@ describe("documents", () => {
   it("reads text and author from a pdf", async () => {
     const dir = mkdtempSync(path.join(tmpdir(), "corpo-pdf-"));
     const file = path.join(dir, "note.pdf");
-    writeFileSync(file, buildPdf("Let's circle back and leverage synergies", "Lina Ortega"));
+    writeFileSync(file, buildPdf("We're exploring options and will share more when appropriate.", "Lina Ortega"));
     const result = await scanTarget(file, { save: false, useLlm: false });
     expect(result.paragraphs[0]?.authorName).toBe("Lina Ortega");
     expect(result.flagged).toBe(1);
-    expect(result.paragraphs[0]?.analysis.phrases.map((phrase) => phrase.canonical)).toEqual(
-      expect.arrayContaining(["circle back", "leverage", "synergy"]),
-    );
+    expect(result.paragraphs[0]?.analysis.findings.some((finding) => finding.tactic === "hedge")).toBe(true);
   });
 
   it("parses a Google Doc body, owner, and comment authors", () => {

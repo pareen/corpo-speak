@@ -1,0 +1,239 @@
+import type { Analysis, Dimensions, Finding, Tactic } from "../types.js";
+import { clamp } from "../util.js";
+
+const HEDGE_PATTERNS: Array<{ re: RegExp; why: string }> = [
+  { re: /\bexploring options\b/i, why: "Names no option. A direct note lists them." },
+  { re: /\bwhen appropriate\b/i, why: "\"When appropriate\" is not a date." },
+  { re: /\bas appropriate\b/i, why: "No standard for what appropriate means." },
+  { re: /\bgoing forward\b/i, why: "A filler future. Say what changes on which day." },
+  { re: /\bat this time\b/i, why: "Refuses the present fact." },
+  { re: /\bmore to come\b/i, why: "Promises a later message instead of the fact." },
+  { re: /\bcircle back\b/i, why: "Defers the conversation without a time." },
+  { re: /\btake (this|that|it) offline\b/i, why: "Moves the decision out of the room." },
+  { re: /\btouch base\b/i, why: "A meeting with no question." },
+  { re: /\bto be determined\b|\btbd\b/i, why: "The missing fact is the decision." },
+  { re: /\bas needed\b|\bif needed\b/i, why: "No test for when it is needed." },
+  { re: /\bin due course\b/i, why: "No date." },
+  { re: /\bwe'll see\b|\bwe will see\b/i, why: "Refuses a prediction you could make." },
+  { re: /\bmight\b|\bmaybe\b|\bperhaps\b|\bpossibly\b|\bpotentially\b/i, why: "A hedge with no probability." },
+  { re: /\bcould\b/i, why: "Could is not a commitment." },
+  { re: /\bsoon\b|\bshortly\b/i, why: "Soon is not a deadline." },
+  { re: /\bvarious\b|\ba number of\b|\bsome challenges\b/i, why: "A pile of things with none of them named." },
+];
+
+const PASSIVE: Array<{ re: RegExp; why: string; tactic: Tactic }> = [
+  { re: /\bit was (decided|felt|determined|agreed)\b/i, why: "Someone decided. The sentence hides who.", tactic: "no_owner" },
+  { re: /\b(mistakes|errors) were made\b/i, why: "The actor is missing. Name who did it.", tactic: "no_owner" },
+  { re: /\blessons were learned\b/i, why: "A lesson with no owner and no change.", tactic: "buried_news" },
+  { re: /\bsteps are being taken\b/i, why: "Process language instead of the step.", tactic: "buried_news" },
+  { re: /\b(is|are) being (looked into|reviewed|assessed|evaluated)\b/i, why: "Review is not a result.", tactic: "no_commitment" },
+  { re: /\bwill be shared\b/i, why: "The fact exists and is being withheld.", tactic: "buried_news" },
+  { re: /\bwas felt\b/i, why: "A feeling with no person attached.", tactic: "no_owner" },
+];
+
+const PADDING = /\b(just wanted to|hope this (email )?finds you|thanks for your patience|as you know|per my last|circling back|gentle reminder|friendly reminder|at the end of the day)\b/i;
+
+const BAD_NEWS = /\b(failed|missed|late|wrong|broken|lost|cut|fired|slipped|bug|outage|no)\b/i;
+
+const DATE = /\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|march|april|may|june|july|august|september|october|november|december|today|tomorrow|eod|q[1-4]|\d{1,2}\/\d{1,2}|\d{1,2}:\d{2}\s*(am|pm)|\d{1,2}\s*(am|pm))\b/i;
+
+const NUMBER = /\$\s?\d|\b\d+(\.\d+)?\s?(%|ms|s|k|m|x)?\b/i;
+
+const OWNER_I = /\b(i'll|i will|i own|i missed|i cut|i approved|i shipped)\b/i;
+
+export function wordCount(text: string): number {
+  const trimmed = text.trim();
+  if (!trimmed) return 0;
+  return trimmed.split(/\s+/).length;
+}
+
+export function evaluateHeuristic(text: string, options: { threshold?: number; context?: string } = {}): Analysis {
+  const threshold = options.threshold ?? 40;
+  const trimmed = text.trim();
+  const words = wordCount(trimmed);
+  if (!trimmed || (words < 5 && !options.context)) {
+    return finish(trimmed, 0, threshold, "heuristic", [], "Nothing to hide in a fragment this short.", [], trimmed, options.context, emptyDimensions(80));
+  }
+
+  const findings: Finding[] = [];
+  const add = (re: RegExp, tactic: Tactic, why: string) => {
+    const match = re.exec(trimmed);
+    if (!match || match.index === undefined) return;
+    const start = match.index;
+    const end = start + match[0].length;
+    if (findings.some((item) => start < item.end && item.start < end)) return;
+    findings.push({ text: trimmed.slice(start, end), start, end, tactic, why });
+  };
+
+  for (const hedge of HEDGE_PATTERNS) add(hedge.re, hedge.re.source.includes("circle") || hedge.re.source.includes("offline") ? "hedge" : "hedge", hedge.why);
+  for (const passive of PASSIVE) add(passive.re, passive.tactic, passive.why);
+  add(PADDING, "padding", "Throat-clearing before the point. Start with the point.");
+
+  const number = NUMBER.test(trimmed);
+  const date = DATE.test(trimmed);
+  const owner = hasOwner(trimmed);
+  const candour = BAD_NEWS.test(trimmed);
+  const nominals = (trimmed.match(/\b\w+(tion|sion|ment|ness|ance|ence|ity)\b/gi) ?? []).length;
+  const nominalRatio = words === 0 ? 0 : nominals / words;
+  if (nominalRatio >= 0.18 && words >= 8) {
+    findings.push({
+      text: trimmed.slice(0, Math.min(trimmed.length, 80)),
+      start: 0,
+      end: Math.min(trimmed.length, 48),
+      tactic: "vagueness",
+      why: "Noun piles (-tion, -ment) stand in for a concrete thing.",
+    });
+  }
+  if (!number && words >= 8) {
+    findings.push({ text: trimmed, start: 0, end: Math.min(trimmed.length, 24), tactic: "no_commitment", why: "No quantity. A direct note has a number." });
+  }
+  if (!date && words >= 10) {
+    findings.push({ text: trimmed, start: 0, end: Math.min(trimmed.length, 24), tactic: "no_commitment", why: "No date. \"Soon\" and \"when appropriate\" are not deadlines." });
+  }
+  if (!owner && words >= 6) {
+    findings.push({ text: trimmed, start: 0, end: Math.min(trimmed.length, 24), tactic: "no_owner", why: "No one is on the hook. Name the person who does the next action." });
+  }
+
+  const unanswered = unansweredQuestion(trimmed, options.context);
+  if (unanswered) {
+    findings.push({ text: trimmed, start: 0, end: Math.min(trimmed.length, 40), tactic: "deflection", why: unanswered });
+  }
+
+  let score = 8;
+  score += findings.filter((item) => item.tactic === "hedge").length * 9;
+  score += findings.filter((item) => item.tactic === "no_owner").length * 8;
+  score += findings.filter((item) => item.tactic === "buried_news" || item.tactic === "padding").length * 8;
+  score += findings.filter((item) => item.tactic === "deflection").length * 14;
+  score += findings.filter((item) => item.tactic === "vagueness").length * 8;
+  if (!number && words >= 8) score += 10;
+  if (!date && words >= 12) score += 6;
+  if (!number && !date && !owner && words >= 8) score += 18;
+  if (number) score -= 16;
+  if (date) score -= 12;
+  if (owner) score -= 14;
+  if (candour && (number || owner)) score -= 8;
+  score = clamp(Math.round(score), 0, 100);
+
+  const questions = directQuestions({ number, date, owner, context: options.context });
+  const hiding = hidingLine(findings, { number, date, owner });
+  const rewrite = roughRewrite(trimmed, { number, date, owner, questions });
+  const dimensions = dimensionsFrom(score, { number, date, owner, candour, nominalRatio, deflection: Boolean(unanswered) });
+  return finish(trimmed, score, threshold, "heuristic", dedupe(findings), hiding, questions, rewrite, options.context, dimensions);
+}
+
+function hasOwner(text: string): boolean {
+  if (OWNER_I.test(text)) return true;
+  const stop = new Set(["The", "This", "That", "There", "We", "Our", "Let", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]);
+  return text
+    .split(/\s+/)
+    .slice(1)
+    .some((token) => {
+      const word = token.replace(/[^A-Za-z]/g, "");
+      return /^[A-Z][a-z]{2,}$/.test(word) && !stop.has(word);
+    });
+}
+
+function unansweredQuestion(text: string, context?: string): string | null {
+  if (!context) return null;
+  const asksWho = /\bwho\b/i.test(context);
+  const asksWhen = /\bwhen\b|\bby when\b/i.test(context);
+  const asksHowMuch = /\bhow (much|many)\b|\bwhat .*cost\b/i.test(context);
+  const asksWhat = /\bwhat (happened|broke|failed|changed)\b/i.test(context);
+  if (asksWho && !hasOwner(text)) return "The question asked who. This reply does not name a person.";
+  if (asksWhen && !DATE.test(text)) return "The question asked when. This reply has no date.";
+  if (asksHowMuch && !NUMBER.test(text)) return "The question asked for a quantity. This reply has no number.";
+  if (asksWhat && !BAD_NEWS.test(text) && wordCount(text) > 8 && !NUMBER.test(text)) {
+    return "The question asked what happened. This reply describes a posture, not an event.";
+  }
+  return null;
+}
+
+function directQuestions(facts: { number: boolean; date: boolean; owner: boolean; context?: string }): string[] {
+  const questions: string[] = [];
+  if (!facts.owner) questions.push("Who does the next action?");
+  if (!facts.date) questions.push("By when?");
+  if (!facts.number) questions.push("How much, or how many?");
+  if (facts.context && /\bwhat (happened|broke|failed)\b/i.test(facts.context)) questions.push("What actually happened?");
+  return questions.slice(0, 4);
+}
+
+function hidingLine(findings: Finding[], facts: { number: boolean; date: boolean; owner: boolean }): string {
+  if (findings.length === 0 && facts.number && facts.owner) return "The message states a fact and an owner.";
+  const missing = [
+    !facts.owner ? "the owner" : "",
+    !facts.date ? "the deadline" : "",
+    !facts.number ? "the number" : "",
+  ].filter(Boolean);
+  if (missing.length === 0) return "A hedge is doing the work of a decision.";
+  return `It avoids naming ${missing.join(", ")}.`;
+}
+
+function roughRewrite(text: string, facts: { number: boolean; date: boolean; owner: boolean; questions: string[] }): string {
+  if (facts.number && facts.date && facts.owner && !PADDING.test(text) && !/\bexploring options\b/i.test(text)) {
+    return text;
+  }
+  const bits = [
+    "Say the fact in the first sentence.",
+    facts.owner ? "" : "Name the owner.",
+    facts.date ? "" : "Name the date.",
+    facts.number ? "" : "Name the number.",
+  ].filter(Boolean);
+  return bits.join(" ");
+}
+
+function dimensionsFrom(
+  score: number,
+  facts: { number: boolean; date: boolean; owner: boolean; candour: boolean; nominalRatio: number; deflection: boolean },
+): Dimensions {
+  const specificity = clamp((facts.number ? 40 : 0) + (facts.date ? 25 : 0) + (facts.owner ? 20 : 0) - Math.round(facts.nominalRatio * 40), 0, 100);
+  return {
+    specificity,
+    directness: clamp(100 - score, 0, 100),
+    ownership: facts.owner ? 80 : 15,
+    commitment: facts.date && facts.number ? 80 : facts.date || facts.number ? 45 : 15,
+    candour: facts.candour ? 75 : 40,
+    evasion: facts.deflection ? Math.max(score, 70) : score,
+    signal: clamp(100 - score, 0, 100),
+  };
+}
+
+function emptyDimensions(specificity: number): Dimensions {
+  return { specificity, directness: 80, ownership: 50, commitment: 50, candour: 50, evasion: 0, signal: 80 };
+}
+
+function dedupe(findings: Finding[]): Finding[] {
+  const kept: Finding[] = [];
+  for (const finding of findings.sort((a, b) => a.start - b.start)) {
+    if (kept.some((item) => item.tactic === finding.tactic && item.why === finding.why)) continue;
+    kept.push(finding);
+  }
+  return kept.slice(0, 8);
+}
+
+function finish(
+  text: string,
+  score: number,
+  threshold: number,
+  tier: Analysis["tier"],
+  findings: Finding[],
+  hiding: string,
+  questions: string[],
+  rewrite: string,
+  context: string | undefined,
+  dimensions: Dimensions,
+): Analysis {
+  return {
+    text,
+    score,
+    flagged: score >= threshold,
+    threshold,
+    verdict: score >= 60 ? "evasive" : score >= 35 ? "mixed" : "direct",
+    tier,
+    dimensions,
+    findings,
+    hiding,
+    questions,
+    rewrite,
+    context,
+  };
+}

@@ -1,4 +1,4 @@
-import { categoryLabel } from "../types.js";
+import { tacticLabel } from "../types.js";
 import { escapeHtml, formatNumber, formatPercent, formatStamp } from "../util.js";
 import type { Report, TrendPoint } from "./build.js";
 import { highlightHtml } from "./highlight.js";
@@ -288,8 +288,7 @@ export function renderHtml(report: Report): string {
       : `${kpis(report, worstPerson?.authorName)}${heroBlock(hero)}${leaderboard(report)}${trendBlock(report)}${phraseBlock(report)}${examples(report)}`
   }
   <p class="colophon">
-    The rules scorer weights a curated phrase list: how heavy the words are, how much of the message they cover, and how many stack up.
-    An optional language model can adjust the score and rewrite the translation when <code>CORPO_LLM_API_KEY</code> is set.
+    A high score means the message avoids being specific, direct, or owned. The structural heuristic looks for a missing owner, date, and number, plus hedges and passive constructions. With <code>CORPO_LLM_API_KEY</code> the model judges the whole message and writes the direct version.
     Emoji reactions stay off until a channel opts in. A person who opts out is deleted from storage and left out of this report.
   </p>
 </main>
@@ -322,8 +321,8 @@ function kpis(report: Report, worstName?: string): string {
 function heroBlock(hero: Report["worst"][number] | undefined): string {
   if (!hero) return "";
   return `<blockquote class="hero">
-    <p class="quote">${highlightHtml(hero.text, hero.phrases)}</p>
-    <p class="means">Means: ${escapeHtml(hero.translation)}</p>
+    <p class="quote">${highlightHtml(hero.text, hero.findings)}</p>
+    <p class="means">Direct: ${escapeHtml(hero.rewrite)}</p>
     <p class="who">${escapeHtml(hero.authorName)} · ${escapeHtml(hero.platform)} · ${escapeHtml(hero.channelName)} · score ${hero.score} · ${escapeHtml(formatStamp(hero.timestamp))}</p>
   </blockquote>`;
 }
@@ -331,7 +330,7 @@ function heroBlock(hero: Report["worst"][number] | undefined): string {
 function leaderboard(report: Report): string {
   const rows = report.people
     .map((person, index) => {
-      const top = person.topPhrases[0]?.phrase ?? "—";
+      const top = person.pattern;
       const width = Math.max(4, Math.min(100, person.avgScore));
       const hot = person.avgScore >= report.threshold ? " hot" : "";
       return `<tr>
@@ -347,7 +346,7 @@ function leaderboard(report: Report): string {
     .join("");
   return `<h2><span>Ranked by total score</span>Leaderboard</h2>
   <div class="table-wrap"><table>
-    <thead><tr><th></th><th>Person</th><th>Messages</th><th>Avg</th><th>Flag rate</th><th>Load</th><th>Top phrase</th></tr></thead>
+    <thead><tr><th></th><th>Person</th><th>Messages</th><th>Avg</th><th>Flag rate</th><th>Load</th><th>Pattern</th></tr></thead>
     <tbody>${rows}</tbody>
   </table></div>`;
 }
@@ -403,26 +402,27 @@ export function trendSvg(points: TrendPoint[]): string {
 }
 
 function phraseBlock(report: Report): string {
-  const max = report.phrases[0]?.count ?? 1;
-  const rows = report.phrases
-    .map((phrase) => {
-      const width = Math.max(4, Math.round((phrase.count / max) * 100));
+  const max = report.tactics[0]?.count ?? 1;
+  const rows = report.tactics
+    .map((tactic) => {
+      const width = Math.max(4, Math.round((tactic.count / max) * 100));
       return `<div class="phrase">
-        <div><b>${escapeHtml(phrase.phrase)}</b><br><small>${escapeHtml(categoryLabel(phrase.category))}</small></div>
+        <div><b>${escapeHtml(tactic.label)}</b><br><small>${escapeHtml(tacticLabel(tactic.tactic))}</small></div>
         <div class="track"><i style="width:${width}%"></i></div>
-        <em>${phrase.count}</em>
+        <em>${tactic.count}</em>
       </div>`;
     })
     .join("");
-  return `<h2><span>What keeps showing up</span>Phrases</h2><div class="phrases">${rows || "<p class=\"empty\">No phrases in this range.</p>"}</div>`;
+  return `<h2><span>How people avoid the point</span>Tactics</h2><div class="phrases">${rows || "<p class=\"empty\">No avoidance tactics in this range.</p>"}</div>`;
 }
 
 function examples(report: Report): string {
   const cards = report.worst
     .map(
       (example) => `<article class="example">
-        <p class="line">${highlightHtml(example.text, example.phrases)}</p>
-        <p class="means">Means: ${escapeHtml(example.translation)}</p>
+        <p class="line">${highlightHtml(example.text, example.findings)}</p>
+        <p class="means">Direct: ${escapeHtml(example.rewrite)}</p>
+        <p class="who">${escapeHtml(example.hiding)}</p>
         <p class="who">${escapeHtml(example.authorName)} · ${escapeHtml(example.platform)} · ${escapeHtml(example.channelName)} · ${example.score} · ${escapeHtml(formatStamp(example.timestamp))}</p>
       </article>`,
     )

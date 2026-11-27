@@ -2,97 +2,93 @@
 
 all platforms · all time
 
-Generated 2026-11-26 08:49 UTC. A message is flagged at score 40 or higher.
+Generated 2026-11-27 08:10 UTC. A message is flagged at score 40 or higher.
 
-**47** messages from **7** people. **30** flagged (64%). Average score **42.5**.
+**47** messages from **7** people. **34** flagged (72%). Average score **38.7**.
 
 ## Leaderboard
 
-| Rank | Person | Messages | Avg | Flag rate | Load | Top phrase |
+| Rank | Person | Messages | Avg | Flag rate | Load | Pattern |
 | ---: | --- | ---: | ---: | ---: | ---: | --- |
-| 1 | Dana Cho | 10 | 72.7 | 90% | 727 | align |
-| 2 | Lina Ortega | 8 | 51.1 | 88% | 409 | rightsizing |
-| 3 | Marcus Hale | 9 | 35.3 | 56% | 318 | close the loop |
-| 4 | Chris Adelman | 5 | 49.2 | 80% | 246 | 10x |
-| 5 | Priya Shah | 6 | 23.7 | 50% | 142 | boil the ocean |
-| 6 | Samira Qureshi | 4 | 31.8 | 50% | 127 | boil the ocean |
-| 7 | Evan Brooks | 5 | 6 | 0% | 30 | bandwidth |
+| 1 | Dana Cho | 10 | 54.7 | 100% | 547 | mostly avoids ownership |
+| 2 | Lina Ortega | 8 | 51.5 | 100% | 412 | mostly avoids ownership |
+| 3 | Marcus Hale | 9 | 28.7 | 44% | 258 | hedges commitments |
+| 4 | Priya Shah | 6 | 32 | 67% | 192 | hedges commitments |
+| 5 | Chris Adelman | 5 | 36.4 | 80% | 182 | mostly avoids ownership |
+| 6 | Samira Qureshi | 4 | 41.5 | 75% | 166 | hedges commitments |
+| 7 | Evan Brooks | 5 | 12.4 | 20% | 62 | hedges commitments |
 
 ## Trend
 
 | Week of | Messages | Avg | Flagged |
 | --- | ---: | ---: | ---: |
-| Oct 12 | 6 | 31.5 | 3 |
-| Oct 19 | 7 | 36.9 | 4 |
-| Oct 26 | 5 | 44.4 | 3 |
-| Nov 2 | 10 | 50.1 | 7 |
-| Nov 9 | 8 | 45.8 | 6 |
-| Nov 16 | 8 | 37.9 | 5 |
-| Nov 23 | 3 | 53.3 | 2 |
+| Oct 12 | 6 | 26 | 3 |
+| Oct 19 | 7 | 37.4 | 5 |
+| Oct 26 | 5 | 27.4 | 2 |
+| Nov 2 | 10 | 38.7 | 7 |
+| Nov 9 | 8 | 49.9 | 8 |
+| Nov 16 | 8 | 43.1 | 7 |
+| Nov 23 | 3 | 44.3 | 2 |
 
-## Phrases
+## Avoidance tactics
 
-- **circle back** · meeting-speak · 4
-- **leverage** · buzzword · 4
-- **align** · buzzword · 3
-- **bandwidth** · buzzword · 2
-- **boil the ocean** · meeting-speak · 2
-- **close the loop** · meeting-speak · 2
-- **ecosystem** · buzzword · 2
-- **going forward** · meeting-speak · 2
-- **holistic** · buzzword · 2
-- **ideation** · buzzword · 2
-- **learnings** · buzzword · 2
-- **move the needle** · buzzword · 2
-- **north star** · buzzword · 2
-- **operationalize** · buzzword · 2
-- **rightsizing** · euphemism · 2
-- **socialize** · meeting-speak · 2
-- **stakeholder** · buzzword · 2
-- **synergy** · buzzword · 2
-- **take this offline** · meeting-speak · 2
-- **10x** · buzzword · 1
+- **names no date or number** · names no date or number · 47
+- **avoids ownership** · avoids ownership · 40
+- **hedges the commitment** · hedges the commitment · 8
+- **buries the bad news** · buries the bad news · 2
+- **pads instead of deciding** · pads instead of deciding · 2
+- **stays abstract** · stays abstract · 1
 
 ## Worst examples
 
-### Dana Cho · 97 · slack · #leadership
+### Dana Cho · 68 · slack · #leadership
 
-> Let's **circle back** and **leverage** our **synergies** to **move the needle**.
+> **Let's circle back and ta****Let's circle back and ta****Let's circle back and ta****circle back** and **take this offline** so we can do a deep dive on the low-hanging fruit.
 
-Means: Let's talk again later and use our teamwork to make a real difference.
+Direct version: Say the fact in the first sentence. Name the owner. Name the date. Name the number.
 
-Nov 24, 2026
-
-### Dana Cho · 91 · slack · #leadership
-
-> Let's **circle back** and **take this offline** so we can do a **deep dive on** the **low-hanging fruit**.
-
-Means: Let's talk again later and discuss it separately so we can do a detailed look at the easy wins.
+It avoids naming the owner, the deadline, the number.
 
 Oct 27, 2026
 
-### Dana Cho · 90 · slack · #leadership
+### Lina Ortega · 66 · slack · #leadership
 
-> **Per my last email**, we should **double-click on** the **paradigm shift** and find **bandwidth**.
+> **Thanks for your patience****Thanks for your patience****Thanks for your patience****Thanks for your patience** as **steps are being taken** on the payroll miss.
 
-Means: As I already wrote, we should look closer at the fundamental change and find time.
+Direct version: Say the fact in the first sentence. Name the owner. Name the date. Name the number.
 
-Nov 10, 2026
+It avoids naming the owner, the deadline, the number.
 
-### Dana Cho · 86 · document · Q3 Strategy Memo
+Nov 24, 2026
 
-> This quarter we will **leverage** our **synergies** to **move the needle** on retention and **operationalize** the **learnings**.
+### Lina Ortega · 60 · slack · #leadership
 
-Means: This quarter we will use our teamwork to make a real difference on retention and put into practice the lessons.
+> **Mistakes were made****Mistakes were made durin****Mistakes were made durin****Mistakes were made durin**g the rollout, and **lessons were learned**.
 
-Nov 4, 2026
+Direct version: Say the fact in the first sentence. Name the owner. Name the date. Name the number.
 
-### Dana Cho · 85 · document · Q3 Strategy Memo
+It avoids naming the owner, the deadline, the number.
 
-> **Going forward**, leaders should **socialize this** with **stakeholders** and **align** on the **north star**.
+Oct 23, 2026
 
-Means: From now on, leaders should share this with people involved and agree on the main goal.
+### Samira Qureshi · 59 · telegram · Design Guild
 
-Nov 4, 2026
+> **Let's take this offline.****Let's take this offline.****Let's take this offline.****take this offline**. I don't want to boil the ocean in the group chat.
+
+Direct version: Say the fact in the first sentence. Name the owner. Name the date. Name the number.
+
+It avoids naming the owner, the deadline, the number.
+
+Nov 19, 2026
+
+### Marcus Hale · 59 · document · All-hands script
+
+> **We'll circle back on hir****We'll circle back on hir****We'll circle back on hir****circle back** on hiring after we close the loop with finance.
+
+Direct version: Say the fact in the first sentence. Name the owner. Name the date. Name the number.
+
+It avoids naming the owner, the deadline, the number.
+
+Nov 11, 2026
 
 Reactions and public callouts are off until a channel opts in. Opting out deletes that person's stored messages and drops them from later reports.

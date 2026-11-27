@@ -40,28 +40,32 @@ describe("privacy and reactions", () => {
     store.close();
   });
 
-  it("deletes history and skips new messages after opt-out", async () => {
+  it("refuses a Slack opt-out and still scores the person", async () => {
     const store = new Store(":memory:");
+    const reply = await runBotCommand(command("optout"), store);
+    expect(reply).toContain("no personal opt-out");
+    expect(store.isOptedOut("slack", "U1")).toBe(false);
     store.setReactions("slack", "C1", true);
-    await evaluateMessage(incoming("4"), store, { useLlm: false });
-    expect(store.countItems()).toBe(1);
-    store.optOut("slack", "U1");
-    expect(store.countItems()).toBe(0);
-    const hidden = await evaluateMessage(incoming("5"), store, { useLlm: false });
-    expect(hidden.reason).toBe("opted_out");
-    expect(hidden.recorded).toBe(false);
-    expect(hidden.react).toBe(false);
-    expect(store.listItems().map((item) => item.authorId)).not.toContain("U1");
+    const decision = await evaluateMessage(incoming("4"), store, { useLlm: false });
+    expect(decision.reason).not.toBe("opted_out");
+    expect(decision.recorded).toBe(true);
     store.close();
   });
 
-  it("lets a person opt back in from the command", async () => {
+  it("deletes Telegram history after opt-out", async () => {
     const store = new Store(":memory:");
-    const reply = await runBotCommand(command("optout"), store);
-    expect(reply).toContain("opted out");
-    expect(store.isOptedOut("slack", "U1")).toBe(true);
-    await runBotCommand(command("optin"), store);
-    expect(store.isOptedOut("slack", "U1")).toBe(false);
+    store.setReactions("telegram", "C1", true);
+    await evaluateMessage({ ...incoming("4"), platform: "telegram" }, store, { useLlm: false });
+    expect(store.countItems()).toBe(1);
+    store.optOut("telegram", "U1");
+    expect(store.countItems()).toBe(0);
+    const hidden = await evaluateMessage({ ...incoming("5"), platform: "telegram" }, store, { useLlm: false });
+    expect(hidden.reason).toBe("opted_out");
+    expect(hidden.recorded).toBe(false);
+    expect(store.listItems().map((item) => item.authorId)).not.toContain("U1");
+    const back = await runBotCommand({ ...command("optin"), platform: "telegram" }, store);
+    expect(back).toContain("opted back in");
+    expect(store.isOptedOut("telegram", "U1")).toBe(false);
     store.close();
   });
 

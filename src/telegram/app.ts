@@ -2,15 +2,15 @@ import { Bot, type Context } from "grammy";
 import { runBotCommand } from "../bot-actions.js";
 import { loadConfig } from "../config.js";
 import { evaluateMessage } from "../pipeline.js";
-import { openStore } from "../storage/db.js";
+import { openDatabase } from "../storage/open.js";
 import { CorpoError, log } from "../util.js";
 
-const ALLOWED_REACTIONS = new Set(["🤡", "💩", "👀", "🤔", "🔥", "💯", "🗿", "🤓"]);
+const ALLOWED_REACTIONS = new Set(["👀", "🤔", "🤨", "🔥", "💯", "🤯", "👎", "🤝"]);
 
 export function resolveTelegramReaction(value: string): string {
   if (ALLOWED_REACTIONS.has(value)) return value;
-  log(`TELEGRAM_REACTION ${JSON.stringify(value)} is not in Telegram's built-in set. Using 🤡.`);
-  return "🤡";
+  log(`TELEGRAM_REACTION ${JSON.stringify(value)} is not in Telegram's reaction set. 🎯 is dice-only. Using 👀.`);
+  return "👀";
 }
 
 export function createTelegramBot(token?: string): Bot {
@@ -22,7 +22,7 @@ export function createTelegramBot(token?: string): Bot {
   for (const name of ["check", "report", "enable", "disable", "optout", "optin", "threshold", "help", "corpo", "start"]) {
     bot.command(name, async (ctx) => {
       const text = commandText(ctx, name);
-      const reply = await runBotCommand(await commandInput(ctx, text), openStore());
+      const reply = await runBotCommand(await commandInput(ctx, text), await openDatabase());
       await ctx.reply(reply);
     });
   }
@@ -31,7 +31,7 @@ export function createTelegramBot(token?: string): Bot {
     if (text.startsWith("/")) return;
     const from = ctx.from;
     if (!from || from.is_bot) return;
-    const store = openStore();
+    const store = await openDatabase();
     const decision = await evaluateMessage(
       {
         platform: "telegram",
@@ -48,7 +48,7 @@ export function createTelegramBot(token?: string): Bot {
     if (!decision.react) return;
     const emoji = resolveTelegramReaction(loadConfig().telegramReaction);
     try {
-      await ctx.api.setMessageReaction(ctx.chat.id, ctx.message.message_id, [{ type: "emoji", emoji: emoji as "🤡" }]);
+      await ctx.api.setMessageReaction(ctx.chat.id, ctx.message.message_id, [{ type: "emoji", emoji: emoji as "👀" }]);
     } catch (error) {
       log(`Telegram reaction failed: ${error instanceof Error ? error.message : String(error)}`);
     }

@@ -2,8 +2,9 @@ import { mkdirSync } from "node:fs";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { loadConfig } from "../config.js";
-import type { ChannelSetting, FlaggedPhrase, Item, ItemFilter, NewItem, Platform } from "../types.js";
-import { isCategory } from "../types.js";
+import { CorpoError } from "../util.js";
+import type { ChannelSetting, Finding, Item, ItemFilter, NewItem, Platform, Verdict } from "../types.js";
+import { isTactic } from "../types.js";
 import { likePrefix } from "../util.js";
 
 interface ItemRow {
@@ -89,26 +90,33 @@ export class Store {
   }
 
   upsertItem(item: NewItem): { id: number; inserted: boolean } {
-    const existing = item.sourceRef
+    const config = loadConfig();
+    if (config.retention === "none") return { id: 0, inserted: false };
+    if (config.retentionDays > 0) {
+      const cutoff = Date.now() - config.retentionDays * 24 * 60 * 60 * 1000;
+      this.db.prepare("DELETE FROM scored_items WHERE timestamp < ?").run(cutoff);
+    }
+    const stored = config.retention === "scores" ? { ...item, text: item.findings.map((finding) => finding.text).join(" · ") } : item;
+    const existing = stored.sourceRef
       ? (this.db
-          .prepare("SELECT id FROM scored_items WHERE platform = ? AND source_ref = ?")
-          .get(item.platform, item.sourceRef) as { id: number } | undefined)
+          .prepare("SELECT id FROM scored_items WHERE platform = $platform AND source_ref = $ref")
+          .get({ $platform: stored.platform, $ref: stored.sourceRef }) as { id: number } | undefined)
       : undefined;
     const values = [
-      item.platform,
-      item.channelId,
-      item.channelName,
-      item.authorId,
-      item.authorName,
-      item.timestamp,
-      item.text,
-      item.score,
-      item.flagged ? 1 : 0,
-      item.threshold,
-      JSON.stringify(item.phrases),
-      item.translation,
-      item.tier,
-      item.sourceRef ?? null,
+      stored.platform,
+      stored.channelId,
+      stored.channelName,
+      stored.authorId,
+      stored.authorName,
+      stored.timestamp,
+      stored.text,
+      stored.score,
+      stored.flagged ? 1 : 0,
+      stored.threshold,
+      JSON.stringify({ findings: stored.findings, hiding: stored.hiding, questions: stored.questions, verdict: stored.verdict }),
+      stored.rewrite,
+      stored.tier,
+      stored.sourceRef ?? null,
     ];
     if (existing) {
       this.db
@@ -229,6 +237,7 @@ export class Store {
   }
 
   isOptedOut(platform: string, authorId: string): boolean {
+    if (platform === "slack") return false;
     const row = this.db
       .prepare("SELECT 1 AS present FROM opt_outs WHERE platform = ? AND author_id = ?")
       .get(platform, authorId) as { present: number } | undefined;
@@ -236,6 +245,9 @@ export class Store {
   }
 
   optOut(platform: string, authorId: string, now = Date.now()): void {
+    if (platform === "slack") {
+      throw new CorpoError("Slack has no personal opt-out. Turn reactions off for the channel.");
+    }
     this.db.prepare("DELETE FROM scored_items WHERE platform = ? AND author_id = ?").run(platform, authorId);
     this.db
       .prepare("INSERT INTO opt_outs (platform, author_id, created_at) VALUES (?, ?, ?) ON CONFLICT DO NOTHING")
@@ -276,39 +288,50 @@ function mapItem(row: ItemRow): Item {
     score: row.score,
     flagged: row.flagged === 1,
     threshold: row.threshold,
-    phrases: parsePhrases(row.phrases_json),
-    translation: row.translation,
-    tier: row.tier === "llm" ? "llm" : "rules",
+    ...unpack(row.phrases_json, row.translation),
+    tier: row.tier === "llm" ? "llm" : "heuristic",
     sourceRef: row.source_ref,
   };
 }
 
-function parsePhrases(json: string): FlaggedPhrase[] {
+function unpack(json: string, rewrite: string): Pick<Item, "findings" | "rewrite" | "hiding" | "questions" | "verdict"> {
   try {
-    const parsed = JSON.parse(json) as FlaggedPhrase[];
-    if (!Array.isArray(parsed)) return [];
-    return parsed.filter(
-      (phrase) =>
-        phrase &&
-        typeof phrase.phrase === "string" &&
-        typeof phrase.start === "number" &&
-        typeof phrase.end === "number" &&
-        isCategory(phrase.category),
+    const parsed = JSON.parse(json) as { findings?: Finding[]; hiding?: string; questions?: string[]; verdict?: Verdict };
+    const findings = (parsed.findings ?? []).filter(
+      (finding) => finding && typeof finding.text === "string" && typeof finding.start === "number" && isTactic(finding.tactic),
     );
+    return {
+      findings,
+      rewrite,
+      hiding: parsed.hiding ?? "",
+      questions: parsed.questions ?? [],
+      verdict: parsed.verdict === "direct" || parsed.verdict === "mixed" || parsed.verdict === "evasive" ? parsed.verdict : "mixed",
+    };
   } catch {
-    return [];
+    return { findings: [], rewrite, hiding: "", questions: [], verdict: "mixed" };
   }
 }
 
 const openStores = new Map<string, Store>();
 
 export function openStore(filePath?: string): Store {
-  const resolved = filePath ?? loadConfig().dbPath;
-  if (resolved === ":memory:") return new Store(resolved);
-  const existing = openStores.get(resolved);
+  if (filePath) return remember(filePath);
+  const config = loadConfig();
+  if (config.storage === "sqlite" && !config.dbPath) {
+    throw new CorpoError("CORPO_STORAGE=sqlite needs CORPO_DB_PATH.");
+  }
+  if (!config.dbPath || config.storage === "none" || config.storage === "postgres") {
+    throw new CorpoError("No SQLite path is configured. Use openDatabase().");
+  }
+  return remember(config.dbPath);
+}
+
+function remember(filePath: string): Store {
+  if (filePath === ":memory:") return new Store(filePath);
+  const existing = openStores.get(filePath);
   if (existing) return existing;
-  const store = new Store(resolved);
-  openStores.set(resolved, store);
+  const store = new Store(filePath);
+  openStores.set(filePath, store);
   return store;
 }
 

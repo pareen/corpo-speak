@@ -21,8 +21,8 @@ describe("MCP server", () => {
       arguments: { text: "Let's circle back and leverage our synergies to move the needle" },
     });
     const scoredText = textOf(scored);
-    expect(scoredText).toContain("talk again later");
-    expect(scoredText).toContain("move the needle");
+    expect(scoredText).toContain("heuristic");
+    expect(scoredText).toContain("circle back");
     const board = await client.callTool({
       name: "get_leaderboard",
       arguments: { platform: "slack" },

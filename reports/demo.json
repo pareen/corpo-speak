@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-11-26T08:49:57.799Z",
+  "generatedAt": "2026-11-27T08:10:01.387Z",
   "filter": {},
   "filterLabel": "all platforms · all time",
   "threshold": 40,
   "totals": {
     "messages": 47,
-    "flagged": 30,
-    "flagRate": 0.6382978723404256,
-    "avgScore": 42.53191489361702,
+    "flagged": 34,
+    "flagRate": 0.723404255319149,
+    "avgScore": 38.702127659574465,
     "people": 7,
-    "load": 1999
+    "load": 1819
   },
   "people": [
     {
@@ -24,126 +24,74 @@
         "Q3 Strategy Memo"
       ],
       "count": 10,
-      "flagged": 9,
-      "flagRate": 0.9,
-      "avgScore": 72.7,
-      "load": 727,
-      "topPhrases": [
+      "flagged": 10,
+      "flagRate": 1,
+      "avgScore": 54.7,
+      "load": 547,
+      "pattern": "mostly avoids ownership",
+      "topTactics": [
         {
-          "phrase": "align",
-          "category": "buzzword",
-          "count": 3
+          "tactic": "no_owner",
+          "label": "avoids ownership",
+          "count": 10
         },
         {
-          "phrase": "leverage",
-          "category": "buzzword",
-          "count": 3
+          "tactic": "no_commitment",
+          "label": "names no date or number",
+          "count": 10
         },
         {
-          "phrase": "circle back",
-          "category": "meeting_speak",
-          "count": 2
+          "tactic": "hedge",
+          "label": "hedges the commitment",
+          "count": 4
         },
         {
-          "phrase": "going forward",
-          "category": "meeting_speak",
-          "count": 2
-        },
-        {
-          "phrase": "learnings",
-          "category": "buzzword",
-          "count": 2
+          "tactic": "padding",
+          "label": "pads instead of deciding",
+          "count": 1
         }
       ],
       "worst": [
         {
-          "text": "Let's circle back and leverage our synergies to move the needle.",
-          "translation": "Let's talk again later and use our teamwork to make a real difference.",
-          "score": 97,
-          "phrases": [
-            {
-              "phrase": "circle back",
-              "canonical": "circle back",
-              "category": "meeting_speak",
-              "start": 6,
-              "end": 17,
-              "weight": 26,
-              "plain": "talk again later"
-            },
-            {
-              "phrase": "leverage",
-              "canonical": "leverage",
-              "category": "buzzword",
-              "start": 22,
-              "end": 30,
-              "weight": 20,
-              "plain": "use"
-            },
-            {
-              "phrase": "synergies",
-              "canonical": "synergy",
-              "category": "buzzword",
-              "start": 35,
-              "end": 44,
-              "weight": 24,
-              "plain": "teamwork"
-            },
-            {
-              "phrase": "move the needle",
-              "canonical": "move the needle",
-              "category": "buzzword",
-              "start": 48,
-              "end": 63,
-              "weight": 24,
-              "plain": "make a real difference"
-            }
-          ],
-          "authorName": "Dana Cho",
-          "authorId": "U_DANA",
-          "platform": "slack",
-          "channelName": "#leadership",
-          "timestamp": 1795537200000
-        },
-        {
           "text": "Let's circle back and take this offline so we can do a deep dive on the low-hanging fruit.",
-          "translation": "Let's talk again later and discuss it separately so we can do a detailed look at the easy wins.",
-          "score": 91,
-          "phrases": [
+          "rewrite": "Say the fact in the first sentence. Name the owner. Name the date. Name the number.",
+          "hiding": "It avoids naming the owner, the deadline, the number.",
+          "score": 68,
+          "findings": [
             {
-              "phrase": "circle back",
-              "canonical": "circle back",
-              "category": "meeting_speak",
-              "start": 6,
-              "end": 17,
-              "weight": 26,
-              "plain": "talk again later"
+              "text": "Let's circle back and take this offline so we can do a deep dive on the low-hanging fruit.",
+              "start": 0,
+              "end": 24,
+              "tactic": "no_commitment",
+              "why": "No quantity. A direct note has a number."
             },
             {
-              "phrase": "take this offline",
-              "canonical": "take this offline",
-              "category": "meeting_speak",
+              "text": "Let's circle back and take this offline so we can do a deep dive on the low-hanging fruit.",
+              "start": 0,
+              "end": 24,
+              "tactic": "no_commitment",
+              "why": "No date. \"Soon\" and \"when appropriate\" are not deadlines."
+            },
+            {
+              "text": "Let's circle back and take this offline so we can do a deep dive on the low-hanging fruit.",
+              "start": 0,
+              "end": 24,
+              "tactic": "no_owner",
+              "why": "No one is on the hook. Name the person who does the next action."
+            },
+            {
+              "text": "circle back",
+              "start": 6,
+              "end": 17,
+              "tactic": "hedge",
+              "why": "Defers the conversation without a time."
+            },
+            {
+              "text": "take this offline",
               "start": 22,
               "end": 39,
-              "weight": 24,
-              "plain": "discuss it separately"
-            },
-            {
-              "phrase": "deep dive on",
-              "canonical": "deep dive",
-              "category": "meeting_speak",
-              "start": 55,
-              "end": 67,
-              "weight": 18,
-              "plain": "detailed look at"
-            },
-            {
-              "phrase": "low-hanging fruit",
-              "canonical": "low-hanging fruit",
-              "category": "buzzword",
-              "start": 72,
-              "end": 89,
-              "weight": 22,
-              "plain": "easy wins"
+              "tactic": "hedge",
+              "why": "Moves the decision out of the room."
             }
           ],
           "authorName": "Dana Cho",
@@ -153,101 +101,135 @@
           "timestamp": 1793112000000
         },
         {
-          "text": "Per my last email, we should double-click on the paradigm shift and find bandwidth.",
-          "translation": "As I already wrote, we should look closer at the fundamental change and find time.",
-          "score": 90,
-          "phrases": [
+          "text": "Going forward, leaders should socialize this with stakeholders and align on the north star.",
+          "rewrite": "Say the fact in the first sentence. Name the owner. Name the date. Name the number.",
+          "hiding": "It avoids naming the owner, the deadline, the number.",
+          "score": 59,
+          "findings": [
             {
-              "phrase": "Per my last email",
-              "canonical": "per my last email",
-              "category": "passive_deflection",
+              "text": "Going forward",
               "start": 0,
-              "end": 17,
-              "weight": 24,
-              "plain": "as I already wrote"
+              "end": 13,
+              "tactic": "hedge",
+              "why": "A filler future. Say what changes on which day."
             },
             {
-              "phrase": "double-click on",
-              "canonical": "double click",
-              "category": "meeting_speak",
-              "start": 29,
-              "end": 44,
-              "weight": 18,
-              "plain": "look closer at"
+              "text": "Going forward, leaders should socialize this with stakeholders and align on the north star.",
+              "start": 0,
+              "end": 24,
+              "tactic": "no_commitment",
+              "why": "No quantity. A direct note has a number."
             },
             {
-              "phrase": "paradigm shift",
-              "canonical": "paradigm",
-              "category": "buzzword",
-              "start": 49,
-              "end": 63,
-              "weight": 18,
-              "plain": "fundamental change"
+              "text": "Going forward, leaders should socialize this with stakeholders and align on the north star.",
+              "start": 0,
+              "end": 24,
+              "tactic": "no_commitment",
+              "why": "No date. \"Soon\" and \"when appropriate\" are not deadlines."
             },
             {
-              "phrase": "bandwidth",
-              "canonical": "bandwidth",
-              "category": "buzzword",
-              "start": 73,
-              "end": 82,
-              "weight": 16,
-              "plain": "time"
+              "text": "Going forward, leaders should socialize this with stakeholders and align on the north star.",
+              "start": 0,
+              "end": 24,
+              "tactic": "no_owner",
+              "why": "No one is on the hook. Name the person who does the next action."
+            }
+          ],
+          "authorName": "Dana Cho",
+          "authorId": "U_DANA",
+          "platform": "document",
+          "channelName": "Q3 Strategy Memo",
+          "timestamp": 1793779800000
+        },
+        {
+          "text": "Going forward I need the team to operationalize the learnings and drive alignment.",
+          "rewrite": "Say the fact in the first sentence. Name the owner. Name the date. Name the number.",
+          "hiding": "It avoids naming the owner, the deadline, the number.",
+          "score": 59,
+          "findings": [
+            {
+              "text": "Going forward",
+              "start": 0,
+              "end": 13,
+              "tactic": "hedge",
+              "why": "A filler future. Say what changes on which day."
+            },
+            {
+              "text": "Going forward I need the team to operationalize the learnings and drive alignment.",
+              "start": 0,
+              "end": 24,
+              "tactic": "no_commitment",
+              "why": "No quantity. A direct note has a number."
+            },
+            {
+              "text": "Going forward I need the team to operationalize the learnings and drive alignment.",
+              "start": 0,
+              "end": 24,
+              "tactic": "no_commitment",
+              "why": "No date. \"Soon\" and \"when appropriate\" are not deadlines."
+            },
+            {
+              "text": "Going forward I need the team to operationalize the learnings and drive alignment.",
+              "start": 0,
+              "end": 24,
+              "tactic": "no_owner",
+              "why": "No one is on the hook. Name the person who does the next action."
             }
           ],
           "authorName": "Dana Cho",
           "authorId": "U_DANA",
           "platform": "slack",
           "channelName": "#leadership",
-          "timestamp": 1794333900000
+          "timestamp": 1793718900000
         }
       ],
       "trend": [
         {
           "bucket": "Oct 12",
           "start": 1791763200000,
-          "avgScore": 72,
+          "avgScore": 50,
           "count": 1,
           "flagged": 1
         },
         {
           "bucket": "Oct 19",
           "start": 1792368000000,
-          "avgScore": 66,
+          "avgScore": 50,
           "count": 1,
           "flagged": 1
         },
         {
           "bucket": "Oct 26",
           "start": 1792972800000,
-          "avgScore": 91,
+          "avgScore": 68,
           "count": 1,
           "flagged": 1
         },
         {
           "bucket": "Nov 2",
           "start": 1793577600000,
-          "avgScore": 60.75,
+          "avgScore": 54.5,
           "count": 4,
-          "flagged": 3
+          "flagged": 4
         },
         {
           "bucket": "Nov 9",
           "start": 1794182400000,
-          "avgScore": 90,
+          "avgScore": 58,
           "count": 1,
           "flagged": 1
         },
         {
           "bucket": "Nov 16",
           "start": 1794787200000,
-          "avgScore": 68,
+          "avgScore": 50,
           "count": 1,
           "flagged": 1
         },
         {
           "bucket": "Nov 23",
           "start": 1795392000000,
-          "avgScore": 97,
+          "avgScore": 53,
           "count": 1,
           "flagged": 1
         }
@@ -265,90 +247,79 @@
         "Hiring plan"
       ],
       "count": 8,
-      "flagged": 7,
-      "flagRate": 0.875,
-      "avgScore": 51.125,
-      "load": 409,
-      "topPhrases": [
+      "flagged": 8,
+      "flagRate": 1,
+      "avgScore": 51.5,
+      "load": 412,
+      "pattern": "mostly avoids ownership",
+      "topTactics": [
         {
-          "phrase": "rightsizing",
-          "category": "euphemism",
+          "tactic": "no_owner",
+          "label": "avoids ownership",
+          "count": 8
+        },
+        {
+          "tactic": "no_commitment",
+          "label": "names no date or number",
+          "count": 8
+        },
+        {
+          "tactic": "buried_news",
+          "label": "buries the bad news",
           "count": 2
         },
         {
-          "phrase": "career transition",
-          "category": "euphemism",
+          "tactic": "padding",
+          "label": "pads instead of deciding",
           "count": 1
         },
         {
-          "phrase": "headwinds",
-          "category": "euphemism",
-          "count": 1
-        },
-        {
-          "phrase": "it was decided",
-          "category": "passive_deflection",
-          "count": 1
-        },
-        {
-          "phrase": "lessons were learned",
-          "category": "passive_deflection",
+          "tactic": "vagueness",
+          "label": "stays abstract",
           "count": 1
         }
       ],
       "worst": [
         {
-          "text": "Mistakes were made during the rollout, and lessons were learned.",
-          "translation": "We made mistakes during the rollout, and we should have known better.",
-          "score": 75,
-          "phrases": [
-            {
-              "phrase": "Mistakes were made",
-              "canonical": "mistakes were made",
-              "category": "passive_deflection",
-              "start": 0,
-              "end": 18,
-              "weight": 24,
-              "plain": "we made mistakes"
-            },
-            {
-              "phrase": "lessons were learned",
-              "canonical": "lessons were learned",
-              "category": "passive_deflection",
-              "start": 43,
-              "end": 63,
-              "weight": 18,
-              "plain": "we should have known better"
-            }
-          ],
-          "authorName": "Lina Ortega",
-          "authorId": "U_LINA",
-          "platform": "slack",
-          "channelName": "#leadership",
-          "timestamp": 1792765200000
-        },
-        {
           "text": "Thanks for your patience as steps are being taken on the payroll miss.",
-          "translation": "This is late as someone is doing something on the payroll miss.",
-          "score": 63,
-          "phrases": [
+          "rewrite": "Say the fact in the first sentence. Name the owner. Name the date. Name the number.",
+          "hiding": "It avoids naming the owner, the deadline, the number.",
+          "score": 66,
+          "findings": [
             {
-              "phrase": "Thanks for your patience",
-              "canonical": "thanks for your patience",
-              "category": "passive_deflection",
+              "text": "Thanks for your patience",
               "start": 0,
               "end": 24,
-              "weight": 12,
-              "plain": "this is late"
+              "tactic": "padding",
+              "why": "Throat-clearing before the point. Start with the point."
             },
             {
-              "phrase": "steps are being taken",
-              "canonical": "steps are being taken",
-              "category": "passive_deflection",
+              "text": "Thanks for your patience as steps are being taken on the payroll miss.",
+              "start": 0,
+              "end": 24,
+              "tactic": "no_commitment",
+              "why": "No quantity. A direct note has a number."
+            },
+            {
+              "text": "Thanks for your patience as steps are being taken on the payroll miss.",
+              "start": 0,
+              "end": 24,
+              "tactic": "no_commitment",
+              "why": "No date. \"Soon\" and \"when appropriate\" are not deadlines."
+            },
+            {
+              "text": "Thanks for your patience as steps are being taken on the payroll miss.",
+              "start": 0,
+              "end": 24,
+              "tactic": "no_owner",
+              "why": "No one is on the hook. Name the person who does the next action."
+            },
+            {
+              "text": "steps are being taken",
               "start": 28,
               "end": 49,
-              "weight": 14,
-              "plain": "someone is doing something"
+              "tactic": "buried_news",
+              "why": "Process language instead of the step."
             }
           ],
           "authorName": "Lina Ortega",
@@ -358,48 +329,100 @@
           "timestamp": 1795513800000
         },
         {
-          "text": "Alex is on a career transition after a mutual separation.",
-          "translation": "Alex is on a job loss after a a forced exit.",
-          "score": 61,
-          "phrases": [
+          "text": "Mistakes were made during the rollout, and lessons were learned.",
+          "rewrite": "Say the fact in the first sentence. Name the owner. Name the date. Name the number.",
+          "hiding": "It avoids naming the owner, the deadline, the number.",
+          "score": 60,
+          "findings": [
             {
-              "phrase": "career transition",
-              "canonical": "career transition",
-              "category": "euphemism",
-              "start": 13,
-              "end": 30,
-              "weight": 16,
-              "plain": "job loss"
+              "text": "Mistakes were made",
+              "start": 0,
+              "end": 18,
+              "tactic": "no_owner",
+              "why": "The actor is missing. Name who did it."
             },
             {
-              "phrase": "mutual separation",
-              "canonical": "mutual separation",
-              "category": "euphemism",
-              "start": 39,
-              "end": 56,
-              "weight": 22,
-              "plain": "a forced exit"
+              "text": "Mistakes were made during the rollout, and lessons were learned.",
+              "start": 0,
+              "end": 24,
+              "tactic": "no_commitment",
+              "why": "No quantity. A direct note has a number."
+            },
+            {
+              "text": "Mistakes were made during the rollout, and lessons were learned.",
+              "start": 0,
+              "end": 24,
+              "tactic": "no_commitment",
+              "why": "No date. \"Soon\" and \"when appropriate\" are not deadlines."
+            },
+            {
+              "text": "Mistakes were made during the rollout, and lessons were learned.",
+              "start": 0,
+              "end": 24,
+              "tactic": "no_owner",
+              "why": "No one is on the hook. Name the person who does the next action."
+            },
+            {
+              "text": "lessons were learned",
+              "start": 43,
+              "end": 63,
+              "tactic": "buried_news",
+              "why": "A lesson with no owner and no change."
             }
           ],
           "authorName": "Lina Ortega",
           "authorId": "U_LINA",
           "platform": "slack",
           "channelName": "#leadership",
-          "timestamp": 1793635200000
+          "timestamp": 1792765200000
+        },
+        {
+          "text": "It was decided that the offsite will be paused.",
+          "rewrite": "Say the fact in the first sentence. Name the owner. Name the date. Name the number.",
+          "hiding": "It avoids naming the owner, the deadline, the number.",
+          "score": 52,
+          "findings": [
+            {
+              "text": "It was decided",
+              "start": 0,
+              "end": 14,
+              "tactic": "no_owner",
+              "why": "Someone decided. The sentence hides who."
+            },
+            {
+              "text": "It was decided that the offsite will be paused.",
+              "start": 0,
+              "end": 24,
+              "tactic": "no_commitment",
+              "why": "No quantity. A direct note has a number."
+            },
+            {
+              "text": "It was decided that the offsite will be paused.",
+              "start": 0,
+              "end": 24,
+              "tactic": "no_owner",
+              "why": "No one is on the hook. Name the person who does the next action."
+            }
+          ],
+          "authorName": "Lina Ortega",
+          "authorId": "U_LINA",
+          "platform": "slack",
+          "channelName": "#leadership",
+          "timestamp": 1794834900000
         }
       ],
       "trend": [
         {
           "bucket": "Oct 12",
           "start": 1791763200000,
-          "avgScore": 51,
+          "avgScore": 44,
           "count": 1,
           "flagged": 1
         },
         {
           "bucket": "Oct 19",
           "start": 1792368000000,
-          "avgScore": 75,
+          "avgScore": 60,
           "count": 1,
           "flagged": 1
         },
@@ -413,28 +436,28 @@
         {
           "bucket": "Nov 2",
           "start": 1793577600000,
-          "avgScore": 61,
+          "avgScore": 52,
           "count": 1,
           "flagged": 1
         },
         {
           "bucket": "Nov 9",
           "start": 1794182400000,
-          "avgScore": 47,
+          "avgScore": 44,
           "count": 1,
           "flagged": 1
         },
         {
           "bucket": "Nov 16",
           "start": 1794787200000,
-          "avgScore": 37.333333333333336,
+          "avgScore": 48.666666666666664,
           "count": 3,
-          "flagged": 2
+          "flagged": 3
         },
         {
           "bucket": "Nov 23",
           "start": 1795392000000,
-          "avgScore": 63,
+          "avgScore": 66,
           "count": 1,
           "flagged": 1
         }
@@ -452,60 +475,62 @@
         "All-hands script"
       ],
       "count": 9,
-      "flagged": 5,
-      "flagRate": 0.5555555555555556,
-      "avgScore": 35.333333333333336,
-      "load": 318,
-      "topPhrases": [
+      "flagged": 4,
+      "flagRate": 0.4444444444444444,
+      "avgScore": 28.666666666666668,
+      "load": 258,
+      "pattern": "hedges commitments",
+      "topTactics": [
         {
-          "phrase": "close the loop",
-          "category": "meeting_speak",
+          "tactic": "no_commitment",
+          "label": "names no date or number",
+          "count": 9
+        },
+        {
+          "tactic": "no_owner",
+          "label": "avoids ownership",
+          "count": 7
+        },
+        {
+          "tactic": "hedge",
+          "label": "hedges the commitment",
           "count": 2
-        },
-        {
-          "phrase": "action item",
-          "category": "meeting_speak",
-          "count": 1
-        },
-        {
-          "phrase": "cadence",
-          "category": "meeting_speak",
-          "count": 1
-        },
-        {
-          "phrase": "circle back",
-          "category": "meeting_speak",
-          "count": 1
-        },
-        {
-          "phrase": "deliverable",
-          "category": "buzzword",
-          "count": 1
         }
       ],
       "worst": [
         {
           "text": "We'll circle back on hiring after we close the loop with finance.",
-          "translation": "We'll return to hiring after we finish the follow-up with finance.",
-          "score": 69,
-          "phrases": [
+          "rewrite": "Say the fact in the first sentence. Name the owner. Name the date. Name the number.",
+          "hiding": "It avoids naming the owner, the deadline, the number.",
+          "score": 59,
+          "findings": [
             {
-              "phrase": "circle back on",
-              "canonical": "circle back",
-              "category": "meeting_speak",
-              "start": 6,
-              "end": 20,
-              "weight": 26,
-              "plain": "return to"
+              "text": "We'll circle back on hiring after we close the loop with finance.",
+              "start": 0,
+              "end": 24,
+              "tactic": "no_commitment",
+              "why": "No quantity. A direct note has a number."
             },
             {
-              "phrase": "close the loop",
-              "canonical": "close the loop",
-              "category": "meeting_speak",
-              "start": 37,
-              "end": 51,
-              "weight": 16,
-              "plain": "finish the follow-up"
+              "text": "We'll circle back on hiring after we close the loop with finance.",
+              "start": 0,
+              "end": 24,
+              "tactic": "no_commitment",
+              "why": "No date. \"Soon\" and \"when appropriate\" are not deadlines."
+            },
+            {
+              "text": "We'll circle back on hiring after we close the loop with finance.",
+              "start": 0,
+              "end": 24,
+              "tactic": "no_owner",
+              "why": "No one is on the hook. Name the person who does the next action."
+            },
+            {
+              "text": "circle back",
+              "start": 6,
+              "end": 17,
+              "tactic": "hedge",
+              "why": "Defers the conversation without a time."
             }
           ],
           "authorName": "Marcus Hale",
@@ -515,27 +540,65 @@
           "timestamp": 1794384300000
         },
         {
-          "text": "Let's put a pin in it and move pricing to the parking lot.",
-          "translation": "Let's pause this and move pricing to the later list.",
-          "score": 67,
-          "phrases": [
+          "text": "Welcome. The product team shipped exports, and support response time is down by a day.",
+          "rewrite": "Say the fact in the first sentence. Name the owner. Name the date. Name the number.",
+          "hiding": "It avoids naming the owner, the deadline, the number.",
+          "score": 50,
+          "findings": [
             {
-              "phrase": "put a pin in it",
-              "canonical": "put a pin in it",
-              "category": "meeting_speak",
-              "start": 6,
-              "end": 21,
-              "weight": 20,
-              "plain": "pause this"
+              "text": "Welcome. The product team shipped exports, and support response time is down by a day.",
+              "start": 0,
+              "end": 24,
+              "tactic": "no_commitment",
+              "why": "No quantity. A direct note has a number."
             },
             {
-              "phrase": "parking lot",
-              "canonical": "parking lot",
-              "category": "meeting_speak",
-              "start": 46,
-              "end": 57,
-              "weight": 16,
-              "plain": "later list"
+              "text": "Welcome. The product team shipped exports, and support response time is down by a day.",
+              "start": 0,
+              "end": 24,
+              "tactic": "no_commitment",
+              "why": "No date. \"Soon\" and \"when appropriate\" are not deadlines."
+            },
+            {
+              "text": "Welcome. The product team shipped exports, and support response time is down by a day.",
+              "start": 0,
+              "end": 24,
+              "tactic": "no_owner",
+              "why": "No one is on the hook. Name the person who does the next action."
+            }
+          ],
+          "authorName": "Marcus Hale",
+          "authorId": "U_MARCUS",
+          "platform": "document",
+          "channelName": "All-hands script",
+          "timestamp": 1794384000000
+        },
+        {
+          "text": "Let's put a pin in it and move pricing to the parking lot.",
+          "rewrite": "Say the fact in the first sentence. Name the owner. Name the date. Name the number.",
+          "hiding": "It avoids naming the owner, the deadline, the number.",
+          "score": 50,
+          "findings": [
+            {
+              "text": "Let's put a pin in it and move pricing to the parking lot.",
+              "start": 0,
+              "end": 24,
+              "tactic": "no_commitment",
+              "why": "No quantity. A direct note has a number."
+            },
+            {
+              "text": "Let's put a pin in it and move pricing to the parking lot.",
+              "start": 0,
+              "end": 24,
+              "tactic": "no_commitment",
+              "why": "No date. \"Soon\" and \"when appropriate\" are not deadlines."
+            },
+            {
+              "text": "Let's put a pin in it and move pricing to the parking lot.",
+              "start": 0,
+              "end": 24,
+              "tactic": "no_owner",
+              "why": "No one is on the hook. Name the person who does the next action."
             }
           ],
           "authorName": "Marcus Hale",
@@ -543,68 +606,29 @@
           "platform": "slack",
           "channelName": "#product",
           "timestamp": 1792602000000
-        },
-        {
-          "text": "Can we sync up tomorrow and close the loop on the action items?",
-          "translation": "Can we meet briefly tomorrow and finish the follow-up on the tasks?",
-          "score": 66,
-          "phrases": [
-            {
-              "phrase": "sync up",
-              "canonical": "sync",
-              "category": "meeting_speak",
-              "start": 7,
-              "end": 14,
-              "weight": 14,
-              "plain": "meet briefly"
-            },
-            {
-              "phrase": "close the loop",
-              "canonical": "close the loop",
-              "category": "meeting_speak",
-              "start": 28,
-              "end": 42,
-              "weight": 16,
-              "plain": "finish the follow-up"
-            },
-            {
-              "phrase": "action items",
-              "canonical": "action item",
-              "category": "meeting_speak",
-              "start": 50,
-              "end": 62,
-              "weight": 8,
-              "plain": "tasks"
-            }
-          ],
-          "authorName": "Marcus Hale",
-          "authorId": "U_MARCUS",
-          "platform": "slack",
-          "channelName": "#product",
-          "timestamp": 1792056600000
         }
       ],
       "trend": [
         {
           "bucket": "Oct 12",
           "start": 1791763200000,
-          "avgScore": 33,
+          "avgScore": 9,
           "count": 2,
-          "flagged": 1
+          "flagged": 0
         },
         {
           "bucket": "Oct 19",
           "start": 1792368000000,
-          "avgScore": 67,
+          "avgScore": 50,
           "count": 1,
           "flagged": 1
         },
         {
           "bucket": "Oct 26",
           "start": 1792972800000,
-          "avgScore": 65,
+          "avgScore": 23,
           "count": 1,
-          "flagged": 1
+          "flagged": 0
         },
         {
           "bucket": "Nov 2",
@@ -616,9 +640,9 @@
         {
           "bucket": "Nov 9",
           "start": 1794182400000,
-          "avgScore": 40,
+          "avgScore": 51,
           "count": 3,
-          "flagged": 2
+          "flagged": 3
         },
         {
           "bucket": "Nov 16",
@@ -630,7 +654,183 @@
         {
           "bucket": "Nov 23",
           "start": 1795392000000,
-          "avgScore": 0,
+          "avgScore": 14,
+          "count": 1,
+          "flagged": 0
+        }
+      ]
+    },
+    {
+      "authorId": "U_PRIYA",
+      "authorName": "Priya Shah",
+      "platforms": [
+        "slack"
+      ],
+      "channels": [
+        "#product"
+      ],
+      "count": 6,
+      "flagged": 4,
+      "flagRate": 0.6666666666666666,
+      "avgScore": 32,
+      "load": 192,
+      "pattern": "hedges commitments",
+      "topTactics": [
+        {
+          "tactic": "no_commitment",
+          "label": "names no date or number",
+          "count": 6
+        },
+        {
+          "tactic": "no_owner",
+          "label": "avoids ownership",
+          "count": 4
+        }
+      ],
+      "worst": [
+        {
+          "text": "Let's not boil the ocean. The useful change is the invite email, not a new platform.",
+          "rewrite": "Say the fact in the first sentence. Name the owner. Name the date. Name the number.",
+          "hiding": "It avoids naming the owner, the deadline, the number.",
+          "score": 50,
+          "findings": [
+            {
+              "text": "Let's not boil the ocean. The useful change is the invite email, not a new platform.",
+              "start": 0,
+              "end": 24,
+              "tactic": "no_commitment",
+              "why": "No quantity. A direct note has a number."
+            },
+            {
+              "text": "Let's not boil the ocean. The useful change is the invite email, not a new platform.",
+              "start": 0,
+              "end": 24,
+              "tactic": "no_commitment",
+              "why": "No date. \"Soon\" and \"when appropriate\" are not deadlines."
+            },
+            {
+              "text": "Let's not boil the ocean. The useful change is the invite email, not a new platform.",
+              "start": 0,
+              "end": 24,
+              "tactic": "no_owner",
+              "why": "No one is on the hook. Name the person who does the next action."
+            }
+          ],
+          "authorName": "Priya Shah",
+          "authorId": "U_PRIYA",
+          "platform": "slack",
+          "channelName": "#product",
+          "timestamp": 1793973900000
+        },
+        {
+          "text": "I want to ideate on a more holistic ecosystem story for the launch.",
+          "rewrite": "Say the fact in the first sentence. Name the owner. Name the date. Name the number.",
+          "hiding": "It avoids naming the owner, the deadline, the number.",
+          "score": 50,
+          "findings": [
+            {
+              "text": "I want to ideate on a more holistic ecosystem story for the launch.",
+              "start": 0,
+              "end": 24,
+              "tactic": "no_commitment",
+              "why": "No quantity. A direct note has a number."
+            },
+            {
+              "text": "I want to ideate on a more holistic ecosystem story for the launch.",
+              "start": 0,
+              "end": 24,
+              "tactic": "no_commitment",
+              "why": "No date. \"Soon\" and \"when appropriate\" are not deadlines."
+            },
+            {
+              "text": "I want to ideate on a more holistic ecosystem story for the launch.",
+              "start": 0,
+              "end": 24,
+              "tactic": "no_owner",
+              "why": "No one is on the hook. Name the person who does the next action."
+            }
+          ],
+          "authorName": "Priya Shah",
+          "authorId": "U_PRIYA",
+          "platform": "slack",
+          "channelName": "#product",
+          "timestamp": 1792684200000
+        },
+        {
+          "text": "Can we unpack the single source of truth for plan limits?",
+          "rewrite": "Say the fact in the first sentence. Name the owner. Name the date. Name the number.",
+          "hiding": "It avoids naming the owner, the deadline, the number.",
+          "score": 44,
+          "findings": [
+            {
+              "text": "Can we unpack the single source of truth for plan limits?",
+              "start": 0,
+              "end": 24,
+              "tactic": "no_commitment",
+              "why": "No quantity. A direct note has a number."
+            },
+            {
+              "text": "Can we unpack the single source of truth for plan limits?",
+              "start": 0,
+              "end": 24,
+              "tactic": "no_commitment",
+              "why": "No date. \"Soon\" and \"when appropriate\" are not deadlines."
+            },
+            {
+              "text": "Can we unpack the single source of truth for plan limits?",
+              "start": 0,
+              "end": 24,
+              "tactic": "no_owner",
+              "why": "No one is on the hook. Name the person who does the next action."
+            }
+          ],
+          "authorName": "Priya Shah",
+          "authorId": "U_PRIYA",
+          "platform": "slack",
+          "channelName": "#product",
+          "timestamp": 1794586500000
+        }
+      ],
+      "trend": [
+        {
+          "bucket": "Oct 12",
+          "start": 1791763200000,
+          "avgScore": 44,
+          "count": 1,
+          "flagged": 1
+        },
+        {
+          "bucket": "Oct 19",
+          "start": 1792368000000,
+          "avgScore": 50,
+          "count": 1,
+          "flagged": 1
+        },
+        {
+          "bucket": "Oct 26",
+          "start": 1792972800000,
+          "avgScore": 2,
+          "count": 1,
+          "flagged": 0
+        },
+        {
+          "bucket": "Nov 2",
+          "start": 1793577600000,
+          "avgScore": 50,
+          "count": 1,
+          "flagged": 1
+        },
+        {
+          "bucket": "Nov 9",
+          "start": 1794182400000,
+          "avgScore": 44,
+          "count": 1,
+          "flagged": 1
+        },
+        {
+          "bucket": "Nov 16",
+          "start": 1794787200000,
+          "avgScore": 2,
           "count": 1,
           "flagged": 0
         }
@@ -648,97 +848,48 @@
       "count": 5,
       "flagged": 4,
       "flagRate": 0.8,
-      "avgScore": 49.2,
-      "load": 246,
-      "topPhrases": [
+      "avgScore": 36.4,
+      "load": 182,
+      "pattern": "mostly avoids ownership",
+      "topTactics": [
         {
-          "phrase": "10x",
-          "category": "buzzword",
-          "count": 1
+          "tactic": "no_owner",
+          "label": "avoids ownership",
+          "count": 5
         },
         {
-          "phrase": "best-in-class",
-          "category": "buzzword",
-          "count": 1
-        },
-        {
-          "phrase": "game changer",
-          "category": "buzzword",
-          "count": 1
-        },
-        {
-          "phrase": "leverage",
-          "category": "buzzword",
-          "count": 1
-        },
-        {
-          "phrase": "mindshare",
-          "category": "buzzword",
-          "count": 1
+          "tactic": "no_commitment",
+          "label": "names no date or number",
+          "count": 5
         }
       ],
       "worst": [
         {
-          "text": "This is a best-in-class, world-class, truly transformative platform.",
-          "translation": "This is a excellent, excellent, significant platform.",
-          "score": 66,
-          "phrases": [
-            {
-              "phrase": "best-in-class",
-              "canonical": "best-in-class",
-              "category": "buzzword",
-              "start": 10,
-              "end": 23,
-              "weight": 16,
-              "plain": "excellent"
-            },
-            {
-              "phrase": "world-class",
-              "canonical": "world-class",
-              "category": "empty_intensifier",
-              "start": 25,
-              "end": 36,
-              "weight": 12,
-              "plain": "excellent"
-            },
-            {
-              "phrase": "truly transformative",
-              "canonical": "truly transformative",
-              "category": "empty_intensifier",
-              "start": 38,
-              "end": 58,
-              "weight": 14,
-              "plain": "significant"
-            }
-          ],
-          "authorName": "Chris Adelman",
-          "authorId": "U_CHRIS",
-          "platform": "slack",
-          "channelName": "#sales",
-          "timestamp": 1793121900000
-        },
-        {
           "text": "Let's run it up the flagpole and get mindshare with the buyer.",
-          "translation": "Let's ask leadership and get attention with the buyer.",
-          "score": 63,
-          "phrases": [
+          "rewrite": "Say the fact in the first sentence. Name the owner. Name the date. Name the number.",
+          "hiding": "It avoids naming the owner, the deadline, the number.",
+          "score": 50,
+          "findings": [
             {
-              "phrase": "run it up the flagpole",
-              "canonical": "run it up the flagpole",
-              "category": "meeting_speak",
-              "start": 6,
-              "end": 28,
-              "weight": 20,
-              "plain": "ask leadership"
+              "text": "Let's run it up the flagpole and get mindshare with the buyer.",
+              "start": 0,
+              "end": 24,
+              "tactic": "no_commitment",
+              "why": "No quantity. A direct note has a number."
             },
             {
-              "phrase": "mindshare",
-              "canonical": "mindshare",
-              "category": "buzzword",
-              "start": 37,
-              "end": 46,
-              "weight": 14,
-              "plain": "attention"
+              "text": "Let's run it up the flagpole and get mindshare with the buyer.",
+              "start": 0,
+              "end": 24,
+              "tactic": "no_commitment",
+              "why": "No date. \"Soon\" and \"when appropriate\" are not deadlines."
+            },
+            {
+              "text": "Let's run it up the flagpole and get mindshare with the buyer.",
+              "start": 0,
+              "end": 24,
+              "tactic": "no_owner",
+              "why": "No one is on the hook. Name the person who does the next action."
             }
           ],
           "authorName": "Chris Adelman",
@@ -748,249 +899,102 @@
           "timestamp": 1794311700000
         },
         {
-          "text": "Our secret sauce is a game changer that will 10x pipeline.",
-          "translation": "Our special advantage is a important change that will greatly improve pipeline.",
-          "score": 61,
-          "phrases": [
+          "text": "We create a win-win by leveraging the whitespace in mid-market.",
+          "rewrite": "Say the fact in the first sentence. Name the owner. Name the date. Name the number.",
+          "hiding": "It avoids naming the owner, the deadline, the number.",
+          "score": 44,
+          "findings": [
             {
-              "phrase": "secret sauce",
-              "canonical": "secret sauce",
-              "category": "buzzword",
-              "start": 4,
-              "end": 16,
-              "weight": 14,
-              "plain": "special advantage"
+              "text": "We create a win-win by leveraging the whitespace in mid-market.",
+              "start": 0,
+              "end": 24,
+              "tactic": "no_commitment",
+              "why": "No quantity. A direct note has a number."
             },
             {
-              "phrase": "game changer",
-              "canonical": "game changer",
-              "category": "buzzword",
-              "start": 22,
-              "end": 34,
-              "weight": 12,
-              "plain": "important change"
+              "text": "We create a win-win by leveraging the whitespace in mid-market.",
+              "start": 0,
+              "end": 24,
+              "tactic": "no_commitment",
+              "why": "No date. \"Soon\" and \"when appropriate\" are not deadlines."
             },
             {
-              "phrase": "10x",
-              "canonical": "10x",
-              "category": "buzzword",
-              "start": 45,
-              "end": 48,
-              "weight": 12,
-              "plain": "greatly improve"
+              "text": "We create a win-win by leveraging the whitespace in mid-market.",
+              "start": 0,
+              "end": 24,
+              "tactic": "no_owner",
+              "why": "No one is on the hook. Name the person who does the next action."
             }
           ],
           "authorName": "Chris Adelman",
           "authorId": "U_CHRIS",
           "platform": "slack",
           "channelName": "#sales",
-          "timestamp": 1793720100000
+          "timestamp": 1794924300000
+        },
+        {
+          "text": "This is a best-in-class, world-class, truly transformative platform.",
+          "rewrite": "Say the fact in the first sentence. Name the owner. Name the date. Name the number.",
+          "hiding": "It avoids naming the owner, the deadline, the number.",
+          "score": 44,
+          "findings": [
+            {
+              "text": "This is a best-in-class, world-class, truly transformative platform.",
+              "start": 0,
+              "end": 24,
+              "tactic": "no_commitment",
+              "why": "No quantity. A direct note has a number."
+            },
+            {
+              "text": "This is a best-in-class, world-class, truly transformative platform.",
+              "start": 0,
+              "end": 24,
+              "tactic": "no_owner",
+              "why": "No one is on the hook. Name the person who does the next action."
+            }
+          ],
+          "authorName": "Chris Adelman",
+          "authorId": "U_CHRIS",
+          "platform": "slack",
+          "channelName": "#sales",
+          "timestamp": 1793121900000
         }
       ],
       "trend": [
         {
           "bucket": "Oct 19",
           "start": 1792368000000,
-          "avgScore": 0,
+          "avgScore": 44,
           "count": 1,
-          "flagged": 0
+          "flagged": 1
         },
         {
           "bucket": "Oct 26",
           "start": 1792972800000,
-          "avgScore": 66,
+          "avgScore": 44,
           "count": 1,
           "flagged": 1
         },
         {
           "bucket": "Nov 2",
           "start": 1793577600000,
-          "avgScore": 61,
-          "count": 1,
-          "flagged": 1
-        },
-        {
-          "bucket": "Nov 9",
-          "start": 1794182400000,
-          "avgScore": 63,
-          "count": 1,
-          "flagged": 1
-        },
-        {
-          "bucket": "Nov 16",
-          "start": 1794787200000,
-          "avgScore": 56,
-          "count": 1,
-          "flagged": 1
-        }
-      ]
-    },
-    {
-      "authorId": "U_PRIYA",
-      "authorName": "Priya Shah",
-      "platforms": [
-        "slack"
-      ],
-      "channels": [
-        "#product"
-      ],
-      "count": 6,
-      "flagged": 3,
-      "flagRate": 0.5,
-      "avgScore": 23.666666666666668,
-      "load": 142,
-      "topPhrases": [
-        {
-          "phrase": "boil the ocean",
-          "category": "meeting_speak",
-          "count": 1
-        },
-        {
-          "phrase": "ecosystem",
-          "category": "buzzword",
-          "count": 1
-        },
-        {
-          "phrase": "holistic",
-          "category": "buzzword",
-          "count": 1
-        },
-        {
-          "phrase": "ideation",
-          "category": "buzzword",
-          "count": 1
-        },
-        {
-          "phrase": "single source of truth",
-          "category": "buzzword",
-          "count": 1
-        }
-      ],
-      "worst": [
-        {
-          "text": "I want to ideate on a more holistic ecosystem story for the launch.",
-          "translation": "I want to brainstorm on a more complete system story for the launch.",
-          "score": 50,
-          "phrases": [
-            {
-              "phrase": "ideate",
-              "canonical": "ideation",
-              "category": "buzzword",
-              "start": 10,
-              "end": 16,
-              "weight": 16,
-              "plain": "brainstorm"
-            },
-            {
-              "phrase": "holistic",
-              "canonical": "holistic",
-              "category": "buzzword",
-              "start": 27,
-              "end": 35,
-              "weight": 12,
-              "plain": "complete"
-            },
-            {
-              "phrase": "ecosystem",
-              "canonical": "ecosystem",
-              "category": "buzzword",
-              "start": 36,
-              "end": 45,
-              "weight": 12,
-              "plain": "system"
-            }
-          ],
-          "authorName": "Priya Shah",
-          "authorId": "U_PRIYA",
-          "platform": "slack",
-          "channelName": "#product",
-          "timestamp": 1792684200000
-        },
-        {
-          "text": "Can we unpack the single source of truth for plan limits?",
-          "translation": "Can we unpack the one canonical record for plan limits?",
-          "score": 46,
-          "phrases": [
-            {
-              "phrase": "single source of truth",
-              "canonical": "single source of truth",
-              "category": "buzzword",
-              "start": 18,
-              "end": 40,
-              "weight": 16,
-              "plain": "one canonical record"
-            }
-          ],
-          "authorName": "Priya Shah",
-          "authorId": "U_PRIYA",
-          "platform": "slack",
-          "channelName": "#product",
-          "timestamp": 1794586500000
-        },
-        {
-          "text": "Let's not boil the ocean. The useful change is the invite email, not a new platform.",
-          "translation": "Let's not try to do everything at once. The useful change is the invite email, not a new platform.",
-          "score": 46,
-          "phrases": [
-            {
-              "phrase": "boil the ocean",
-              "canonical": "boil the ocean",
-              "category": "meeting_speak",
-              "start": 10,
-              "end": 24,
-              "weight": 22,
-              "plain": "try to do everything at once"
-            }
-          ],
-          "authorName": "Priya Shah",
-          "authorId": "U_PRIYA",
-          "platform": "slack",
-          "channelName": "#product",
-          "timestamp": 1793973900000
-        }
-      ],
-      "trend": [
-        {
-          "bucket": "Oct 12",
-          "start": 1791763200000,
           "avgScore": 0,
           "count": 1,
           "flagged": 0
         },
         {
-          "bucket": "Oct 19",
-          "start": 1792368000000,
+          "bucket": "Nov 9",
+          "start": 1794182400000,
           "avgScore": 50,
           "count": 1,
           "flagged": 1
         },
         {
-          "bucket": "Oct 26",
-          "start": 1792972800000,
-          "avgScore": 0,
-          "count": 1,
-          "flagged": 0
-        },
-        {
-          "bucket": "Nov 2",
-          "start": 1793577600000,
-          "avgScore": 46,
-          "count": 1,
-          "flagged": 1
-        },
-        {
-          "bucket": "Nov 9",
-          "start": 1794182400000,
-          "avgScore": 46,
-          "count": 1,
-          "flagged": 1
-        },
-        {
           "bucket": "Nov 16",
           "start": 1794787200000,
-          "avgScore": 0,
+          "avgScore": 44,
           "count": 1,
-          "flagged": 0
+          "flagged": 1
         }
       ]
     },
@@ -1004,50 +1008,62 @@
         "Design Guild"
       ],
       "count": 4,
-      "flagged": 2,
-      "flagRate": 0.5,
-      "avgScore": 31.75,
-      "load": 127,
-      "topPhrases": [
+      "flagged": 3,
+      "flagRate": 0.75,
+      "avgScore": 41.5,
+      "load": 166,
+      "pattern": "hedges commitments",
+      "topTactics": [
         {
-          "phrase": "boil the ocean",
-          "category": "meeting_speak",
-          "count": 1
+          "tactic": "no_commitment",
+          "label": "names no date or number",
+          "count": 4
         },
         {
-          "phrase": "circle back",
-          "category": "meeting_speak",
-          "count": 1
+          "tactic": "no_owner",
+          "label": "avoids ownership",
+          "count": 3
         },
         {
-          "phrase": "take this offline",
-          "category": "meeting_speak",
-          "count": 1
+          "tactic": "hedge",
+          "label": "hedges the commitment",
+          "count": 2
         }
       ],
       "worst": [
         {
           "text": "Let's take this offline. I don't want to boil the ocean in the group chat.",
-          "translation": "Let's discuss it separately. I don't want to try to do everything at once in the group chat.",
-          "score": 67,
-          "phrases": [
+          "rewrite": "Say the fact in the first sentence. Name the owner. Name the date. Name the number.",
+          "hiding": "It avoids naming the owner, the deadline, the number.",
+          "score": 59,
+          "findings": [
             {
-              "phrase": "take this offline",
-              "canonical": "take this offline",
-              "category": "meeting_speak",
-              "start": 6,
-              "end": 23,
-              "weight": 24,
-              "plain": "discuss it separately"
+              "text": "Let's take this offline. I don't want to boil the ocean in the group chat.",
+              "start": 0,
+              "end": 24,
+              "tactic": "no_commitment",
+              "why": "No quantity. A direct note has a number."
             },
             {
-              "phrase": "boil the ocean",
-              "canonical": "boil the ocean",
-              "category": "meeting_speak",
-              "start": 41,
-              "end": 55,
-              "weight": 22,
-              "plain": "try to do everything at once"
+              "text": "Let's take this offline. I don't want to boil the ocean in the group chat.",
+              "start": 0,
+              "end": 24,
+              "tactic": "no_commitment",
+              "why": "No date. \"Soon\" and \"when appropriate\" are not deadlines."
+            },
+            {
+              "text": "Let's take this offline. I don't want to boil the ocean in the group chat.",
+              "start": 0,
+              "end": 24,
+              "tactic": "no_owner",
+              "why": "No one is on the hook. Name the person who does the next action."
+            },
+            {
+              "text": "take this offline",
+              "start": 6,
+              "end": 23,
+              "tactic": "hedge",
+              "why": "Moves the decision out of the room."
             }
           ],
           "authorName": "Samira Qureshi",
@@ -1058,17 +1074,30 @@
         },
         {
           "text": "Can we circle back on the logo after critique?",
-          "translation": "Can we return to the logo after critique?",
-          "score": 60,
-          "phrases": [
+          "rewrite": "Say the fact in the first sentence. Name the owner. Name the date. Name the number.",
+          "hiding": "It avoids naming the owner, the deadline, the number.",
+          "score": 53,
+          "findings": [
             {
-              "phrase": "circle back on",
-              "canonical": "circle back",
-              "category": "meeting_speak",
+              "text": "Can we circle back on the logo after critique?",
+              "start": 0,
+              "end": 24,
+              "tactic": "no_commitment",
+              "why": "No quantity. A direct note has a number."
+            },
+            {
+              "text": "Can we circle back on the logo after critique?",
+              "start": 0,
+              "end": 24,
+              "tactic": "no_owner",
+              "why": "No one is on the hook. Name the person who does the next action."
+            },
+            {
+              "text": "circle back",
               "start": 7,
-              "end": 21,
-              "weight": 26,
-              "plain": "return to"
+              "end": 18,
+              "tactic": "hedge",
+              "why": "Defers the conversation without a time."
             }
           ],
           "authorName": "Samira Qureshi",
@@ -1079,9 +1108,32 @@
         },
         {
           "text": "The hero line is vague. I rewrote it to say what the product does.",
-          "translation": "The hero line is vague. I rewrote it to say what the product does.",
-          "score": 0,
-          "phrases": [],
+          "rewrite": "Say the fact in the first sentence. Name the owner. Name the date. Name the number.",
+          "hiding": "It avoids naming the owner, the deadline, the number.",
+          "score": 50,
+          "findings": [
+            {
+              "text": "The hero line is vague. I rewrote it to say what the product does.",
+              "start": 0,
+              "end": 24,
+              "tactic": "no_commitment",
+              "why": "No quantity. A direct note has a number."
+            },
+            {
+              "text": "The hero line is vague. I rewrote it to say what the product does.",
+              "start": 0,
+              "end": 24,
+              "tactic": "no_commitment",
+              "why": "No date. \"Soon\" and \"when appropriate\" are not deadlines."
+            },
+            {
+              "text": "The hero line is vague. I rewrote it to say what the product does.",
+              "start": 0,
+              "end": 24,
+              "tactic": "no_owner",
+              "why": "No one is on the hook. Name the person who does the next action."
+            }
+          ],
           "authorName": "Samira Qureshi",
           "authorId": "T_SAMIRA",
           "platform": "telegram",
@@ -1093,7 +1145,7 @@
         {
           "bucket": "Oct 19",
           "start": 1792368000000,
-          "avgScore": 0,
+          "avgScore": 4,
           "count": 1,
           "flagged": 0
         },
@@ -1107,21 +1159,21 @@
         {
           "bucket": "Nov 2",
           "start": 1793577600000,
-          "avgScore": 60,
+          "avgScore": 53,
           "count": 1,
           "flagged": 1
         },
         {
           "bucket": "Nov 9",
           "start": 1794182400000,
-          "avgScore": 0,
+          "avgScore": 50,
           "count": 1,
-          "flagged": 0
+          "flagged": 1
         },
         {
           "bucket": "Nov 16",
           "start": 1794787200000,
-          "avgScore": 67,
+          "avgScore": 59,
           "count": 1,
           "flagged": 1
         }
@@ -1137,31 +1189,77 @@
         "#product"
       ],
       "count": 5,
-      "flagged": 0,
-      "flagRate": 0,
-      "avgScore": 6,
-      "load": 30,
-      "topPhrases": [
+      "flagged": 1,
+      "flagRate": 0.2,
+      "avgScore": 12.4,
+      "load": 62,
+      "pattern": "hedges commitments",
+      "topTactics": [
         {
-          "phrase": "bandwidth",
-          "category": "buzzword",
-          "count": 1
+          "tactic": "no_commitment",
+          "label": "names no date or number",
+          "count": 5
+        },
+        {
+          "tactic": "no_owner",
+          "label": "avoids ownership",
+          "count": 3
         }
       ],
       "worst": [
         {
-          "text": "I can look on Thursday. I don't have the bandwidth before then.",
-          "translation": "I can look on Thursday. I don't have the time before then.",
-          "score": 30,
-          "phrases": [
+          "text": "I don't have a strong opinion on the banner color.",
+          "rewrite": "Say the fact in the first sentence. Name the owner. Name the date. Name the number.",
+          "hiding": "It avoids naming the owner, the deadline, the number.",
+          "score": 44,
+          "findings": [
             {
-              "phrase": "bandwidth",
-              "canonical": "bandwidth",
-              "category": "buzzword",
-              "start": 41,
-              "end": 50,
-              "weight": 16,
-              "plain": "time"
+              "text": "I don't have a strong opinion on the banner color.",
+              "start": 0,
+              "end": 24,
+              "tactic": "no_commitment",
+              "why": "No quantity. A direct note has a number."
+            },
+            {
+              "text": "I don't have a strong opinion on the banner color.",
+              "start": 0,
+              "end": 24,
+              "tactic": "no_commitment",
+              "why": "No date. \"Soon\" and \"when appropriate\" are not deadlines."
+            },
+            {
+              "text": "I don't have a strong opinion on the banner color.",
+              "start": 0,
+              "end": 24,
+              "tactic": "no_owner",
+              "why": "No one is on the hook. Name the person who does the next action."
+            }
+          ],
+          "authorName": "Evan Brooks",
+          "authorId": "U_EVAN",
+          "platform": "slack",
+          "channelName": "#product",
+          "timestamp": 1795014300000
+        },
+        {
+          "text": "I can look on Thursday. I don't have the bandwidth before then.",
+          "rewrite": "Say the fact in the first sentence. Name the owner. Name the number.",
+          "hiding": "It avoids naming the owner, the number.",
+          "score": 14,
+          "findings": [
+            {
+              "text": "I can look on Thursday. I don't have the bandwidth before then.",
+              "start": 0,
+              "end": 24,
+              "tactic": "no_commitment",
+              "why": "No quantity. A direct note has a number."
+            },
+            {
+              "text": "I can look on Thursday. I don't have the bandwidth before then.",
+              "start": 0,
+              "end": 24,
+              "tactic": "no_owner",
+              "why": "No one is on the hook. Name the person who does the next action."
             }
           ],
           "authorName": "Evan Brooks",
@@ -1171,26 +1269,24 @@
           "timestamp": 1793958000000
         },
         {
-          "text": "I don't have a strong opinion on the banner color.",
-          "translation": "I don't have a strong opinion on the banner color.",
-          "score": 0,
-          "phrases": [],
+          "text": "PR is up. Tests cover the empty folder.",
+          "rewrite": "Say the fact in the first sentence. Name the date. Name the number.",
+          "hiding": "It avoids naming the deadline, the number.",
+          "score": 4,
+          "findings": [
+            {
+              "text": "PR is up. Tests cover the empty folder.",
+              "start": 0,
+              "end": 24,
+              "tactic": "no_commitment",
+              "why": "No quantity. A direct note has a number."
+            }
+          ],
           "authorName": "Evan Brooks",
           "authorId": "U_EVAN",
           "platform": "slack",
           "channelName": "#product",
-          "timestamp": 1795014300000
-        },
-        {
-          "text": "Latency p95 went from 420ms to 180ms after the index.",
-          "translation": "Latency p95 went from 420ms to 180ms after the index.",
-          "score": 0,
-          "phrases": [],
-          "authorName": "Evan Brooks",
-          "authorId": "U_EVAN",
-          "platform": "slack",
-          "channelName": "#product",
-          "timestamp": 1793215800000
+          "timestamp": 1792587600000
         }
       ],
       "trend": [
@@ -1204,7 +1300,7 @@
         {
           "bucket": "Oct 19",
           "start": 1792368000000,
-          "avgScore": 0,
+          "avgScore": 4,
           "count": 1,
           "flagged": 0
         },
@@ -1218,7 +1314,7 @@
         {
           "bucket": "Nov 2",
           "start": 1793577600000,
-          "avgScore": 30,
+          "avgScore": 14,
           "count": 1,
           "flagged": 0
         },
@@ -1232,112 +1328,42 @@
         {
           "bucket": "Nov 16",
           "start": 1794787200000,
-          "avgScore": 0,
+          "avgScore": 44,
           "count": 1,
-          "flagged": 0
+          "flagged": 1
         }
       ]
     }
   ],
-  "phrases": [
+  "tactics": [
     {
-      "phrase": "circle back",
-      "category": "meeting_speak",
-      "count": 4
+      "tactic": "no_commitment",
+      "label": "names no date or number",
+      "count": 47
     },
     {
-      "phrase": "leverage",
-      "category": "buzzword",
-      "count": 4
+      "tactic": "no_owner",
+      "label": "avoids ownership",
+      "count": 40
     },
     {
-      "phrase": "align",
-      "category": "buzzword",
-      "count": 3
+      "tactic": "hedge",
+      "label": "hedges the commitment",
+      "count": 8
     },
     {
-      "phrase": "bandwidth",
-      "category": "buzzword",
+      "tactic": "buried_news",
+      "label": "buries the bad news",
       "count": 2
     },
     {
-      "phrase": "boil the ocean",
-      "category": "meeting_speak",
+      "tactic": "padding",
+      "label": "pads instead of deciding",
       "count": 2
     },
     {
-      "phrase": "close the loop",
-      "category": "meeting_speak",
-      "count": 2
-    },
-    {
-      "phrase": "ecosystem",
-      "category": "buzzword",
-      "count": 2
-    },
-    {
-      "phrase": "going forward",
-      "category": "meeting_speak",
-      "count": 2
-    },
-    {
-      "phrase": "holistic",
-      "category": "buzzword",
-      "count": 2
-    },
-    {
-      "phrase": "ideation",
-      "category": "buzzword",
-      "count": 2
-    },
-    {
-      "phrase": "learnings",
-      "category": "buzzword",
-      "count": 2
-    },
-    {
-      "phrase": "move the needle",
-      "category": "buzzword",
-      "count": 2
-    },
-    {
-      "phrase": "north star",
-      "category": "buzzword",
-      "count": 2
-    },
-    {
-      "phrase": "operationalize",
-      "category": "buzzword",
-      "count": 2
-    },
-    {
-      "phrase": "rightsizing",
-      "category": "euphemism",
-      "count": 2
-    },
-    {
-      "phrase": "socialize",
-      "category": "meeting_speak",
-      "count": 2
-    },
-    {
-      "phrase": "stakeholder",
-      "category": "buzzword",
-      "count": 2
-    },
-    {
-      "phrase": "synergy",
-      "category": "buzzword",
-      "count": 2
-    },
-    {
-      "phrase": "take this offline",
-      "category": "meeting_speak",
-      "count": 2
-    },
-    {
-      "phrase": "10x",
-      "category": "buzzword",
+      "tactic": "vagueness",
+      "label": "stays abstract",
       "count": 1
     }
   ],
@@ -1345,142 +1371,94 @@
     {
       "bucket": "Oct 12",
       "start": 1791763200000,
-      "avgScore": 31.5,
+      "avgScore": 26,
       "count": 6,
       "flagged": 3
     },
     {
       "bucket": "Oct 19",
       "start": 1792368000000,
-      "avgScore": 36.857142857142854,
+      "avgScore": 37.42857142857143,
       "count": 7,
-      "flagged": 4
+      "flagged": 5
     },
     {
       "bucket": "Oct 26",
       "start": 1792972800000,
-      "avgScore": 44.4,
+      "avgScore": 27.4,
       "count": 5,
-      "flagged": 3
+      "flagged": 2
     },
     {
       "bucket": "Nov 2",
       "start": 1793577600000,
-      "avgScore": 50.1,
+      "avgScore": 38.7,
       "count": 10,
       "flagged": 7
     },
     {
       "bucket": "Nov 9",
       "start": 1794182400000,
-      "avgScore": 45.75,
+      "avgScore": 49.875,
       "count": 8,
-      "flagged": 6
+      "flagged": 8
     },
     {
       "bucket": "Nov 16",
       "start": 1794787200000,
-      "avgScore": 37.875,
+      "avgScore": 43.125,
       "count": 8,
-      "flagged": 5
+      "flagged": 7
     },
     {
       "bucket": "Nov 23",
       "start": 1795392000000,
-      "avgScore": 53.333333333333336,
+      "avgScore": 44.333333333333336,
       "count": 3,
       "flagged": 2
     }
   ],
   "worst": [
     {
-      "text": "Let's circle back and leverage our synergies to move the needle.",
-      "translation": "Let's talk again later and use our teamwork to make a real difference.",
-      "score": 97,
-      "phrases": [
-        {
-          "phrase": "circle back",
-          "canonical": "circle back",
-          "category": "meeting_speak",
-          "start": 6,
-          "end": 17,
-          "weight": 26,
-          "plain": "talk again later"
-        },
-        {
-          "phrase": "leverage",
-          "canonical": "leverage",
-          "category": "buzzword",
-          "start": 22,
-          "end": 30,
-          "weight": 20,
-          "plain": "use"
-        },
-        {
-          "phrase": "synergies",
-          "canonical": "synergy",
-          "category": "buzzword",
-          "start": 35,
-          "end": 44,
-          "weight": 24,
-          "plain": "teamwork"
-        },
-        {
-          "phrase": "move the needle",
-          "canonical": "move the needle",
-          "category": "buzzword",
-          "start": 48,
-          "end": 63,
-          "weight": 24,
-          "plain": "make a real difference"
-        }
-      ],
-      "authorName": "Dana Cho",
-      "authorId": "U_DANA",
-      "platform": "slack",
-      "channelName": "#leadership",
-      "timestamp": 1795537200000
-    },
-    {
       "text": "Let's circle back and take this offline so we can do a deep dive on the low-hanging fruit.",
-      "translation": "Let's talk again later and discuss it separately so we can do a detailed look at the easy wins.",
-      "score": 91,
-      "phrases": [
+      "rewrite": "Say the fact in the first sentence. Name the owner. Name the date. Name the number.",
+      "hiding": "It avoids naming the owner, the deadline, the number.",
+      "score": 68,
+      "findings": [
         {
-          "phrase": "circle back",
-          "canonical": "circle back",
-          "category": "meeting_speak",
-          "start": 6,
-          "end": 17,
-          "weight": 26,
-          "plain": "talk again later"
+          "text": "Let's circle back and take this offline so we can do a deep dive on the low-hanging fruit.",
+          "start": 0,
+          "end": 24,
+          "tactic": "no_commitment",
+          "why": "No quantity. A direct note has a number."
         },
         {
-          "phrase": "take this offline",
-          "canonical": "take this offline",
-          "category": "meeting_speak",
+          "text": "Let's circle back and take this offline so we can do a deep dive on the low-hanging fruit.",
+          "start": 0,
+          "end": 24,
+          "tactic": "no_commitment",
+          "why": "No date. \"Soon\" and \"when appropriate\" are not deadlines."
+        },
+        {
+          "text": "Let's circle back and take this offline so we can do a deep dive on the low-hanging fruit.",
+          "start": 0,
+          "end": 24,
+          "tactic": "no_owner",
+          "why": "No one is on the hook. Name the person who does the next action."
+        },
+        {
+          "text": "circle back",
+          "start": 6,
+          "end": 17,
+          "tactic": "hedge",
+          "why": "Defers the conversation without a time."
+        },
+        {
+          "text": "take this offline",
           "start": 22,
           "end": 39,
-          "weight": 24,
-          "plain": "discuss it separately"
-        },
-        {
-          "phrase": "deep dive on",
-          "canonical": "deep dive",
-          "category": "meeting_speak",
-          "start": 55,
-          "end": 67,
-          "weight": 18,
-          "plain": "detailed look at"
-        },
-        {
-          "phrase": "low-hanging fruit",
-          "canonical": "low-hanging fruit",
-          "category": "buzzword",
-          "start": 72,
-          "end": 89,
-          "weight": 22,
-          "plain": "easy wins"
+          "tactic": "hedge",
+          "why": "Moves the decision out of the room."
         }
       ],
       "authorName": "Dana Cho",
@@ -1490,166 +1468,182 @@
       "timestamp": 1793112000000
     },
     {
-      "text": "Per my last email, we should double-click on the paradigm shift and find bandwidth.",
-      "translation": "As I already wrote, we should look closer at the fundamental change and find time.",
-      "score": 90,
-      "phrases": [
+      "text": "Thanks for your patience as steps are being taken on the payroll miss.",
+      "rewrite": "Say the fact in the first sentence. Name the owner. Name the date. Name the number.",
+      "hiding": "It avoids naming the owner, the deadline, the number.",
+      "score": 66,
+      "findings": [
         {
-          "phrase": "Per my last email",
-          "canonical": "per my last email",
-          "category": "passive_deflection",
+          "text": "Thanks for your patience",
           "start": 0,
-          "end": 17,
-          "weight": 24,
-          "plain": "as I already wrote"
+          "end": 24,
+          "tactic": "padding",
+          "why": "Throat-clearing before the point. Start with the point."
         },
         {
-          "phrase": "double-click on",
-          "canonical": "double click",
-          "category": "meeting_speak",
-          "start": 29,
-          "end": 44,
-          "weight": 18,
-          "plain": "look closer at"
+          "text": "Thanks for your patience as steps are being taken on the payroll miss.",
+          "start": 0,
+          "end": 24,
+          "tactic": "no_commitment",
+          "why": "No quantity. A direct note has a number."
         },
         {
-          "phrase": "paradigm shift",
-          "canonical": "paradigm",
-          "category": "buzzword",
-          "start": 49,
-          "end": 63,
-          "weight": 18,
-          "plain": "fundamental change"
+          "text": "Thanks for your patience as steps are being taken on the payroll miss.",
+          "start": 0,
+          "end": 24,
+          "tactic": "no_commitment",
+          "why": "No date. \"Soon\" and \"when appropriate\" are not deadlines."
         },
         {
-          "phrase": "bandwidth",
-          "canonical": "bandwidth",
-          "category": "buzzword",
-          "start": 73,
-          "end": 82,
-          "weight": 16,
-          "plain": "time"
+          "text": "Thanks for your patience as steps are being taken on the payroll miss.",
+          "start": 0,
+          "end": 24,
+          "tactic": "no_owner",
+          "why": "No one is on the hook. Name the person who does the next action."
+        },
+        {
+          "text": "steps are being taken",
+          "start": 28,
+          "end": 49,
+          "tactic": "buried_news",
+          "why": "Process language instead of the step."
         }
       ],
-      "authorName": "Dana Cho",
-      "authorId": "U_DANA",
+      "authorName": "Lina Ortega",
+      "authorId": "U_LINA",
       "platform": "slack",
       "channelName": "#leadership",
-      "timestamp": 1794333900000
+      "timestamp": 1795513800000
     },
     {
-      "text": "This quarter we will leverage our synergies to move the needle on retention and operationalize the learnings.",
-      "translation": "This quarter we will use our teamwork to make a real difference on retention and put into practice the lessons.",
-      "score": 86,
-      "phrases": [
+      "text": "Mistakes were made during the rollout, and lessons were learned.",
+      "rewrite": "Say the fact in the first sentence. Name the owner. Name the date. Name the number.",
+      "hiding": "It avoids naming the owner, the deadline, the number.",
+      "score": 60,
+      "findings": [
         {
-          "phrase": "leverage",
-          "canonical": "leverage",
-          "category": "buzzword",
-          "start": 21,
-          "end": 29,
-          "weight": 20,
-          "plain": "use"
-        },
-        {
-          "phrase": "synergies",
-          "canonical": "synergy",
-          "category": "buzzword",
-          "start": 34,
-          "end": 43,
-          "weight": 24,
-          "plain": "teamwork"
-        },
-        {
-          "phrase": "move the needle",
-          "canonical": "move the needle",
-          "category": "buzzword",
-          "start": 47,
-          "end": 62,
-          "weight": 24,
-          "plain": "make a real difference"
-        },
-        {
-          "phrase": "operationalize",
-          "canonical": "operationalize",
-          "category": "buzzword",
-          "start": 80,
-          "end": 94,
-          "weight": 18,
-          "plain": "put into practice"
-        },
-        {
-          "phrase": "learnings",
-          "canonical": "learnings",
-          "category": "buzzword",
-          "start": 99,
-          "end": 108,
-          "weight": 12,
-          "plain": "lessons"
-        }
-      ],
-      "authorName": "Dana Cho",
-      "authorId": "U_DANA",
-      "platform": "document",
-      "channelName": "Q3 Strategy Memo",
-      "timestamp": 1793779200000
-    },
-    {
-      "text": "Going forward, leaders should socialize this with stakeholders and align on the north star.",
-      "translation": "From now on, leaders should share this with people involved and agree on the main goal.",
-      "score": 85,
-      "phrases": [
-        {
-          "phrase": "Going forward",
-          "canonical": "going forward",
-          "category": "meeting_speak",
+          "text": "Mistakes were made",
           "start": 0,
-          "end": 13,
-          "weight": 12,
-          "plain": "from now on"
+          "end": 18,
+          "tactic": "no_owner",
+          "why": "The actor is missing. Name who did it."
         },
         {
-          "phrase": "socialize this",
-          "canonical": "socialize",
-          "category": "meeting_speak",
-          "start": 30,
-          "end": 44,
-          "weight": 18,
-          "plain": "share this"
+          "text": "Mistakes were made during the rollout, and lessons were learned.",
+          "start": 0,
+          "end": 24,
+          "tactic": "no_commitment",
+          "why": "No quantity. A direct note has a number."
         },
         {
-          "phrase": "stakeholders",
-          "canonical": "stakeholder",
-          "category": "buzzword",
-          "start": 50,
-          "end": 62,
-          "weight": 8,
-          "plain": "people involved"
+          "text": "Mistakes were made during the rollout, and lessons were learned.",
+          "start": 0,
+          "end": 24,
+          "tactic": "no_commitment",
+          "why": "No date. \"Soon\" and \"when appropriate\" are not deadlines."
         },
         {
-          "phrase": "align",
-          "canonical": "align",
-          "category": "buzzword",
-          "start": 67,
-          "end": 72,
-          "weight": 14,
-          "plain": "agree"
+          "text": "Mistakes were made during the rollout, and lessons were learned.",
+          "start": 0,
+          "end": 24,
+          "tactic": "no_owner",
+          "why": "No one is on the hook. Name the person who does the next action."
         },
         {
-          "phrase": "north star",
-          "canonical": "north star",
-          "category": "buzzword",
-          "start": 80,
-          "end": 90,
-          "weight": 16,
-          "plain": "main goal"
+          "text": "lessons were learned",
+          "start": 43,
+          "end": 63,
+          "tactic": "buried_news",
+          "why": "A lesson with no owner and no change."
         }
       ],
-      "authorName": "Dana Cho",
-      "authorId": "U_DANA",
+      "authorName": "Lina Ortega",
+      "authorId": "U_LINA",
+      "platform": "slack",
+      "channelName": "#leadership",
+      "timestamp": 1792765200000
+    },
+    {
+      "text": "Let's take this offline. I don't want to boil the ocean in the group chat.",
+      "rewrite": "Say the fact in the first sentence. Name the owner. Name the date. Name the number.",
+      "hiding": "It avoids naming the owner, the deadline, the number.",
+      "score": 59,
+      "findings": [
+        {
+          "text": "Let's take this offline. I don't want to boil the ocean in the group chat.",
+          "start": 0,
+          "end": 24,
+          "tactic": "no_commitment",
+          "why": "No quantity. A direct note has a number."
+        },
+        {
+          "text": "Let's take this offline. I don't want to boil the ocean in the group chat.",
+          "start": 0,
+          "end": 24,
+          "tactic": "no_commitment",
+          "why": "No date. \"Soon\" and \"when appropriate\" are not deadlines."
+        },
+        {
+          "text": "Let's take this offline. I don't want to boil the ocean in the group chat.",
+          "start": 0,
+          "end": 24,
+          "tactic": "no_owner",
+          "why": "No one is on the hook. Name the person who does the next action."
+        },
+        {
+          "text": "take this offline",
+          "start": 6,
+          "end": 23,
+          "tactic": "hedge",
+          "why": "Moves the decision out of the room."
+        }
+      ],
+      "authorName": "Samira Qureshi",
+      "authorId": "T_SAMIRA",
+      "platform": "telegram",
+      "channelName": "Design Guild",
+      "timestamp": 1795111200000
+    },
+    {
+      "text": "We'll circle back on hiring after we close the loop with finance.",
+      "rewrite": "Say the fact in the first sentence. Name the owner. Name the date. Name the number.",
+      "hiding": "It avoids naming the owner, the deadline, the number.",
+      "score": 59,
+      "findings": [
+        {
+          "text": "We'll circle back on hiring after we close the loop with finance.",
+          "start": 0,
+          "end": 24,
+          "tactic": "no_commitment",
+          "why": "No quantity. A direct note has a number."
+        },
+        {
+          "text": "We'll circle back on hiring after we close the loop with finance.",
+          "start": 0,
+          "end": 24,
+          "tactic": "no_commitment",
+          "why": "No date. \"Soon\" and \"when appropriate\" are not deadlines."
+        },
+        {
+          "text": "We'll circle back on hiring after we close the loop with finance.",
+          "start": 0,
+          "end": 24,
+          "tactic": "no_owner",
+          "why": "No one is on the hook. Name the person who does the next action."
+        },
+        {
+          "text": "circle back",
+          "start": 6,
+          "end": 17,
+          "tactic": "hedge",
+          "why": "Defers the conversation without a time."
+        }
+      ],
+      "authorName": "Marcus Hale",
+      "authorId": "U_MARCUS",
       "platform": "document",
-      "channelName": "Q3 Strategy Memo",
-      "timestamp": 1793779800000
+      "channelName": "All-hands script",
+      "timestamp": 1794384300000
     }
   ]
 }

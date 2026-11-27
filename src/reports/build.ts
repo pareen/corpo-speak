@@ -1,16 +1,18 @@
-import type { Category, FlaggedPhrase, Item, ItemFilter } from "../types.js";
+import type { Finding, Item, ItemFilter, Tactic } from "../types.js";
+import { patternLabel, tacticLabel } from "../types.js";
 
-export interface PhraseCount {
-  phrase: string;
-  category: Category;
+export interface TacticCount {
+  tactic: Tactic;
+  label: string;
   count: number;
 }
 
 export interface Example {
   text: string;
-  translation: string;
+  rewrite: string;
+  hiding: string;
   score: number;
-  phrases: FlaggedPhrase[];
+  findings: Finding[];
   authorName: string;
   authorId: string;
   platform: string;
@@ -36,7 +38,8 @@ export interface PersonStats {
   flagRate: number;
   avgScore: number;
   load: number;
-  topPhrases: PhraseCount[];
+  pattern: string;
+  topTactics: TacticCount[];
   worst: Example[];
   trend: TrendPoint[];
 }
@@ -55,7 +58,7 @@ export interface Report {
     load: number;
   };
   people: PersonStats[];
-  phrases: PhraseCount[];
+  tactics: TacticCount[];
   trend: TrendPoint[];
   worst: Example[];
 }
@@ -71,9 +74,9 @@ export function buildReport(items: Item[], options: { filter?: ItemFilter; thres
   }
 
   const people = [...grouped.values()].map((group) => personStats(group)).sort(comparePeople);
-  const phraseMap = new Map<string, PhraseCount>();
-  for (const item of items) countPhrases(phraseMap, item.phrases);
-  const phrases = [...phraseMap.values()].sort(comparePhrases).slice(0, 20);
+  const tacticMap = new Map<Tactic, TacticCount>();
+  for (const item of items) countTactics(tacticMap, item.findings);
+  const tactics = [...tacticMap.values()].sort(compareTactics).slice(0, 12);
   const timestamps = items.map((item) => item.timestamp);
   const trend =
     timestamps.length === 0
@@ -95,7 +98,7 @@ export function buildReport(items: Item[], options: { filter?: ItemFilter; thres
       load,
     },
     people,
-    phrases,
+    tactics,
     trend,
     worst: [...items].sort(compareExamples).slice(0, 5).map(toExample),
   };
@@ -105,8 +108,9 @@ function personStats(items: Item[]): PersonStats {
   const first = items[0] as Item;
   const flagged = items.filter((item) => item.flagged).length;
   const load = items.reduce((sum, item) => sum + item.score, 0);
-  const phraseMap = new Map<string, PhraseCount>();
-  for (const item of items) countPhrases(phraseMap, item.phrases);
+  const tacticMap = new Map<Tactic, TacticCount>();
+  for (const item of items) countTactics(tacticMap, item.findings);
+  const topTactics = [...tacticMap.values()].sort(compareTactics).slice(0, 5);
   const timestamps = items.map((item) => item.timestamp);
   const latest = [...items].sort((a, b) => a.timestamp - b.timestamp).at(-1) ?? first;
   return {
@@ -119,21 +123,21 @@ function personStats(items: Item[]): PersonStats {
     flagRate: flagged / items.length,
     avgScore: load / items.length,
     load,
-    topPhrases: [...phraseMap.values()].sort(comparePhrases).slice(0, 5),
+    pattern: topTactics[0] ? patternLabel(topTactics[0].tactic) : "no strong pattern",
+    topTactics,
     worst: [...items].sort(compareExamples).slice(0, 3).map(toExample),
     trend: fillWeeks(bucketItems(items), Math.min(...timestamps), Math.max(...timestamps)),
   };
 }
 
-function countPhrases(map: Map<string, PhraseCount>, phrases: FlaggedPhrase[]): void {
-  const seen = new Set<string>();
-  for (const phrase of phrases) {
-    const key = phrase.canonical.toLowerCase();
-    if (seen.has(key)) continue;
-    seen.add(key);
-    const current = map.get(key);
+function countTactics(map: Map<Tactic, TacticCount>, findings: Finding[]): void {
+  const seen = new Set<Tactic>();
+  for (const finding of findings) {
+    if (seen.has(finding.tactic)) continue;
+    seen.add(finding.tactic);
+    const current = map.get(finding.tactic);
     if (current) current.count += 1;
-    else map.set(key, { phrase: phrase.canonical, category: phrase.category, count: 1 });
+    else map.set(finding.tactic, { tactic: finding.tactic, label: tacticLabel(finding.tactic), count: 1 });
   }
 }
 
@@ -185,9 +189,10 @@ function weekLabel(timestamp: number): string {
 function toExample(item: Item): Example {
   return {
     text: item.text,
-    translation: item.translation,
+    rewrite: item.rewrite,
+    hiding: item.hiding,
     score: item.score,
-    phrases: item.phrases,
+    findings: item.findings,
     authorName: item.authorName,
     authorId: item.authorId,
     platform: item.platform,
@@ -202,9 +207,9 @@ function comparePeople(a: PersonStats, b: PersonStats): number {
   return a.authorName.localeCompare(b.authorName);
 }
 
-function comparePhrases(a: PhraseCount, b: PhraseCount): number {
+function compareTactics(a: TacticCount, b: TacticCount): number {
   if (b.count !== a.count) return b.count - a.count;
-  return a.phrase.localeCompare(b.phrase);
+  return a.label.localeCompare(b.label);
 }
 
 function compareExamples(a: Item, b: Item): number {

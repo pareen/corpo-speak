@@ -1,6 +1,6 @@
 import path from "node:path";
 import { analyzeText } from "../core/detect.js";
-import type { Store } from "../storage/db.js";
+import type { AnyStore } from "../storage/open.js";
 import type { Analysis } from "../types.js";
 import { slug } from "../util.js";
 import { fetchGoogleDoc, getGoogleAccessToken, parseGoogleDocId } from "./google.js";
@@ -29,7 +29,7 @@ export interface ScanOptions {
   author?: string;
   authorId?: string;
   save?: boolean;
-  store?: Store;
+  store?: AnyStore;
   useLlm?: boolean;
   fetchImpl?: typeof fetch;
   accessToken?: string;
@@ -51,7 +51,7 @@ async function scanFile(target: string, options: ScanOptions): Promise<ScanResul
     options,
   );
   if (options.save !== false && options.store) {
-    persist(options.store, source, document.title, passages);
+    await persist(options.store, source, document.title, passages);
   }
   return summarize(document.title, source, passages, document.author ? [document.author] : []);
 }
@@ -73,7 +73,7 @@ async function scanGoogleDoc(id: string, options: ScanOptions): Promise<ScanResu
   ];
   const passages = await scorePassages(pieces, options);
   const source = `gdoc:${id}`;
-  if (options.save !== false && options.store) persist(options.store, source, doc.title, passages);
+  if (options.save !== false && options.store) await persist(options.store, source, doc.title, passages);
   const contributors = [...new Set([ownerName, ...doc.contributors, ...doc.comments.map((comment) => comment.authorName)])];
   return summarize(doc.title, source, passages, contributors);
 }
@@ -97,10 +97,10 @@ async function scorePassages(
   return passages;
 }
 
-function persist(store: Store, source: string, title: string, passages: PassageResult[]): void {
-  store.deleteBySourcePrefix("document", `${source}#`);
+async function persist(store: AnyStore, source: string, title: string, passages: PassageResult[]): Promise<void> {
+  await Promise.resolve(store.deleteBySourcePrefix("document", `${source}#`));
   for (const passage of passages) {
-    store.upsertItem({
+    await Promise.resolve(store.upsertItem({
       platform: "document",
       channelId: source,
       channelName: title,
@@ -111,11 +111,14 @@ function persist(store: Store, source: string, title: string, passages: PassageR
       score: passage.analysis.score,
       flagged: passage.analysis.flagged,
       threshold: passage.analysis.threshold,
-      phrases: passage.analysis.phrases,
-      translation: passage.analysis.translation,
+      findings: passage.analysis.findings,
+      rewrite: passage.analysis.rewrite,
+      hiding: passage.analysis.hiding,
+      questions: passage.analysis.questions,
+      verdict: passage.analysis.verdict,
       tier: passage.analysis.tier,
       sourceRef: `${source}#${passage.kind}:${passage.index}`,
-    });
+    }));
   }
 }
 
@@ -140,7 +143,7 @@ export function formatScan(result: ScanResult): string {
   for (const passage of flagged) {
     lines.push(`[${passage.kind} ${passage.index + 1}] ${passage.authorName} · ${passage.analysis.score}`);
     lines.push(passage.text);
-    lines.push(`Means: ${passage.analysis.translation}`);
+    lines.push(`Direct: ${passage.analysis.rewrite}`);
     lines.push("");
   }
   return lines.join("\n").trimEnd();

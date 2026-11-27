@@ -4,10 +4,10 @@ import { analyzeText } from "../core/detect.js";
 import { formatAnalysis, formatChatReport } from "../format.js";
 import { seedReport } from "./report-data.js";
 
-const TELEGRAM_REACTIONS = new Set(["🤡", "💩", "👀", "🤔", "🔥", "💯", "🗿", "🤓"]);
+const TELEGRAM_REACTIONS = new Set(["👀", "🤔", "🤨", "🔥", "💯", "🤯", "👎"]);
 
 function telegramEmoji(value: string): string {
-  return TELEGRAM_REACTIONS.has(value) ? value : "🤡";
+  return TELEGRAM_REACTIONS.has(value) ? value : "👀";
 }
 
 export function verifySlackSignature(rawBody: string, timestamp: string | null, signature: string | null, secret: string): boolean {
@@ -53,7 +53,7 @@ export async function handleSlackEvent(body: unknown, env: NodeJS.ProcessEnv = p
   const analysis = await analyzeText(event.text, { useLlm: false });
   let reacted = false;
   if (analysis.flagged && slackReactionsAllowed(event.channel, env) && env.SLACK_BOT_TOKEN) {
-    reacted = await addSlackReaction(env.SLACK_BOT_TOKEN, event.channel, event.ts, (env.SLACK_REACTION ?? "briefcase").replace(/:/g, ""));
+    reacted = await addSlackReaction(env.SLACK_BOT_TOKEN, event.channel, event.ts, (env.SLACK_REACTION ?? "dart").replace(/:/g, ""));
   }
   return { status: 200, json: { ok: true, score: analysis.score, flagged: analysis.flagged, reacted } };
 }
@@ -92,7 +92,7 @@ export async function handleSlackCommand(params: URLSearchParams, env: NodeJS.Pr
     return `This deployment has no database, so /corpo ${command.kind} is not saved. Channel ${channelName} is ${allowed ? "listed" : "not listed"} in SLACK_REACTION_CHANNELS. Set that variable (channel IDs, or *) and redeploy. The Socket Mode bot on a long-running host stores the opt-in instead.`;
   }
   if (command.kind === "optout" || command.kind === "optin") {
-    return "Opt-out is stored in SQLite by the long-running bot. This Vercel deployment only scores on demand and only reacts in SLACK_REACTION_CHANNELS.";
+    return "Slack has no personal opt-out. Reactions are on or off for the channel via /corpo enable, or via SLACK_REACTION_CHANNELS on this deployment.";
   }
   return "Usage: /corpo check <text> or /corpo report";
 }
@@ -133,7 +133,7 @@ export async function handleTelegramUpdate(update: unknown, env: NodeJS.ProcessE
   }
   const analysis = await analyzeText(text, { useLlm: false });
   if (analysis.flagged && telegramReactionsAllowed(chatId, env) && env.TELEGRAM_BOT_TOKEN) {
-    const emoji = telegramEmoji(env.TELEGRAM_REACTION ?? "🤡");
+    const emoji = telegramEmoji(env.TELEGRAM_REACTION ?? "👀");
     await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/setMessageReaction`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },

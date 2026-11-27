@@ -1,6 +1,8 @@
 # Corpo Speak Detector
 
-Scores workplace writing for corporate jargon, keeps a record of who does it, and can react when a channel asks it to. One rules engine is shared by the CLI, Slack, Telegram, document scans, reports, and an MCP server. It runs with no API key. An OpenAI-compatible model is optional.
+Scores workplace writing for evasion: no owner, no date, no number, buried bad news, or a reply that does not answer the question. You run it. Bring your own Slack app, Telegram bot, model key, and database. Nothing phones home. See [SELF_HOSTING.md](SELF_HOSTING.md) and [SECURITY.md](SECURITY.md).
+
+The public page explains the cost of evasive writing and lets you paste a message. A sample leaderboard is at `report.html` after `npm run demo`.
 
 ![Sample report from the demo corpus](docs/report-preview.png)
 
@@ -14,7 +16,7 @@ npm run build
 node dist/cli.js check "Let's circle back and leverage our synergies to move the needle"
 ```
 
-That prints a score, the phrases (`circle back`, `leverage`, `synergies`, `move the needle`), and a plain-English translation, using only the local lexicon.
+That flags the sentence. It names no owner, no date, and no number. The direct version tells you what is missing. With no API key this is the structural heuristic. Set `CORPO_LLM_API_KEY` and the model judges the whole message.
 
 ```bash
 npm run demo
@@ -45,19 +47,13 @@ Copy `.env.example` to `.env`. Nothing in `.env` is committed.
 
 ## How a score is made
 
-`config/lexicon.json` is the phrase list: an id, a category, a weight (usually 4–28), and one or more surface forms with a plain-English substitute. Categories are buzzword, empty intensifier, euphemism, passive deflection, and meeting-speak. Longer forms win over shorter ones inside them, so "drive alignment" does not also count as "align".
+A high score means the message avoids being direct. Buzzwords are not the score. "Synergy isn't a plan. Priya ships the export on March 3. The p95 is 180ms." is direct. "We're exploring options and will share more when appropriate." is evasive and contains no jargon.
 
-The score, from 0 to 100, adds three things:
+The heuristic, used when no LLM key is set, looks at the whole message: missing owner, date, and number; passive constructions; hedge density; nominalizations; and whether a reply answers the question in `context`. It is labeled `heuristic` because it is rougher than a reader.
 
-- how heavy the average matched phrase is
-- how much of the message those phrases cover
-- a bonus for each phrase after the first
+With `CORPO_LLM_API_KEY`, the model is the judge. The prompt is the rubric in [docs/research.md](docs/research.md): specificity, directness, ownership, commitment, candour, evasion, and signal. It returns the spans, why each one avoids something, what the message is hiding, the questions a direct reader would ask, and a rewrite that does not invent facts. Very short messages are skipped. Messages the heuristic already finds specific and owned are skipped unless `CORPO_LLM_PREFILTER=false`. Results are cached in the process. What leaves your network is described in [SECURITY.md](SECURITY.md).
 
-The default flag line is 40 (`CORPO_THRESHOLD`). One mild word such as "align" in a short sentence stays under it. A stack such as "circle back / leverage / synergies / move the needle" lands in the 90s. Edit the JSON, or point `CORPO_LEXICON_PATH` at your own file, to change the list. The shape is described at the top of `config/lexicon.json`.
-
-When `CORPO_LLM_API_KEY` is set, the text also goes to an OpenAI-compatible chat endpoint (`CORPO_LLM_BASE_URL`, default `https://api.openai.com/v1`, model `CORPO_LLM_MODEL`). The model can adjust the score and replace the translation. If the call fails or the key is blank, the rules result is used unchanged. A rules hit cannot be talked down below 85% of the rules score.
-
-The rules translation is a substitution, not a paraphrase. "Let's circle back and leverage our synergies to move the needle" becomes "Let's talk again later and use our teamwork to make a real difference". The model is there when you want that sentence to sound more like a person wrote it.
+`npm run eval` reports precision and recall of the heuristic on `evals/corpus.json`.
 
 ## CLI
 
@@ -87,7 +83,7 @@ Reactions are off until someone opts a channel in. Scoring for the local report 
 
 - Slack: `/corpo enable` and `/corpo disable` in a channel. Restrict who can run the slash command in the Slack app settings if you do not want every member to flip it.
 - Telegram: `/enable` and `/disable` work only for a group admin.
-- Anyone: `/corpo optout` or Telegram `/optout` deletes that person's stored messages and skips them from then on. `optin` resumes scoring. It does not restore deleted history.
+- Telegram: `/optout` deletes that person's stored messages on this deployment. Slack has no personal opt-out. Reactions there are on or off for the whole channel.
 - `/corpo threshold 55` sets a channel flag line. `threshold default` returns to `CORPO_THRESHOLD`. On Telegram, only an admin can change it.
 
 Reports omit opted-out people. The weekly Slack post is a separate switch: it runs only if `SLACK_WEEKLY_CHANNEL` is set.
@@ -111,7 +107,7 @@ Bot scopes in the manifest:
 - `reactions:write` — the emoji, only after `/corpo enable`
 - `commands` — `/corpo`
 
-`/corpo` subcommands: `check <text>`, `report [channel] [period]`, `enable`, `disable`, `optout`, `optin`, `threshold <n>`, `help`. Periods look like `7d`, `30d`, `90d`, or `ever`. `report all` is every channel. Replies are ephemeral. The default reaction is `:briefcase:` (`SLACK_REACTION`, name only, no colons).
+`/corpo` subcommands: `check <text>`, `report [channel] [period]`, `enable`, `disable`, `threshold <n>`, `help`. There is no opt-out. Periods look like `7d`, `30d`, `90d`, or `ever`. `report all` is every channel. Replies are ephemeral. The default reaction is `:dart:` (`SLACK_REACTION`, name only, no colons). A custom emoji name works if the workspace has it. Unknown names fall back only if you set `dart`.
 
 Set `SLACK_WEEKLY_CHANNEL` to a channel ID (`C…`) to post last week's leaderboard once during `SLACK_WEEKLY_HOUR` (default 9) on `SLACK_WEEKLY_WEEKDAY` (1 = Monday) in `SLACK_TIMEZONE`.
 
@@ -124,7 +120,7 @@ Set `SLACK_WEEKLY_CHANNEL` to a channel ID (`C…`) to post last week's leaderbo
 
 Commands: `/check`, `/report`, `/enable`, `/disable`, `/optout`, `/optin`, `/threshold`, `/help`.
 
-Flagged messages get a reaction via `setMessageReaction`. The default is 🤡. `TELEGRAM_REACTION` must be one of 🤡 💩 👀 🤔 🔥 💯 🗿 🤓, which are in Telegram's built-in reaction set. A group that has disabled reactions will reject the call; the message is still stored and the error is logged.
+Flagged messages get a reaction via `setMessageReaction`. The default is 👀. 🎯 is not in Telegram's reaction set. It is only valid as a dice emoji. `TELEGRAM_REACTION` must be one of 👀 🤔 🤨 🔥 💯 🤯 👎 🤝. A group that has disabled reactions will reject the call. The message is still scored and the error is logged.
 
 ## Google Docs
 

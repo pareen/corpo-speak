@@ -4,11 +4,11 @@ import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/
 import { createMcpExpressApp } from "@modelcontextprotocol/sdk/server/express.js";
 import type { Server } from "node:http";
 import { z } from "zod";
-import { openStore, type Store } from "../storage/db.js";
+import { openDatabase, type AnyStore } from "../storage/open.js";
 import { CorpoError, log } from "../util.js";
 import { reportFromStore, scanDocumentTool, scoreTextTool, translateTool } from "./tools.js";
 
-export function createMcpServer(store: Store = openStore()): McpServer {
+export function createMcpServer(store: AnyStore): McpServer {
   const server = new McpServer({ name: "corpo-speak", version: "1.0.0" });
 
   server.registerTool(
@@ -16,7 +16,7 @@ export function createMcpServer(store: Store = openStore()): McpServer {
     {
       title: "Score text",
       description:
-        "Score workplace text for corporate jargon. Returns 0-100, flagged phrases with categories and spans, and a plain-English translation. Uses the rules lexicon, and an OpenAI-compatible model when CORPO_LLM_API_KEY is set.",
+        "Score a workplace message for evasion: missing owner, date, number, buried news, or a reply that dodges the question. Returns a score, the tactics, and a direct rewrite. Uses an OpenAI-compatible model when CORPO_LLM_API_KEY is set, otherwise a structural heuristic.",
       inputSchema: {
         text: z.string().describe("The message or paragraph to score"),
         threshold: z.number().min(0).max(100).optional().describe("Score at or above this is flagged"),
@@ -62,7 +62,7 @@ export function createMcpServer(store: Store = openStore()): McpServer {
     {
       title: "Get a report",
       description:
-        "Leaderboard for scored messages: who does it most, average score, flag rate, top phrases, worst examples, and the weekly trend. Filter by platform, channel, person, and date range.",
+        "Leaderboard of who avoids being direct: average score, flag rate, avoidance pattern, worst examples and rewrites. Filter by platform, channel, person, and date range.",
       inputSchema: {
         platform: z.string().optional().describe("slack, telegram, document, cli, or mcp"),
         channel: z.string().optional().describe("Channel id or name"),
@@ -74,7 +74,7 @@ export function createMcpServer(store: Store = openStore()): McpServer {
     },
     async (args) => {
       try {
-        const { report, markdown } = reportFromStore(store, args);
+        const { report, markdown } = await reportFromStore(store, args);
         if (args.format === "markdown") return jsonResult({ markdown, report });
         return jsonResult({ report, markdown });
       } catch (error) {
@@ -98,7 +98,7 @@ export function createMcpServer(store: Store = openStore()): McpServer {
     },
     async (args) => {
       try {
-        const { report } = reportFromStore(store, args);
+        const { report } = await reportFromStore(store, args);
         return jsonResult({
           filter: report.filterLabel,
           people: report.people.map((person) => ({
@@ -108,7 +108,8 @@ export function createMcpServer(store: Store = openStore()): McpServer {
             average: person.avgScore,
             flagRate: person.flagRate,
             load: person.load,
-            topPhrase: person.topPhrases[0]?.phrase ?? null,
+            pattern: person.pattern,
+            topTactic: person.topTactics[0]?.tactic ?? null,
           })),
         });
       } catch (error) {
@@ -120,14 +121,14 @@ export function createMcpServer(store: Store = openStore()): McpServer {
   return server;
 }
 
-export async function startMcpStdio(store?: Store): Promise<void> {
-  const server = createMcpServer(store);
+export async function startMcpStdio(store?: AnyStore): Promise<void> {
+  const server = createMcpServer(store ?? (await openDatabase()));
   const transport = new StdioServerTransport();
   await server.connect(transport);
   log("MCP server is speaking stdio. Logs stay on stderr.");
 }
 
-export function startMcpHttp(options: { port: number; host?: string; store?: Store }): Promise<Server> {
+export function startMcpHttp(options: { port: number; host?: string; store?: AnyStore }): Promise<Server> {
   const host = options.host ?? "127.0.0.1";
   const allowedHosts = (process.env.CORPO_MCP_HOSTS ?? "localhost,127.0.0.1,::1")
     .split(",")
@@ -138,7 +139,7 @@ export function startMcpHttp(options: { port: number; host?: string; store?: Sto
     res.status(200).json({ ok: true, service: "corpo-speak" });
   });
   app.post("/mcp", async (req, res) => {
-    const server = createMcpServer(options.store);
+    const server = createMcpServer(options.store ?? (await openDatabase()));
     const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined });
     try {
       await server.connect(transport);

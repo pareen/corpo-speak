@@ -6,7 +6,7 @@ import { evaluateMessage } from "../pipeline.js";
 import { buildReport } from "../reports/build.js";
 import { formatChatReport } from "../format.js";
 import { weeklyDecision } from "../schedule.js";
-import { openStore } from "../storage/db.js";
+import { openDatabase } from "../storage/open.js";
 import { CorpoError, log } from "../util.js";
 
 const userNames = new Map<string, string>();
@@ -24,7 +24,7 @@ export function createSlackApp(tokens?: { botToken?: string; appToken?: string }
   const app = new App({ token, appToken, socketMode: true });
   app.command("/corpo", async ({ command, ack, respond }) => {
     await ack();
-    const store = openStore();
+    const store = await openDatabase();
     const text = await runBotCommand(
       {
         platform: "slack",
@@ -43,7 +43,7 @@ export function createSlackApp(tokens?: { botToken?: string; appToken?: string }
   app.message(async ({ message, client }) => {
     const incoming = readMessage(message);
     if (!incoming) return;
-    const store = openStore();
+    const store = await openDatabase();
     const authorName = await lookupUser(client, incoming.user);
     const channelName = await lookupChannel(client, incoming.channel);
     const decision = await evaluateMessage(
@@ -93,15 +93,15 @@ export async function startSlack(): Promise<void> {
 async function postWeekly(client: WebClient): Promise<void> {
   const config = loadConfig();
   if (!config.slackWeeklyChannel) return;
-  const store = openStore();
-  const decision = weeklyDecision(new Date(), store.getMeta("slack_weekly_last"), {
+  const store = await openDatabase();
+  const decision = weeklyDecision(new Date(), await Promise.resolve(store.getMeta("slack_weekly_last")), {
     weekday: config.slackWeeklyWeekday,
     hour: config.slackWeeklyHour,
     timeZone: config.slackTimeZone,
   });
   if (!decision.due || !decision.weekKey) return;
   const now = Date.now();
-  const items = store.listItems({ platform: "slack", from: now - 7 * 24 * 60 * 60 * 1000, to: now });
+  const items = await Promise.resolve(store.listItems({ platform: "slack", from: now - 7 * 24 * 60 * 60 * 1000, to: now }));
   const report = buildReport(items, {
     threshold: config.threshold,
     filter: { platform: "slack", from: now - 7 * 24 * 60 * 60 * 1000, to: now },
@@ -111,7 +111,7 @@ async function postWeekly(client: WebClient): Promise<void> {
     channel: config.slackWeeklyChannel,
     text: formatChatReport(report),
   });
-  store.setMeta("slack_weekly_last", decision.weekKey);
+  await Promise.resolve(store.setMeta("slack_weekly_last", decision.weekKey));
   log(`Posted the weekly Slack report (${decision.weekKey}).`);
 }
 

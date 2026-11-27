@@ -3,10 +3,10 @@ import type { Report } from "./build.js";
 import { csvCell, formatNumber, isoDate } from "../util.js";
 
 export function renderLeaderboardCsv(report: Report): string {
-  const header = ["rank", "author_name", "author_id", "platforms", "messages", "avg_score", "flag_rate", "flagged", "load", "top_phrase", "top_phrase_count"];
+  const header = ["rank", "author_name", "author_id", "platforms", "messages", "avg_score", "flag_rate", "flagged", "load", "pattern", "top_tactic", "top_tactic_count"];
   const lines = [header.join(",")];
   report.people.forEach((person, index) => {
-    const top = person.topPhrases[0];
+    const top = person.topTactics[0];
     lines.push(
       [
         index + 1,
@@ -18,7 +18,8 @@ export function renderLeaderboardCsv(report: Report): string {
         person.flagRate.toFixed(4),
         person.flagged,
         person.load,
-        csvCell(top?.phrase ?? ""),
+        csvCell(person.pattern),
+        csvCell(top?.tactic ?? ""),
         top?.count ?? 0,
       ].join(","),
     );
@@ -27,7 +28,7 @@ export function renderLeaderboardCsv(report: Report): string {
 }
 
 export function renderItemsCsv(items: Item[]): string {
-  const header = ["id", "platform", "channel_id", "channel_name", "author_id", "author_name", "timestamp", "date", "score", "flagged", "threshold", "tier", "phrases", "translation", "text"];
+  const header = ["id", "platform", "channel_id", "channel_name", "author_id", "author_name", "timestamp", "date", "score", "flagged", "threshold", "tier", "verdict", "tactics", "rewrite", "text"];
   const lines = [header.join(",")];
   for (const item of items) {
     lines.push(
@@ -44,8 +45,9 @@ export function renderItemsCsv(items: Item[]): string {
         item.flagged ? 1 : 0,
         item.threshold,
         item.tier,
-        csvCell(item.phrases.map((phrase) => phrase.canonical).join("|")),
-        csvCell(item.translation),
+        csvCell(item.verdict),
+        csvCell(item.findings.map((finding) => finding.tactic).join("|")),
+        csvCell(item.rewrite),
         csvCell(item.text),
       ].join(","),
     );

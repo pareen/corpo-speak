@@ -1,0 +1,63 @@
+[
+  {
+    "id": "evasive-no-buzzwords",
+    "text": "We're exploring options and will share more when appropriate.",
+    "evasive": true
+  },
+  {
+    "id": "passive-bad-news",
+    "text": "There are some challenges in the current environment and steps are being taken.",
+    "evasive": true
+  },
+  {
+    "id": "felt-direction",
+    "text": "It was felt that a different direction might be worth considering going forward.",
+    "evasive": true
+  },
+  {
+    "id": "no-commitment-stack",
+    "text": "Let's circle back and leverage our synergies to move the needle.",
+    "evasive": true
+  },
+  {
+    "id": "dodges-who-when",
+    "text": "We're committed to supporting our people through this transition.",
+    "context": "Who approved the cut and when do people leave?",
+    "evasive": true
+  },
+  {
+    "id": "patience-padding",
+    "text": "Thanks for your patience as we continue to assess the situation and will revert shortly.",
+    "evasive": true
+  },
+  {
+    "id": "direct-failure",
+    "text": "The deploy failed because the lock timeout is 30s. I'll raise it to 60s and rerun by 4pm.",
+    "evasive": false
+  },
+  {
+    "id": "direct-with-jargon",
+    "text": "Synergy isn't a plan. Priya ships the export on March 3. The p95 is 180ms.",
+    "evasive": false
+  },
+  {
+    "id": "direct-miss",
+    "text": "We missed the quarter by $2.1M. I own the forecast. Three accounts slipped: Acme, North, and Hale.",
+    "evasive": false
+  },
+  {
+    "id": "direct-no",
+    "text": "No. The date is Friday. I will send the sheet.",
+    "evasive": false
+  },
+  {
+    "id": "direct-shipped",
+    "text": "Shipped the export. Latency p95 went from 420ms to 180ms today.",
+    "evasive": false
+  },
+  {
+    "id": "direct-jargon-and-cost",
+    "text": "Don't say leverage. Use the spare cluster. Cost is $4k a month. I approved it today.",
+    "evasive": false
+  }
+]

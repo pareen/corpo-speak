@@ -8,7 +8,7 @@ const PROTOCOL = "2025-03-26";
 const TOOLS = [
   {
     name: "score_text",
-    description: "Score workplace text for corporate jargon. Returns 0-100, flagged phrases, and a plain-English translation.",
+    description: "Score a message for evasion. Returns 0-100, tactics, what it hides, and a direct rewrite.",
     inputSchema: {
       type: "object",
       properties: {
@@ -104,9 +104,12 @@ async function callTool(name: string, args: Record<string, unknown>) {
       name === "score_text"
         ? analysis
         : {
-            translation: analysis.translation,
+            rewrite: analysis.rewrite,
             score: analysis.score,
-            phrases: analysis.phrases.map((phrase) => ({ phrase: phrase.phrase, plain: phrase.plain, category: phrase.category })),
+            verdict: analysis.verdict,
+            hiding: analysis.hiding,
+            questions: analysis.questions,
+            findings: analysis.findings.map((finding) => ({ text: finding.text, tactic: finding.tactic, why: finding.why })),
           };
     return { content: [{ type: "text", text: JSON.stringify(payload, null, 2) }] };
   }
@@ -128,7 +131,7 @@ async function callTool(name: string, args: Record<string, unknown>) {
               average: person.avgScore,
               flagRate: person.flagRate,
               load: person.load,
-              topPhrase: person.topPhrases[0]?.phrase ?? null,
+              pattern: person.pattern,
             })),
           }
         : { note, markdown, report };

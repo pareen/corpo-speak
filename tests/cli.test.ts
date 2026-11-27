@@ -22,11 +22,9 @@ describe("CLI", () => {
   it("flags the canonical sentence in rules-only mode", () => {
     const result = run(["check", "Let's circle back and leverage our synergies to move the needle"]);
     expect(result.status).toBe(0);
-    expect(result.stdout).toContain("FLAGGED");
+    expect(result.stdout).toContain("MIXED");
     expect(result.stdout).toContain("circle back");
-    expect(result.stdout).toContain("move the needle");
-    expect(result.stdout).toContain("Let's talk again later and use our teamwork to make a real difference");
-    expect(result.stdout).toContain("via rules");
+    expect(result.stdout).toContain("via heuristic");
   });
 
   it("writes a demo report when the database is empty", () => {
@@ -48,7 +46,7 @@ describe("bot entrypoints", () => {
     const telegram = createTelegramBot("123456:ABC-DEF");
     expect(telegram).toBeTruthy();
     telegram.stop();
-    expect(resolveTelegramReaction("💩")).toBe("💩");
-    expect(resolveTelegramReaction("nope")).toBe("🤡");
+    expect(resolveTelegramReaction("👀")).toBe("👀");
+    expect(resolveTelegramReaction("🎯")).toBe("👀");
   });
 });

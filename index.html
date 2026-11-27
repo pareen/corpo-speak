@@ -3,454 +3,248 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Corpo speak report</title>
+<title>Corpo Speak. Say the thing.</title>
+<meta name="description" content="Evasive workplace writing hides the owner, the number, and the bad news. Fork the detector and run it on your own Slack, Telegram, and model.">
 <style>
   :root {
+    --bg: #12110e;
+    --ink: #f3ecdf;
+    --muted: #b7ab9a;
+    --line: #2c2822;
     --paper: #f4efe4;
-    --ink: #1b1814;
-    --muted: #6d645b;
-    --line: #d9d0c2;
-    --card: #fbf7ef;
-    --flag: #9c2c1a;
-    --flag-soft: #f6d7cc;
-    --brass: #8a5a2b;
-    --ok: #24574a;
-    --shadow: 0 18px 50px rgba(40, 28, 14, 0.08);
+    --paper-ink: #1b1814;
+    --flag: #e24b32;
+    --dart: #e2a53a;
+    --good: #8fbf7a;
   }
   * { box-sizing: border-box; }
-  html { background: #e7e0d2; }
+  html { background: var(--bg); }
   body {
     margin: 0;
     color: var(--ink);
-    background:
-      radial-gradient(1200px 400px at 10% -10%, rgba(156, 44, 26, 0.08), transparent 50%),
-      var(--paper);
-    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
-    line-height: 1.45;
-  }
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0 auto 0 0;
-    width: 12px;
-    background: var(--flag);
-  }
-  main {
-    width: min(1080px, calc(100% - 48px));
-    margin: 32px auto 64px;
-    padding: 42px 48px 56px;
-    background: var(--card);
-    box-shadow: var(--shadow);
-    border: 1px solid rgba(27, 24, 20, 0.06);
-  }
-  .eyebrow {
-    margin: 0 0 14px;
     font-family: "Avenir Next", "Segoe UI", sans-serif;
-    font-size: 12px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--flag);
-    font-weight: 600;
+    line-height: 1.45;
+    background:
+      radial-gradient(900px 420px at 90% -10%, rgba(226, 165, 58, 0.16), transparent 55%),
+      var(--bg);
   }
+  a { color: inherit; }
+  header, main { width: min(1080px, calc(100% - 32px)); margin: 0 auto; }
+  header { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; gap: 16px; }
+  .mark { font-family: ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.16em; font-size: 12px; color: var(--dart); }
+  nav { display: flex; gap: 16px; font-size: 14px; }
+  nav a { color: var(--muted); text-decoration: none; }
+  nav a:hover { color: var(--ink); }
+  .hero { padding: 18px 0 28px; }
   h1 {
     margin: 0;
-    font-size: clamp(40px, 6vw, 68px);
+    font-family: "Iowan Old Style", Palatino, Georgia, serif;
     font-weight: 500;
-    letter-spacing: -0.035em;
-    line-height: 0.95;
+    font-size: clamp(52px, 9vw, 104px);
+    letter-spacing: -0.045em;
+    line-height: 0.9;
   }
-  h1 em { font-style: italic; font-weight: 500; }
-  .dek {
-    max-width: 62ch;
-    margin: 18px 0 0;
-    color: var(--muted);
-    font-size: 18px;
-  }
-  .meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 18px;
-    margin-top: 18px;
-    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-    font-size: 12px;
-    color: var(--muted);
-  }
-  .kpis {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
-    margin: 32px 0 8px;
-  }
-  .kpi {
-    padding: 14px 14px 12px;
-    border-top: 2px solid var(--ink);
-  }
-  .kpi span {
-    display: block;
-    font-family: "Avenir Next", "Segoe UI", sans-serif;
-    font-size: 11px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-  .kpi strong {
-    display: block;
-    margin-top: 6px;
-    font-size: 32px;
-    font-weight: 500;
-    letter-spacing: -0.04em;
-    font-variant-numeric: tabular-nums;
-  }
-  .kpi em {
-    display: block;
-    margin-top: 2px;
-    font-style: normal;
-    color: var(--muted);
-    font-size: 13px;
-  }
-  .hero {
-    margin: 28px 0 10px;
-    padding: 8px 0 8px 22px;
-    border-left: 3px solid var(--flag);
-  }
-  .hero p { margin: 0; }
-  .quote {
-    font-size: clamp(22px, 3vw, 30px);
-    line-height: 1.25;
-    letter-spacing: -0.02em;
-  }
-  .means {
-    margin-top: 12px !important;
-    color: var(--ok);
-    font-size: 16px;
-  }
-  .who {
-    margin-top: 10px !important;
-    font-family: ui-monospace, Menlo, Consolas, monospace;
-    font-size: 12px;
-    color: var(--muted);
-  }
-  h2 {
-    margin: 42px 0 12px;
-    font-size: 28px;
-    font-weight: 500;
-    letter-spacing: -0.03em;
-  }
-  h2 span {
-    display: block;
-    margin-bottom: 4px;
-    font-family: "Avenir Next", "Segoe UI", sans-serif;
-    font-size: 11px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--brass);
-    font-weight: 600;
-  }
-  .table-wrap { overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; font-size: 15px; }
-  th {
-    text-align: left;
-    font-family: "Avenir Next", "Segoe UI", sans-serif;
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--muted);
-    font-weight: 600;
-    padding: 0 10px 8px 0;
-    border-bottom: 1px solid var(--ink);
-  }
-  td {
-    padding: 12px 10px 12px 0;
-    border-bottom: 1px solid var(--line);
-    vertical-align: middle;
-    font-variant-numeric: tabular-nums;
-  }
-  td.rank {
-    font-family: ui-monospace, Menlo, Consolas, monospace;
-    color: var(--muted);
-    width: 42px;
-  }
-  .person { font-size: 17px; }
-  .sub {
-    display: block;
-    color: var(--muted);
-    font-size: 12px;
-    font-family: "Avenir Next", "Segoe UI", sans-serif;
-  }
-  .bar {
-    display: block;
-    height: 7px;
-    margin-top: 6px;
-    background: #efe6d6;
-    border-radius: 99px;
-    overflow: hidden;
-    width: min(140px, 20vw);
-  }
-  .bar i {
-    display: block;
-    height: 100%;
-    background: var(--ink);
-  }
-  .bar.hot i { background: var(--flag); }
-  .chart { margin-top: 8px; }
-  .chart svg { width: 100%; height: auto; display: block; }
-  .phrases { display: grid; gap: 8px; margin-top: 8px; }
-  .phrase {
-    display: grid;
-    grid-template-columns: minmax(140px, 220px) 1fr auto;
-    gap: 12px;
-    align-items: center;
-  }
-  .phrase b { font-weight: 560; }
-  .phrase small {
-    color: var(--muted);
-    font-family: "Avenir Next", "Segoe UI", sans-serif;
-    font-size: 12px;
-  }
-  .track { height: 8px; background: #efe6d6; border-radius: 99px; overflow: hidden; }
-  .track i { display: block; height: 100%; background: var(--brass); }
-  .phrase em {
-    font-style: normal;
-    font-variant-numeric: tabular-nums;
-    font-family: ui-monospace, Menlo, Consolas, monospace;
-    font-size: 12px;
-  }
-  .examples { display: grid; gap: 16px; }
-  article.example {
-    padding: 16px 18px 14px;
-    background: #f7f1e6;
-    border: 1px solid var(--line);
-  }
-  article.example p { margin: 0; }
-  article.example .line { font-size: 18px; }
-  article.example .means { margin-top: 8px !important; }
-  mark {
-    background: linear-gradient(transparent 58%, var(--flag-soft) 58%);
-    color: var(--flag);
-    padding: 0 0.08em;
-  }
-  .colophon {
-    margin-top: 42px;
-    padding-top: 16px;
-    border-top: 1px solid var(--line);
-    color: var(--muted);
-    font-size: 13px;
-  }
-  .empty {
-    padding: 18px 0 8px;
-    color: var(--muted);
-    font-size: 18px;
-  }
-  .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
+  h1 em { font-style: italic; color: var(--dart); }
+  .dek { max-width: 38rem; font-size: 20px; color: var(--muted); margin: 18px 0 0; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .btn, button.btn {
+    appearance: none;
     border: 0;
+    cursor: pointer;
+    text-decoration: none;
+    background: var(--dart);
+    color: #1b1408;
+    font: 600 15px/1 "Avenir Next", "Segoe UI", sans-serif;
+    padding: 12px 16px;
+    border-radius: 999px;
   }
+  .btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+  section { padding: 28px 0; }
+  h2 {
+    font-family: "Iowan Old Style", Palatino, Georgia, serif;
+    font-weight: 500;
+    font-size: clamp(32px, 4vw, 46px);
+    letter-spacing: -0.03em;
+    margin: 0 0 8px;
+  }
+  .kicker { color: var(--flag); font-family: ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 18px; }
+  article.card, .panel {
+    background: #1b1915;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px 16px 14px;
+  }
+  article.card h3 { margin: 0 0 8px; font-size: 18px; }
+  article.card p, .fine { color: var(--muted); margin: 0; font-size: 15px; }
+  blockquote { margin: 12px 0 0; color: var(--ink); font-family: Georgia, serif; font-size: 16px; }
+  cite { display: block; margin-top: 8px; color: var(--dart); font-style: normal; font-family: ui-monospace, Menlo, monospace; font-size: 11px; letter-spacing: 0.04em; }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
+  .paper { background: var(--paper); color: var(--paper-ink); border-radius: 16px; padding: 18px; }
+  .paper h3 { margin: 0 0 8px; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; }
+  .paper.before h3 { color: var(--flag); }
+  .paper.after h3 { color: #2f6b45; }
+  .paper p { margin: 0; font-size: 18px; font-family: Georgia, serif; }
+  ul.tactics { margin: 12px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+  ul.tactics li { font-size: 12px; background: #f6d7cc; color: #7a2618; border-radius: 999px; padding: 4px 8px; }
+  form { display: grid; gap: 10px; }
+  textarea {
+    width: 100%;
+    min-height: 120px;
+    resize: vertical;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: #100e0c;
+    color: var(--ink);
+    font: 16px/1.4 Georgia, serif;
+    padding: 12px;
+  }
+  #out { white-space: pre-wrap; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; color: var(--ink); }
+  .host { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 18px; align-items: start; }
+  code, .path { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; }
+  pre {
+    background: #100e0c;
+    border-radius: 12px;
+    padding: 12px;
+    overflow: auto;
+    color: var(--good);
+  }
+  footer { border-top: 1px solid var(--line); margin-top: 20px; padding: 18px 0 32px; color: var(--muted); font-size: 13px; }
   @media (max-width: 800px) {
-    main { width: min(100% - 20px, 1080px); padding: 28px 18px 36px; margin-top: 16px; }
-    .kpis { grid-template-columns: 1fr 1fr; }
-    .phrase { grid-template-columns: 1fr; gap: 4px; }
-    body::before { width: 8px; }
-  }
-  @media print {
-    html, body { background: white; }
-    body::before { display: none; }
-    main { box-shadow: none; width: auto; margin: 0; }
+    .grid, .split, .host { grid-template-columns: 1fr; }
+    header { align-items: flex-start; flex-direction: column; }
   }
 </style>
 </head>
 <body>
+<header>
+  <div class="mark">CORPO SPEAK</div>
+  <nav>
+    <a href="#why">Why it matters</a>
+    <a href="#try">Try it</a>
+    <a href="#host">Self-host</a>
+    <a href="report.html">Demo report</a>
+  </nav>
+</header>
 <main>
-  <p class="eyebrow">Internal memo · Corpo Speak Detector</p>
-  <h1>Who is actually <em>saying</em> something.</h1>
-  <p class="dek">47 messages from 7 people. 30 crossed the line (64%). The number under each name is how much jargon they carried, not a performance rating.</p>
-  <p class="meta">
-    <span>all platforms · all time</span>
-    <span>Threshold 40</span>
-    <span>Generated 2026-11-26 08:49 UTC</span>
-  </p>
-  <section class="kpis"><div class="kpi"><span>Messages</span><strong>47</strong><em>scored in this range</em></div><div class="kpi"><span>Flagged</span><strong>30</strong><em>64%</em></div><div class="kpi"><span>Average</span><strong>42.5</strong><em>score out of 100</em></div><div class="kpi"><span>Heaviest</span><strong>Dana Cho</strong><em>by total score</em></div></section><blockquote class="hero">
-    <p class="quote">Let&#39;s <mark title="meeting_speak: talk again later">circle back</mark> and <mark title="buzzword: use">leverage</mark> our <mark title="buzzword: teamwork">synergies</mark> to <mark title="buzzword: make a real difference">move the needle</mark>.</p>
-    <p class="means">Means: Let&#39;s talk again later and use our teamwork to make a real difference.</p>
-    <p class="who">Dana Cho · slack · #leadership · score 97 · Nov 24, 2026</p>
-  </blockquote><h2><span>Ranked by total score</span>Leaderboard</h2>
-  <div class="table-wrap"><table>
-    <thead><tr><th></th><th>Person</th><th>Messages</th><th>Avg</th><th>Flag rate</th><th>Load</th><th>Top phrase</th></tr></thead>
-    <tbody><tr>
-        <td class="rank">01</td>
-        <td><span class="person">Dana Cho</span><span class="sub">slack · document · #leadership, Q3 Strategy Memo</span></td>
-        <td>10</td>
-        <td>72.7<span class="bar hot"><i style="width:72.7%"></i></span></td>
-        <td>90%</td>
-        <td>727</td>
-        <td>align</td>
-      </tr><tr>
-        <td class="rank">02</td>
-        <td><span class="person">Lina Ortega</span><span class="sub">slack · document · #leadership, Hiring plan</span></td>
-        <td>8</td>
-        <td>51.1<span class="bar hot"><i style="width:51.125%"></i></span></td>
-        <td>88%</td>
-        <td>409</td>
-        <td>rightsizing</td>
-      </tr><tr>
-        <td class="rank">03</td>
-        <td><span class="person">Marcus Hale</span><span class="sub">slack · document · #product, All-hands script</span></td>
-        <td>9</td>
-        <td>35.3<span class="bar"><i style="width:35.333333333333336%"></i></span></td>
-        <td>56%</td>
-        <td>318</td>
-        <td>close the loop</td>
-      </tr><tr>
-        <td class="rank">04</td>
-        <td><span class="person">Chris Adelman</span><span class="sub">slack · #sales</span></td>
-        <td>5</td>
-        <td>49.2<span class="bar hot"><i style="width:49.2%"></i></span></td>
-        <td>80%</td>
-        <td>246</td>
-        <td>10x</td>
-      </tr><tr>
-        <td class="rank">05</td>
-        <td><span class="person">Priya Shah</span><span class="sub">slack · #product</span></td>
-        <td>6</td>
-        <td>23.7<span class="bar"><i style="width:23.666666666666668%"></i></span></td>
-        <td>50%</td>
-        <td>142</td>
-        <td>boil the ocean</td>
-      </tr><tr>
-        <td class="rank">06</td>
-        <td><span class="person">Samira Qureshi</span><span class="sub">telegram · Design Guild</span></td>
-        <td>4</td>
-        <td>31.8<span class="bar"><i style="width:31.75%"></i></span></td>
-        <td>50%</td>
-        <td>127</td>
-        <td>boil the ocean</td>
-      </tr><tr>
-        <td class="rank">07</td>
-        <td><span class="person">Evan Brooks</span><span class="sub">slack · #product</span></td>
-        <td>5</td>
-        <td>6<span class="bar"><i style="width:6%"></i></span></td>
-        <td>0%</td>
-        <td>30</td>
-        <td>bandwidth</td>
-      </tr></tbody>
-  </table></div><h2><span>Average score by week</span>Over time</h2>
-  <div class="chart"><svg viewBox="0 0 960 240" role="img" aria-label="Average corpo score by week"><line x1="32" y1="204" x2="944" y2="204" stroke="#e4dacb" stroke-width="1"/>
-        <text x="24" y="208" text-anchor="end" font-size="11" fill="#6d645b" font-family="ui-monospace, Menlo, monospace">0</text><line x1="32" y1="157.5" x2="944" y2="157.5" stroke="#e4dacb" stroke-width="1"/>
-        <text x="24" y="161.5" text-anchor="end" font-size="11" fill="#6d645b" font-family="ui-monospace, Menlo, monospace">25</text><line x1="32" y1="111" x2="944" y2="111" stroke="#e4dacb" stroke-width="1"/>
-        <text x="24" y="115" text-anchor="end" font-size="11" fill="#6d645b" font-family="ui-monospace, Menlo, monospace">50</text><line x1="32" y1="64.5" x2="944" y2="64.5" stroke="#e4dacb" stroke-width="1"/>
-        <text x="24" y="68.5" text-anchor="end" font-size="11" fill="#6d645b" font-family="ui-monospace, Menlo, monospace">75</text><line x1="32" y1="18" x2="944" y2="18" stroke="#e4dacb" stroke-width="1"/>
-        <text x="24" y="22" text-anchor="end" font-size="11" fill="#6d645b" font-family="ui-monospace, Menlo, monospace">100</text><polyline fill="none" stroke="#1b1814" stroke-width="2.5" points="32.0,145.4 184.0,135.4 336.0,121.4 488.0,110.8 640.0,118.9 792.0,133.6 944.0,104.8"/><circle cx="32" cy="145.41" r="4" fill="#1b1814"><title>Oct 12: 31.5</title></circle><circle cx="184" cy="135.4457142857143" r="4" fill="#1b1814"><title>Oct 19: 36.9</title></circle><circle cx="336" cy="121.416" r="4" fill="#9c2c1a"><title>Oct 26: 44.4</title></circle><circle cx="488" cy="110.814" r="4" fill="#9c2c1a"><title>Nov 2: 50.1</title></circle><circle cx="640" cy="118.905" r="4" fill="#9c2c1a"><title>Nov 9: 45.8</title></circle><circle cx="792" cy="133.5525" r="4" fill="#1b1814"><title>Nov 16: 37.9</title></circle><circle cx="944" cy="104.8" r="4" fill="#9c2c1a"><title>Nov 23: 53.3</title></circle><text x="32" y="228" text-anchor="middle" font-size="11" fill="#6d645b" font-family="ui-monospace, Menlo, monospace">Oct 12</text><text x="184" y="228" text-anchor="middle" font-size="11" fill="#6d645b" font-family="ui-monospace, Menlo, monospace">Oct 19</text><text x="336" y="228" text-anchor="middle" font-size="11" fill="#6d645b" font-family="ui-monospace, Menlo, monospace">Oct 26</text><text x="488" y="228" text-anchor="middle" font-size="11" fill="#6d645b" font-family="ui-monospace, Menlo, monospace">Nov 2</text><text x="640" y="228" text-anchor="middle" font-size="11" fill="#6d645b" font-family="ui-monospace, Menlo, monospace">Nov 9</text><text x="792" y="228" text-anchor="middle" font-size="11" fill="#6d645b" font-family="ui-monospace, Menlo, monospace">Nov 16</text><text x="944" y="228" text-anchor="middle" font-size="11" fill="#6d645b" font-family="ui-monospace, Menlo, monospace">Nov 23</text></svg></div>
-  <table class="sr-only"><caption>Weekly averages</caption><thead><tr><th>Week</th><th>Messages</th><th>Average</th><th>Flagged</th></tr></thead><tbody><tr><td>Oct 12</td><td>6</td><td>31.5</td><td>3</td></tr><tr><td>Oct 19</td><td>7</td><td>36.9</td><td>4</td></tr><tr><td>Oct 26</td><td>5</td><td>44.4</td><td>3</td></tr><tr><td>Nov 2</td><td>10</td><td>50.1</td><td>7</td></tr><tr><td>Nov 9</td><td>8</td><td>45.8</td><td>6</td></tr><tr><td>Nov 16</td><td>8</td><td>37.9</td><td>5</td></tr><tr><td>Nov 23</td><td>3</td><td>53.3</td><td>2</td></tr></tbody></table><h2><span>What keeps showing up</span>Phrases</h2><div class="phrases"><div class="phrase">
-        <div><b>circle back</b><br><small>meeting-speak</small></div>
-        <div class="track"><i style="width:100%"></i></div>
-        <em>4</em>
-      </div><div class="phrase">
-        <div><b>leverage</b><br><small>buzzword</small></div>
-        <div class="track"><i style="width:100%"></i></div>
-        <em>4</em>
-      </div><div class="phrase">
-        <div><b>align</b><br><small>buzzword</small></div>
-        <div class="track"><i style="width:75%"></i></div>
-        <em>3</em>
-      </div><div class="phrase">
-        <div><b>bandwidth</b><br><small>buzzword</small></div>
-        <div class="track"><i style="width:50%"></i></div>
-        <em>2</em>
-      </div><div class="phrase">
-        <div><b>boil the ocean</b><br><small>meeting-speak</small></div>
-        <div class="track"><i style="width:50%"></i></div>
-        <em>2</em>
-      </div><div class="phrase">
-        <div><b>close the loop</b><br><small>meeting-speak</small></div>
-        <div class="track"><i style="width:50%"></i></div>
-        <em>2</em>
-      </div><div class="phrase">
-        <div><b>ecosystem</b><br><small>buzzword</small></div>
-        <div class="track"><i style="width:50%"></i></div>
-        <em>2</em>
-      </div><div class="phrase">
-        <div><b>going forward</b><br><small>meeting-speak</small></div>
-        <div class="track"><i style="width:50%"></i></div>
-        <em>2</em>
-      </div><div class="phrase">
-        <div><b>holistic</b><br><small>buzzword</small></div>
-        <div class="track"><i style="width:50%"></i></div>
-        <em>2</em>
-      </div><div class="phrase">
-        <div><b>ideation</b><br><small>buzzword</small></div>
-        <div class="track"><i style="width:50%"></i></div>
-        <em>2</em>
-      </div><div class="phrase">
-        <div><b>learnings</b><br><small>buzzword</small></div>
-        <div class="track"><i style="width:50%"></i></div>
-        <em>2</em>
-      </div><div class="phrase">
-        <div><b>move the needle</b><br><small>buzzword</small></div>
-        <div class="track"><i style="width:50%"></i></div>
-        <em>2</em>
-      </div><div class="phrase">
-        <div><b>north star</b><br><small>buzzword</small></div>
-        <div class="track"><i style="width:50%"></i></div>
-        <em>2</em>
-      </div><div class="phrase">
-        <div><b>operationalize</b><br><small>buzzword</small></div>
-        <div class="track"><i style="width:50%"></i></div>
-        <em>2</em>
-      </div><div class="phrase">
-        <div><b>rightsizing</b><br><small>euphemism</small></div>
-        <div class="track"><i style="width:50%"></i></div>
-        <em>2</em>
-      </div><div class="phrase">
-        <div><b>socialize</b><br><small>meeting-speak</small></div>
-        <div class="track"><i style="width:50%"></i></div>
-        <em>2</em>
-      </div><div class="phrase">
-        <div><b>stakeholder</b><br><small>buzzword</small></div>
-        <div class="track"><i style="width:50%"></i></div>
-        <em>2</em>
-      </div><div class="phrase">
-        <div><b>synergy</b><br><small>buzzword</small></div>
-        <div class="track"><i style="width:50%"></i></div>
-        <em>2</em>
-      </div><div class="phrase">
-        <div><b>take this offline</b><br><small>meeting-speak</small></div>
-        <div class="track"><i style="width:50%"></i></div>
-        <em>2</em>
-      </div><div class="phrase">
-        <div><b>10x</b><br><small>buzzword</small></div>
-        <div class="track"><i style="width:25%"></i></div>
-        <em>1</em>
-      </div></div><h2><span>Highest scores</span>Worst examples</h2><div class="examples"><article class="example">
-        <p class="line">Let&#39;s <mark title="meeting_speak: talk again later">circle back</mark> and <mark title="buzzword: use">leverage</mark> our <mark title="buzzword: teamwork">synergies</mark> to <mark title="buzzword: make a real difference">move the needle</mark>.</p>
-        <p class="means">Means: Let&#39;s talk again later and use our teamwork to make a real difference.</p>
-        <p class="who">Dana Cho · slack · #leadership · 97 · Nov 24, 2026</p>
-      </article><article class="example">
-        <p class="line">Let&#39;s <mark title="meeting_speak: talk again later">circle back</mark> and <mark title="meeting_speak: discuss it separately">take this offline</mark> so we can do a <mark title="meeting_speak: detailed look at">deep dive on</mark> the <mark title="buzzword: easy wins">low-hanging fruit</mark>.</p>
-        <p class="means">Means: Let&#39;s talk again later and discuss it separately so we can do a detailed look at the easy wins.</p>
-        <p class="who">Dana Cho · slack · #leadership · 91 · Oct 27, 2026</p>
-      </article><article class="example">
-        <p class="line"><mark title="passive_deflection: as I already wrote">Per my last email</mark>, we should <mark title="meeting_speak: look closer at">double-click on</mark> the <mark title="buzzword: fundamental change">paradigm shift</mark> and find <mark title="buzzword: time">bandwidth</mark>.</p>
-        <p class="means">Means: As I already wrote, we should look closer at the fundamental change and find time.</p>
-        <p class="who">Dana Cho · slack · #leadership · 90 · Nov 10, 2026</p>
-      </article><article class="example">
-        <p class="line">This quarter we will <mark title="buzzword: use">leverage</mark> our <mark title="buzzword: teamwork">synergies</mark> to <mark title="buzzword: make a real difference">move the needle</mark> on retention and <mark title="buzzword: put into practice">operationalize</mark> the <mark title="buzzword: lessons">learnings</mark>.</p>
-        <p class="means">Means: This quarter we will use our teamwork to make a real difference on retention and put into practice the lessons.</p>
-        <p class="who">Dana Cho · document · Q3 Strategy Memo · 86 · Nov 4, 2026</p>
-      </article><article class="example">
-        <p class="line"><mark title="meeting_speak: from now on">Going forward</mark>, leaders should <mark title="meeting_speak: share this">socialize this</mark> with <mark title="buzzword: people involved">stakeholders</mark> and <mark title="buzzword: agree">align</mark> on the <mark title="buzzword: main goal">north star</mark>.</p>
-        <p class="means">Means: From now on, leaders should share this with people involved and agree on the main goal.</p>
-        <p class="who">Dana Cho · document · Q3 Strategy Memo · 85 · Nov 4, 2026</p>
-      </article></div>
-  <p class="colophon">
-    The rules scorer weights a curated phrase list: how heavy the words are, how much of the message they cover, and how many stack up.
-    An optional language model can adjust the score and rewrite the translation when <code>CORPO_LLM_API_KEY</code> is set.
-    Emoji reactions stay off until a channel opts in. A person who opts out is deleted from storage and left out of this report.
-  </p>
+  <section class="hero">
+    <p class="kicker">A detector you run yourself</p>
+    <h1>Say the <em>thing.</em></h1>
+    <p class="dek">Evasive writing hides the owner, the number, and the bad news. Decisions stall. Trust drops. This scores a message for that avoidance, then rewrites it so a direct reader can act.</p>
+    <div class="row">
+      <a class="btn" href="#host">Fork it and run it</a>
+      <a class="btn ghost" href="#try">Paste a message</a>
+    </div>
+  </section>
+
+  <section id="why">
+    <p class="kicker">What the primary sources actually say</p>
+    <h2>Vagueness is a decision not to decide.</h2>
+    <div class="grid">
+      <article class="card">
+        <h3>It hides the actor.</h3>
+        <p>Passive constructions and "we" with no name mean nobody is on the hook when the thing fails.</p>
+        <blockquote>"Don't depersonalize mistakes."<cite>Ray Dalio, Principles</cite></blockquote>
+      </article>
+      <article class="card">
+        <h3>It hides the fact.</h3>
+        <p>Orwell's point was not style. Inflated language is how bad news gets a respectable costume.</p>
+        <blockquote>"The inflated style is itself a kind of euphemism."<cite>George Orwell, Politics and the English Language, 1946</cite></blockquote>
+      </article>
+      <article class="card">
+        <h3>It wastes the room.</h3>
+        <p>A memo that cannot name a date or a number forces everyone else to extract the decision in a meeting.</p>
+        <blockquote>"The narrative structure of a good memo forces better thought."<cite>Jeff Bezos, 2017 letter to shareholders</cite></blockquote>
+      </article>
+    </div>
+    <p class="fine" style="margin-top:14px">Also in the rubric: Musk's acronym email and his five-step algorithm, Thiel on definite versus indefinite plans, Rabois on barrels versus ammunition, Grove on output rather than activity, Graham on useful writing, Hyland on hedges, Bull on equivocation. Sources and the mapping are in <span class="path">docs/research.md</span>.</p>
+  </section>
+
+  <section>
+    <p class="kicker">Same facts. Two registers.</p>
+    <h2>McKinsey voice, then the direct version.</h2>
+    <div class="split">
+      <div class="paper before">
+        <h3>What got sent</h3>
+        <p>We're exploring options around the timeline and will share more when appropriate. Steps are being taken.</p>
+        <ul class="tactics">
+          <li>hedges the commitment</li>
+          <li>avoids ownership</li>
+          <li>buries the news</li>
+        </ul>
+      </div>
+      <div class="paper after">
+        <h3>What it had to say</h3>
+        <p>The export slips from Friday to next Wednesday. Priya owns the fix. The cause is the 30s lock timeout. I will rerun it today.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="try">
+    <p class="kicker">This server, your text</p>
+    <h2>Paste a message.</h2>
+    <p class="dek">The box calls <span class="path">/api/check</span> on this host. If the operator set an LLM key, you get a full rewrite. If not, you get the structural heuristic, and the response says so. Nothing you paste is stored on a service we run.</p>
+    <form id="try-form">
+      <textarea name="text" required>We're exploring options and will share more when appropriate.</textarea>
+      <div class="row">
+        <button class="btn" type="submit">Score it</button>
+      </div>
+      <div class="panel" id="out">Result lands here.</div>
+    </form>
+  </section>
+
+  <section id="host" class="host">
+    <div>
+      <p class="kicker">No backend of ours</p>
+      <h2>Your org. Your keys. Your database.</h2>
+      <p class="dek">Fork the repo. Point it at your Slack app, your Telegram bot, and your own OpenAI-compatible model, including one running on your network. If you set no database, it scores and reacts and stores nothing. SQLite for a box you control. Your own Postgres URL if you want a serverless leaderboard.</p>
+      <div class="row">
+        <a class="btn" href="https://vercel.com/new">Deploy on your Vercel</a>
+        <a class="btn ghost" href="report.html">Sample report</a>
+      </div>
+      <p class="fine" style="margin-top:12px">The Vercel button imports a Git repository into <em>your</em> account. This demo site is not a dependency of the code. Setup for Slack, Telegram, Docker, and retention is in <span class="path">SELF_HOSTING.md</span>.</p>
+    </div>
+    <pre>docker compose up --build
+
+# or, from a checkout
+npm install
+npm run build
+CORPO_DB_PATH=./data/corpo.sqlite \
+  node dist/cli.js check "Say who, by when, and how much."</pre>
+  </section>
 </main>
+<footer>
+  <div style="width:min(1080px,calc(100% - 32px));margin:0 auto">No analytics. No third-party scripts. The model request, if you configure one, goes only to the endpoint in your environment.</div>
+</footer>
+<script>
+  const form = document.querySelector("#try-form");
+  const out = document.querySelector("#out");
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const text = new FormData(form).get("text");
+    out.textContent = "Scoring…";
+    try {
+      const response = await fetch("/api/check", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ text }),
+      });
+      const body = await response.json();
+      if (!response.ok) {
+        out.textContent = body.error || "The scorer refused the request.";
+        return;
+      }
+      const tactics = (body.findings || []).map((finding) => finding.tactic + ": " + finding.why).join("\n");
+      out.textContent = [
+        "Score " + body.score + "/100  " + body.verdict + "  via " + body.tier,
+        "Hiding: " + (body.hiding || ""),
+        "Direct: " + (body.rewrite || ""),
+        tactics ? "\n" + tactics : "",
+      ].join("\n");
+    } catch (error) {
+      out.textContent = "The scorer did not answer. On a static preview, run the API too.";
+    }
+  });
+</script>
 </body>
 </html>
