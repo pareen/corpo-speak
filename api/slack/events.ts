@@ -8,6 +8,9 @@ export async function POST(request: Request): Promise<Response> {
   }
   const ok = verifySlackSignature(raw, request.headers.get("x-slack-request-timestamp"), request.headers.get("x-slack-signature"), secret);
   if (!ok) return Response.json({ error: "Invalid Slack signature." }, { status: 401 });
+  if (request.headers.get("x-slack-retry-num")) {
+    return Response.json({ ok: true, duplicate: true });
+  }
   let body: unknown;
   try {
     body = JSON.parse(raw);

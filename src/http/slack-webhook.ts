@@ -4,8 +4,9 @@ import { databaseRequired } from "../copy.js";
 import { evaluateMessage } from "../pipeline.js";
 import { slackReactionsAllowed, telegramReactionsAllowed } from "../reactions.js";
 import { slackUserIsAdmin } from "../slack/admin.js";
-import { openWebhookStore } from "../storage/open.js";
+import { openWebhookStore, type AnyStore } from "../storage/open.js";
 import { NullStore } from "../storage/null-store.js";
+import { log } from "../util.js";
 
 const TELEGRAM_REACTIONS = new Set(["👀", "🤔", "🤨", "🔥", "💯", "🤯", "👎", "🤝"]);
 
@@ -25,9 +26,15 @@ export function verifySlackSignature(rawBody: string, timestamp: string | null, 
   return left.length === right.length && timingSafeEqual(left, right);
 }
 
-export async function handleSlackEvent(body: unknown, env: NodeJS.ProcessEnv = process.env): Promise<{ status: number; json: unknown }> {
+export async function handleSlackEvent(
+  body: unknown,
+  env: NodeJS.ProcessEnv = process.env,
+  options: { retry?: boolean; store?: AnyStore } = {},
+): Promise<{ status: number; json: unknown }> {
+  if (options.retry) return { status: 200, json: { ok: true, duplicate: true } };
   const payload = body as {
     type?: string;
+    event_id?: string;
     challenge?: string;
     event?: { type?: string; subtype?: string; bot_id?: string; text?: string; user?: string; channel?: string; ts?: string };
   };
@@ -41,7 +48,9 @@ export async function handleSlackEvent(body: unknown, env: NodeJS.ProcessEnv = p
   if (event.subtype || event.bot_id || !event.text?.trim() || !event.user || !event.channel || !event.ts) {
     return { status: 200, json: { ok: true, ignored: true } };
   }
-  const store = await openWebhookStore(env);
+  const store = options.store ?? (await openWebhookStore(env));
+  const seenIds = [payload.event_id, `slack:${event.channel}:${event.ts}`].filter((id): id is string => Boolean(id));
+  if (!(await claimFresh(store, seenIds))) return { status: 200, json: { ok: true, duplicate: true } };
   const decision = await evaluateMessage(
     {
       platform: "slack",
@@ -258,4 +267,14 @@ async function sendTelegramPhoto(token: string, chatId: string, png: Buffer, cap
 function slackTime(ts: string): number {
   const seconds = Number(ts);
   return Number.isFinite(seconds) ? Math.round(seconds * 1000) : Date.now();
+}
+
+async function claimFresh(store: AnyStore, ids: string[]): Promise<boolean> {
+  if (ids.length === 0 || store instanceof NullStore) return true;
+  let seenBefore = false;
+  for (const id of ids) {
+    const claimed = await Promise.resolve(store.claimEvent(id));
+    if (!claimed.fresh) seenBefore = true;
+  }
+  return !seenBefore;
 }

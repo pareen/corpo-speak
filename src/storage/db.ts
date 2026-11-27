@@ -78,6 +78,10 @@ export class Store {
         key TEXT PRIMARY KEY,
         value TEXT NOT NULL
       );
+      CREATE TABLE IF NOT EXISTS seen_events (
+        id TEXT PRIMARY KEY,
+        seen_at INTEGER NOT NULL
+      );
     `);
   }
 
@@ -155,7 +159,15 @@ export class Store {
   }
 
   reset(): void {
-    this.db.exec("DELETE FROM scored_items; DELETE FROM channel_settings; DELETE FROM opt_outs; DELETE FROM meta;");
+    this.db.exec("DELETE FROM scored_items; DELETE FROM channel_settings; DELETE FROM opt_outs; DELETE FROM meta; DELETE FROM seen_events;");
+  }
+
+  /** True the first time this id is stored. A repeat is a duplicate across processes. */
+  claimEvent(id: string, now = Date.now()): { fresh: boolean } {
+    const cutoff = now - 7 * 24 * 60 * 60 * 1000;
+    this.db.prepare("DELETE FROM seen_events WHERE seen_at < ?").run(cutoff);
+    const result = this.db.prepare("INSERT INTO seen_events (id, seen_at) VALUES (?, ?) ON CONFLICT(id) DO NOTHING").run(id, now);
+    return { fresh: Number(result.changes) === 1 };
   }
 
   listItems(filter: ItemFilter = {}): Item[] {

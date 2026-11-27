@@ -46,6 +46,10 @@ export class PostgresStore {
         key TEXT PRIMARY KEY,
         value TEXT NOT NULL
       );
+      CREATE TABLE IF NOT EXISTS seen_events (
+        id TEXT PRIMARY KEY,
+        seen_at BIGINT NOT NULL
+      );
     `);
     return store;
   }
@@ -156,7 +160,17 @@ export class PostgresStore {
   }
 
   async reset(): Promise<void> {
-    await this.pool.query("DELETE FROM scored_items; DELETE FROM channel_settings; DELETE FROM opt_outs; DELETE FROM meta;");
+    await this.pool.query("DELETE FROM scored_items; DELETE FROM channel_settings; DELETE FROM opt_outs; DELETE FROM meta; DELETE FROM seen_events;");
+  }
+
+  async claimEvent(id: string, now = Date.now()): Promise<{ fresh: boolean }> {
+    const cutoff = now - 7 * 24 * 60 * 60 * 1000;
+    await this.pool.query("DELETE FROM seen_events WHERE seen_at < $1", [cutoff]);
+    const inserted = await this.pool.query(
+      "INSERT INTO seen_events (id, seen_at) VALUES ($1, $2) ON CONFLICT (id) DO NOTHING RETURNING id",
+      [id, now],
+    );
+    return { fresh: inserted.rows.length > 0 };
   }
 }
 

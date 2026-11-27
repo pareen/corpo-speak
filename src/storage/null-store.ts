@@ -49,5 +49,9 @@ export class NullStore {
 
   setMeta(): void {}
 
+  claimEvent(): { fresh: boolean } {
+    return { fresh: true };
+  }
+
   close(): void {}
 }
