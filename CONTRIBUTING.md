@@ -1,5 +1,7 @@
 # Contributing
 
+The repo is https://github.com/pareen/corpo-speak. Fork it at https://github.com/pareen/corpo-speak/fork.
+
 Corpo Speak is a small tool. Changes should stay small.
 
 - The detector judges avoidance: missing owner, date, number, buried news, or a reply that does not answer the question. Do not bring back a buzzword list as the score.

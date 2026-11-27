@@ -5,7 +5,7 @@ Corpo Speak is a standalone bot. You fork it, deploy it, and bring your own Slac
 ## 1. Get the code
 
 ```bash
-git clone <your fork>
+git clone https://github.com/pareen/corpo-speak.git
 cd corpo-speak
 npm install
 npm run build
@@ -94,11 +94,11 @@ curl "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/setWebhook" \
 
 Import the repository in the Vercel dashboard (your team, your project). Framework: Other. Do not set a build command. The repo's `vercel.json` already says that.
 
-There is no one public GitHub repository this tool assumes. After you push a fork to GitHub you can use:
+The public repo is https://github.com/pareen/corpo-speak. Fork it at https://github.com/pareen/corpo-speak/fork. The site reads that repo URL from `site-config.js`.
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/YOUR_ORG/corpo-speak&project-name=corpo-speak&env=CORPO_LLM_API_KEY,CORPO_LLM_BASE_URL,SLACK_BOT_TOKEN,SLACK_SIGNING_SECRET,SLACK_REACTION_CHANNELS,TELEGRAM_BOT_TOKEN,TELEGRAM_WEBHOOK_SECRET,TELEGRAM_REACTION_CHATS,CORPO_DATABASE_URL)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/pareen/corpo-speak&project-name=corpo-speak&env=CORPO_LLM_API_KEY,CORPO_LLM_BASE_URL,SLACK_BOT_TOKEN,SLACK_SIGNING_SECRET,SLACK_REACTION_CHANNELS,TELEGRAM_BOT_TOKEN,TELEGRAM_WEBHOOK_SECRET,TELEGRAM_REACTION_CHATS,CORPO_ORG_NAME,CORPO_ORG_WEBSITE,CORPO_CAREERS_URL,CORPO_DATABASE_URL)
 
-Replace `YOUR_ORG/corpo-speak` with the fork. The button creates a project on the Vercel account of the person who clicks it. Leave the database URL empty to store nothing.
+The button creates a project on the Vercel account of the person who clicks it. Leave the database URL empty to store nothing. After you fork, point the clone URL at your fork if you want the project to track your copy.
 
 From a checkout, without GitHub:
 

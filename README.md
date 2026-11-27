@@ -1,6 +1,14 @@
 # Corpo Speak Detector
 
-Scores workplace writing for evasion: no owner, no date, no number, buried bad news, or a reply that does not answer the question. You run it. Bring your own Slack app, Telegram bot, model key, and database. Nothing phones home. See [SELF_HOSTING.md](SELF_HOSTING.md) and [SECURITY.md](SECURITY.md).
+**Not technical? [Start here](INSTALL.md).**
+
+The McKinsey era is over. High-agency people want PayPal and SpaceX cultures: direct, specific, owners named, bad news first. The next companies will publish a culture audit to hire them. Run this on your Slack or Telegram, publish a culture card, and show candidates how the team actually writes.
+
+Scores workplace writing for evasion: no owner, no date, no number, buried bad news, or a reply that does not answer the question. You run it. Bring your own Slack app, Telegram bot, model key, and database. Message text stays on your machine. See [SELF_HOSTING.md](SELF_HOSTING.md) and [SECURITY.md](SECURITY.md).
+
+Repo: https://github.com/pareen/corpo-speak · Fork: https://github.com/pareen/corpo-speak/fork
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/pareen/corpo-speak&project-name=corpo-speak&env=CORPO_LLM_API_KEY,CORPO_LLM_BASE_URL,SLACK_BOT_TOKEN,SLACK_SIGNING_SECRET,SLACK_REACTION_CHANNELS,TELEGRAM_BOT_TOKEN,TELEGRAM_WEBHOOK_SECRET,TELEGRAM_REACTION_CHATS,CORPO_ORG_NAME,CORPO_ORG_WEBSITE,CORPO_CAREERS_URL,CORPO_DATABASE_URL)
 
 The public page explains the cost of evasive writing and lets you paste a message. A sample leaderboard is at `report.html` after `npm run demo`.
 

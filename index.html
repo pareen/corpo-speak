@@ -67,7 +67,6 @@
     letter-spacing: -0.03em;
     margin: 0 0 8px;
   }
-  .kicker { color: var(--flag); font-family: ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; }
   .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 18px; }
   article.card, .panel {
     background: #1b1915;
@@ -81,7 +80,7 @@
   cite { display: block; margin-top: 8px; color: var(--dart); font-style: normal; font-family: ui-monospace, Menlo, monospace; font-size: 11px; letter-spacing: 0.04em; }
   .split { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
   .paper { background: var(--paper); color: var(--paper-ink); border-radius: 16px; padding: 18px; }
-  .paper h3 { margin: 0 0 8px; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; }
+  .paper h3 { margin: 0 0 8px; font-size: 16px; font-weight: 600; }
   .paper.before h3 { color: var(--flag); }
   .paper.after h3 { color: #2f6b45; }
   .paper p { margin: 0; font-size: 18px; font-family: Georgia, serif; }
@@ -120,7 +119,9 @@
 <header>
   <div class="mark">CORPO SPEAK</div>
   <nav>
+    <a href="#purpose">Purpose</a>
     <a href="#why">Why it matters</a>
+    <a href="install.html">Install</a>
     <a href="#try">Try it</a>
     <a href="#host">Self-host</a>
     <a href="board.html">Board</a>
@@ -129,17 +130,28 @@
 </header>
 <main>
   <section class="hero">
-    <p class="kicker">A detector you run yourself</p>
     <h1>Say the <em>thing.</em></h1>
     <p class="dek">Evasive writing hides the owner, the number, and the bad news. Decisions stall. Trust drops. This scores a message for that avoidance, then rewrites it so a direct reader can act.</p>
     <div class="row">
-      <a class="btn" href="#host">Fork it and run it</a>
+      <a class="btn" href="install.html">Not technical? Start here</a>
+      <a class="btn ghost" data-repo-link href="https://github.com/pareen/corpo-speak/fork">Fork it and run it</a>
       <a class="btn ghost" href="#try">Paste a message</a>
     </div>
   </section>
 
+  <section id="purpose">
+    <h2>The McKinsey era is over.</h2>
+    <p class="dek">Young, high-agency people want to work at high-impact organisations. They want a PayPal or SpaceX culture: direct, specific, owners named, bad news first.</p>
+    <p class="dek">The next generation of companies will have to publish a culture audit to attract that talent. A values page will not do it.</p>
+    <p class="dek">That is what Corpo Speak Detector is for. Run it on your own Slack or Telegram. Publish your culture card to the board. Show candidates how your team actually communicates.</p>
+    <div class="row">
+      <a class="btn" href="board.html">See the board</a>
+      <a class="btn ghost" data-repo-link href="https://github.com/pareen/corpo-speak/fork">Fork it and run it</a>
+      <a class="btn ghost" href="install.html">Install without being technical</a>
+    </div>
+  </section>
+
   <section id="why">
-    <p class="kicker">What the primary sources actually say</p>
     <h2>Vagueness is a decision not to decide.</h2>
     <div class="grid">
       <article class="card">
@@ -162,7 +174,6 @@
   </section>
 
   <section>
-    <p class="kicker">Same facts. Two registers.</p>
     <h2>McKinsey voice, then the direct version.</h2>
     <div class="split">
       <div class="paper before">
@@ -182,7 +193,6 @@
   </section>
 
   <section id="try">
-    <p class="kicker">This server, your text</p>
     <h2>Paste a message.</h2>
     <p class="dek">The box calls <span class="path">/api/check</span> on this host. If the operator set an LLM key, you get a full rewrite. If not, you get the structural heuristic, and the response says so. Nothing you paste is stored on a service we run.</p>
     <form id="try-form">
@@ -195,22 +205,20 @@
   </section>
 
   <section id="board">
-    <p class="kicker">Who a high-agency person would join</p>
     <h2>The culture board.</h2>
     <p class="dek">Run the bot in your Slack or Telegram. When the sample is big enough, click Publish. The board stores the totals, the period, the sample size, the company, the site, the logo, whether you're hiring, and the card image. Message text never leaves your instance.</p>
     <div class="row">
       <a class="btn" href="board.html">See the board</a>
-      <a class="btn ghost" href="#host">Fork, run, click publish</a>
+      <a class="btn ghost" data-repo-link href="https://github.com/pareen/corpo-speak/fork">Fork, run, click publish</a>
     </div>
   </section>
 
   <section id="host" class="host">
     <div>
-      <p class="kicker">No backend of ours</p>
       <h2>Your org. Your keys. Your database.</h2>
       <p class="dek">Fork the repo. Point it at your Slack app, your Telegram bot, and your own OpenAI-compatible model, including one running on your network. If you set no database, it scores and reacts and stores nothing. SQLite for a box you control. Your own Postgres URL if you want a serverless leaderboard.</p>
       <div class="row">
-        <a class="btn" href="https://vercel.com/new">Deploy on your Vercel</a>
+        <a class="btn" id="deploy-link" href="https://vercel.com/new/clone?repository-url=https://github.com/pareen/corpo-speak&amp;project-name=corpo-speak&amp;env=CORPO_LLM_API_KEY,CORPO_LLM_BASE_URL,SLACK_BOT_TOKEN,SLACK_SIGNING_SECRET,SLACK_REACTION_CHANNELS,TELEGRAM_BOT_TOKEN,TELEGRAM_WEBHOOK_SECRET,TELEGRAM_REACTION_CHATS,CORPO_ORG_NAME,CORPO_ORG_WEBSITE,CORPO_CAREERS_URL,CORPO_DATABASE_URL">Deploy with Vercel</a>
         <a class="btn ghost" href="report.html">Sample report</a>
       </div>
       <p class="fine" style="margin-top:12px">The Vercel button imports a Git repository into <em>your</em> account. This demo site is not a dependency of the code. Setup for Slack, Telegram, Docker, and retention is in <span class="path">SELF_HOSTING.md</span>.</p>
@@ -227,6 +235,18 @@ CORPO_DB_PATH=./data/corpo.sqlite \
 <footer>
   <div style="width:min(1080px,calc(100% - 32px));margin:0 auto">No analytics. No third-party scripts. The model request, if you configure one, goes only to the endpoint in your environment.</div>
 </footer>
+<script src="/site-config.js"></script>
+<script>
+  const repoUrl = (window.CORPO_REPO_URL || "").trim().replace(/\/$/, "");
+  if (repoUrl) {
+    for (const link of document.querySelectorAll("[data-repo-link]")) link.href = repoUrl + "/fork";
+    const deploy = document.getElementById("deploy-link");
+    if (deploy) {
+      const env = "CORPO_LLM_API_KEY,CORPO_LLM_BASE_URL,SLACK_BOT_TOKEN,SLACK_SIGNING_SECRET,SLACK_REACTION_CHANNELS,TELEGRAM_BOT_TOKEN,TELEGRAM_WEBHOOK_SECRET,TELEGRAM_REACTION_CHATS,CORPO_ORG_NAME,CORPO_ORG_WEBSITE,CORPO_CAREERS_URL,CORPO_DATABASE_URL";
+      deploy.href = "https://vercel.com/new/clone?repository-url=" + encodeURIComponent(repoUrl) + "&project-name=corpo-speak&env=" + env;
+    }
+  }
+</script>
 <script>
   const form = document.querySelector("#try-form");
   const out = document.querySelector("#out");

@@ -43,13 +43,14 @@
   <a class="mark" href="/">CORPO SPEAK</a>
   <nav>
     <a href="/">Home</a>
+    <a href="install.html">Install</a>
     <a href="#board">Board</a>
   </nav>
 </header>
 <main>
-  <p class="mark">SELF-REPORTED · AGGREGATE ONLY</p>
   <h1>Who says the <em>thing.</em></h1>
   <p class="dek">Each row is a company that runs the bot itself and clicked Publish. The board stores the totals, the period, the sample size, the name, the site, the logo, the hiring flag, and the card image. Not the messages. Not the names.</p>
+  <p class="dek"><a href="install.html">Not technical? Start here.</a></p>
   <p class="banner" id="banner">Loading the board…</p>
   <div class="filters" id="board">
     <label>Sector <select id="sector"><option value="">All</option></select></label>
@@ -73,8 +74,15 @@
     </thead>
     <tbody id="rows"></tbody>
   </table>
-  <p class="fine">Rank score pulls a 40-message sample toward 50: (directness × n + 50 × 40) / (n + 40). Stale means the export is older than 90 days. Get on the board: fork, run, click publish.</p>
+  <p class="fine">Rank score pulls a 40-message sample toward 50: (directness × n + 50 × 40) / (n + 40). Stale means the export is older than 90 days. <a data-repo-link href="https://github.com/pareen/corpo-speak/fork">Fork, run, click publish.</a></p>
 </main>
+<script src="/site-config.js"></script>
+<script>
+  const repoUrl = (window.CORPO_REPO_URL || "").trim().replace(/\/$/, "");
+  if (repoUrl) {
+    for (const link of document.querySelectorAll("[data-repo-link]")) link.href = repoUrl + "/fork";
+  }
+</script>
 <script>
   const STALE = 90 * 86400000;
   let listings = [];
