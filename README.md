@@ -259,14 +259,13 @@ The CLI uses SQLite at `CORPO_DB_PATH`, default `./data/corpo.sqlite`, with WAL 
 
 ## Vercel
 
-`/` is the landing page. The HTML report, the paste box, and the HTTP API deploy as Vercel functions. SQLite is not used there. Set `CORPO_DATABASE_URL` (a free Postgres from [Neon](https://neon.tech) works) and the webhook stores messages in that database, respects `CORPO_RETENTION`, and `/corpo card`, `/report`, and `/publish` use those rows. Without the URL, the bot still scores and reacts, and the card command says what to add.
+`/` is the landing page. The HTML report and the HTTP API deploy as Vercel functions. There is no public paste box. Score a sentence with `corpo check` on your own host. SQLite is not used on Vercel. Set `CORPO_DATABASE_URL` (a free Postgres from [Neon](https://neon.tech) works) and the webhook stores messages in that database, respects `CORPO_RETENTION`, and `/corpo card`, `/report`, and `/publish` use those rows. Without the URL, the bot still scores and reacts, and the card command says what to add.
 
 `BLOB_READ_WRITE_TOKEN` is only needed if this deployment hosts its own board. Leave it blank when you publish cards to the shared board.
 
 | URL | What it does |
 | --- | --- |
 | `/` | Landing page |
-| `POST /api/check` | JSON `{ "text": "..." }`. Also `GET /api/check?text=` |
 | `GET /api/report` | Demo leaderboard as JSON. `?format=md` returns Markdown |
 | `POST /api/mcp` and `POST /mcp` | Stateless MCP Streamable HTTP (JSON-RPC) |
 | `POST /api/slack/events` | Slack Events API |

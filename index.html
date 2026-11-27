@@ -87,19 +87,6 @@
   .paper p { margin: 0; font-size: 18px; font-family: Georgia, serif; }
   ul.tactics { margin: 12px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
   ul.tactics li { font-size: 12px; background: #f6d7cc; color: #7a2618; border-radius: 999px; padding: 4px 8px; }
-  form { display: grid; gap: 10px; }
-  textarea {
-    width: 100%;
-    min-height: 120px;
-    resize: vertical;
-    border-radius: 12px;
-    border: 1px solid var(--line);
-    background: #100e0c;
-    color: var(--ink);
-    font: 16px/1.4 Georgia, serif;
-    padding: 12px;
-  }
-  #out { white-space: pre-wrap; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; color: var(--ink); }
   .host { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 18px; align-items: start; }
   code, .path { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; }
   pre {
@@ -131,7 +118,6 @@
     <a href="#purpose">Purpose</a>
     <a href="#why">Why it matters</a>
     <a href="install.html">Install</a>
-    <a href="#try">Try it</a>
     <a href="#host">Self-host</a>
     <a href="board.html">Board</a>
     <a href="report.html">Demo report</a>
@@ -144,7 +130,6 @@
     <div class="row">
       <a class="btn" href="install.html">Not technical? Start here</a>
       <a class="btn ghost" data-repo-link href="https://github.com/pareen/corpo-speak/fork">Fork it and run it</a>
-      <a class="btn ghost" href="#try">Paste a message</a>
     </div>
   </section>
 
@@ -199,18 +184,6 @@
     </div>
   </section>
 
-  <section id="try">
-    <h2>Paste a message.</h2>
-    <p class="dek">The box calls <span class="path">/api/check</span> on this host. If the operator set an LLM key, you get a full rewrite. If not, you get the structural heuristic, and the response says so. Nothing you paste is stored on a service we run.</p>
-    <form id="try-form">
-      <textarea name="text" required>We're exploring options and will share more when appropriate.</textarea>
-      <div class="row">
-        <button class="btn" type="submit">Score it</button>
-      </div>
-      <div class="panel" id="out">Result lands here.</div>
-    </form>
-  </section>
-
   <section id="board">
     <h2>The culture board.</h2>
     <p class="dek">Run the bot in your Slack or Telegram. When the sample is big enough, click Publish. The board stores the totals, the period, the sample size, the company, the site, the logo, whether you're hiring, and the card image. Message text never leaves your instance.</p>
@@ -255,36 +228,6 @@ CORPO_DB_PATH=./data/corpo.sqlite \
       deploy.href = "https://vercel.com/new/clone?repository-url=" + encodeURIComponent(repoUrl) + "&project-name=corpo-speak&env=" + env;
     }
   }
-</script>
-<script>
-  const form = document.querySelector("#try-form");
-  const out = document.querySelector("#out");
-  form.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    const text = new FormData(form).get("text");
-    out.textContent = "Scoring…";
-    try {
-      const response = await fetch("/api/check", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ text }),
-      });
-      const body = await response.json();
-      if (!response.ok) {
-        out.textContent = body.error || "The scorer refused the request.";
-        return;
-      }
-      const tactics = (body.findings || []).map((finding) => finding.tactic + ": " + finding.why).join("\n");
-      out.textContent = [
-        "Score " + body.score + "/100  " + body.verdict + "  via " + body.tier,
-        "Hiding: " + (body.hiding || ""),
-        "Direct: " + (body.rewrite || ""),
-        tactics ? "\n" + tactics : "",
-      ].join("\n");
-    } catch (error) {
-      out.textContent = "The scorer did not answer. On a static preview, run the API too.";
-    }
-  });
 </script>
 </body>
 </html>

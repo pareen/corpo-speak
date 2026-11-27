@@ -139,15 +139,13 @@ npm run eval
 
 The eval must flag "We're exploring options and will share more when appropriate." and must not flag "Synergy isn't a plan. Priya ships the export on March 3. The p95 is 180ms."
 
-Then:
+On your own host:
 
 ```bash
-curl -s https://<your host>/api/check \
-  -H 'content-type: application/json' \
-  -d '{"text":"We'\''re exploring options and will share more when appropriate."}'
+node dist/cli.js check "We're exploring options and will share more when appropriate."
 ```
 
-You want `"flagged": true` and a `rewrite`. `tier` is `heuristic` until the LLM key is set.
+You want a flagged, evasive score and a rewrite. The line says `heuristic` until a model is configured.
 
 ## Storage
 

@@ -2,6 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "buildCommand": "",
+  "redirects": [{ "source": "/favicon.ico", "destination": "/favicon.svg", "permanent": false }],
   "rewrites": [{ "source": "/mcp", "destination": "/api/mcp" }],
   "functions": {
     "api/**/*.ts": {
