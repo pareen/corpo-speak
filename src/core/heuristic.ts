@@ -17,6 +17,14 @@ const HEDGE_PATTERNS: Array<{ re: RegExp; why: string }> = [
   { re: /\bwe'll see\b|\bwe will see\b/i, why: "Refuses a prediction you could make." },
   { re: /\bmight\b|\bmaybe\b|\bperhaps\b|\bpossibly\b|\bpotentially\b/i, why: "A hedge with no probability." },
   { re: /\bcould\b/i, why: "Could is not a commitment." },
+  { re: /\b(try|trying) to\b/i, why: "Try is not a commitment." },
+  { re: /\bshould be able\b/i, why: "Should be able keeps an exit." },
+  { re: /\bbarring\b/i, why: "Barring is an unnamed exception." },
+  { re: /\blooking into\b/i, why: "Looking into is not a result." },
+  { re: /\blooking at options\b/i, why: "Options are not listed." },
+  { re: /\bi think\b/i, why: "I think marks the claim as optional." },
+  { re: /\bwhen i know more\b/i, why: "No time, and no fact yet." },
+  { re: /\bto follow\b/i, why: "Promises a later message instead of the fact." },
   { re: /\bsoon\b|\bshortly\b/i, why: "Soon is not a deadline." },
   { re: /\bvarious\b|\ba number of\b|\bsome challenges\b/i, why: "A pile of things with none of them named." },
 ];
@@ -35,11 +43,11 @@ const PADDING = /\b(just wanted to|hope this (email )?finds you|thanks for your 
 
 const BAD_NEWS = /\b(failed|missed|late|wrong|broken|lost|cut|fired|slipped|bug|outage|no)\b/i;
 
-const DATE = /\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|march|april|may|june|july|august|september|october|november|december|today|tomorrow|eod|q[1-4]|\d{1,2}\/\d{1,2}|\d{1,2}:\d{2}\s*(am|pm)|\d{1,2}\s*(am|pm))\b/i;
+const DATE = /\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|march|april|may|june|july|august|september|october|november|december|today|tomorrow|eod|next week|this week|end of (the )?week|q[1-4]|\d{1,2}\/\d{1,2}|\d{1,2}:\d{2}(\s*(am|pm))?|\d{1,2}\s*(am|pm))\b/i;
 
 const NUMBER = /\$\s?\d|\b\d+(\.\d+)?\s?(%|ms|s|k|m|x)?\b/i;
 
-const OWNER_I = /\b(i'll|i will|i own|i missed|i cut|i approved|i shipped)\b/i;
+const OWNER_I = /\b(i'll|i will|i own|i'm owning|i am owning|i am on it|i'm on it|i missed|i cut|i approved|i shipped|i haven't|i have not|i don't have|i do not have)\b/i;
 
 export function wordCount(text: string): number {
   const trimmed = text.trim();
@@ -51,7 +59,7 @@ export function evaluateHeuristic(text: string, options: { threshold?: number; c
   const threshold = options.threshold ?? 40;
   const trimmed = text.trim();
   const words = wordCount(trimmed);
-  if (!trimmed || (words < 5 && !options.context)) {
+  if (!trimmed) {
     return finish(trimmed, 0, threshold, "heuristic", [], "Nothing to hide in a fragment this short.", [], trimmed, options.context, emptyDimensions(80));
   }
 
@@ -69,7 +77,7 @@ export function evaluateHeuristic(text: string, options: { threshold?: number; c
   for (const passive of PASSIVE) add(passive.re, passive.tactic, passive.why);
   add(PADDING, "padding", "Throat-clearing before the point. Start with the point.");
 
-  const number = NUMBER.test(trimmed);
+  const number = hasNumber(trimmed);
   const date = DATE.test(trimmed);
   const owner = hasOwner(trimmed);
   const candour = BAD_NEWS.test(trimmed);
@@ -84,34 +92,44 @@ export function evaluateHeuristic(text: string, options: { threshold?: number; c
       why: "Noun piles (-tion, -ment) stand in for a concrete thing.",
     });
   }
-  if (!number && words >= 8) {
-    findings.push({ text: trimmed, start: 0, end: Math.min(trimmed.length, 24), tactic: "no_commitment", why: "No quantity. A direct note has a number." });
+  const hedgeCount = findings.filter((item) => item.tactic === "hedge").length;
+  const needsQuantity = !owner || !date || hedgeCount > 0 || Boolean(options.context && /\bhow (much|many)\b/i.test(options.context));
+  if (!number && words >= 8 && needsQuantity) {
+    findings.push({ text: trimmed, start: 0, end: trimmed.length, tactic: "no_commitment", why: "No quantity. A direct note has a number." });
   }
-  if (!date && words >= 10) {
-    findings.push({ text: trimmed, start: 0, end: Math.min(trimmed.length, 24), tactic: "no_commitment", why: "No date. \"Soon\" and \"when appropriate\" are not deadlines." });
+  if (!date && words >= 8 && (!owner || !number || hedgeCount > 0)) {
+    findings.push({ text: trimmed, start: 0, end: trimmed.length, tactic: "no_commitment", why: "No date. \"Soon\" and \"when appropriate\" are not deadlines." });
   }
-  if (!owner && words >= 6) {
-    findings.push({ text: trimmed, start: 0, end: Math.min(trimmed.length, 24), tactic: "no_owner", why: "No one is on the hook. Name the person who does the next action." });
+  if (!owner && words >= 4) {
+    findings.push({ text: trimmed, start: 0, end: trimmed.length, tactic: "no_owner", why: "No one is on the hook. Name the person who does the next action." });
   }
 
   const unanswered = unansweredQuestion(trimmed, options.context);
   if (unanswered) {
-    findings.push({ text: trimmed, start: 0, end: Math.min(trimmed.length, 40), tactic: "deflection", why: unanswered });
+    findings.push({ text: trimmed, start: 0, end: trimmed.length, tactic: "deflection", why: unanswered });
   }
 
-  let score = 8;
-  score += findings.filter((item) => item.tactic === "hedge").length * 9;
+  const patternCommitment = findings.filter((item) => item.tactic === "no_commitment" && item.end - item.start < trimmed.length).length;
+  let score = words < 5 && findings.length === 0 && !unanswered ? 0 : 8;
+  score += hedgeCount * 20;
   score += findings.filter((item) => item.tactic === "no_owner").length * 8;
   score += findings.filter((item) => item.tactic === "buried_news" || item.tactic === "padding").length * 8;
-  score += findings.filter((item) => item.tactic === "deflection").length * 14;
+  score += findings.filter((item) => item.tactic === "deflection").length * 18;
   score += findings.filter((item) => item.tactic === "vagueness").length * 8;
-  if (!number && words >= 8) score += 10;
-  if (!date && words >= 12) score += 6;
-  if (!number && !date && !owner && words >= 8) score += 18;
-  if (number) score -= 16;
-  if (date) score -= 12;
-  if (owner) score -= 14;
-  if (candour && (number || owner)) score -= 8;
+  score += patternCommitment * 8;
+  if (!number && words >= 8 && needsQuantity) score += 10;
+  if (!date && words >= 8 && (!owner || !number || hedgeCount > 0)) score += 6;
+  if (!number && !date && !owner && words >= 8 && !candour) score += 28;
+  if (hedgeCount > 0 && (date || owner) && !number) score += 18;
+  if (words < 8 && hedgeCount > 0 && !number && !date && !owner) score += 36;
+  if (number && !owner && !date && words < 10 && !(options.context && /\bhow (much|many)\b|\bwhat .*cost\b/i.test(options.context))) {
+    score += 28;
+  } else if (number && hedgeCount === 0) score -= 16;
+  else if (number && owner) score -= 12;
+  if (date && hedgeCount === 0) score -= 12;
+  if (owner && hedgeCount === 0) score -= 14;
+  else if (owner && hedgeCount > 0) score -= 6;
+  if (candour && (number || owner) && hedgeCount === 0 && owner) score -= 8;
   score = clamp(Math.round(score), 0, 100);
 
   const questions = directQuestions({ number, date, owner, context: options.context });
@@ -121,6 +139,11 @@ export function evaluateHeuristic(text: string, options: { threshold?: number; c
   return finish(trimmed, score, threshold, "heuristic", dedupe(findings), hiding, questions, rewrite, options.context, dimensions);
 }
 
+function hasNumber(text: string): boolean {
+  const withoutTimes = text.replace(/\b\d{1,2}:\d{2}\b/g, " ");
+  return NUMBER.test(withoutTimes);
+}
+
 function hasOwner(text: string): boolean {
   if (OWNER_I.test(text)) return true;
   const stop = new Set(["The", "This", "That", "There", "We", "Our", "Let", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]);
@@ -128,6 +151,9 @@ function hasOwner(text: string): boolean {
     .split(/\s+/)
     .slice(1)
     .some((token) => {
+      if (token.includes("'") || token.includes("’")) return false;
+      const after = text.slice(text.indexOf(token) + token.length);
+      if (/^\s+(were|was)\b/i.test(after)) return false;
       const word = token.replace(/[^A-Za-z]/g, "");
       return /^[A-Z][a-z]{2,}$/.test(word) && !stop.has(word);
     });
@@ -138,12 +164,17 @@ function unansweredQuestion(text: string, context?: string): string | null {
   const asksWho = /\bwho\b/i.test(context);
   const asksWhen = /\bwhen\b|\bby when\b/i.test(context);
   const asksHowMuch = /\bhow (much|many)\b|\bwhat .*cost\b/i.test(context);
-  const asksWhat = /\bwhat (happened|broke|failed|changed)\b/i.test(context);
+  const asksWhat = /\bwhat (happened|broke|failed|changed)\b|\bwhy did\b/i.test(context);
   if (asksWho && !hasOwner(text)) return "The question asked who. This reply does not name a person.";
   if (asksWhen && !DATE.test(text)) return "The question asked when. This reply has no date.";
-  if (asksHowMuch && !NUMBER.test(text)) return "The question asked for a quantity. This reply has no number.";
-  if (asksWhat && !BAD_NEWS.test(text) && wordCount(text) > 8 && !NUMBER.test(text)) {
+  if (asksHowMuch && !hasNumber(text)) return "The question asked for a quantity. This reply has no number.";
+  if (asksWhat && !BAD_NEWS.test(text) && !hasNumber(text)) {
     return "The question asked what happened. This reply describes a posture, not an event.";
+  }
+  const asksYesNo = /\b(did you|do you|will you|can you|are you|have you)\b/i.test(context);
+  const answersYesNo = /\b(yes|no|yeah|yep|nope|can't|cannot|won't|will not)\b/i.test(text);
+  if (asksYesNo && !answersYesNo && !asksWho && !asksWhen && !asksHowMuch && !asksWhat) {
+    return "The question asked for a yes or no. This reply does not give one.";
   }
   return null;
 }

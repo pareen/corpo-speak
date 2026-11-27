@@ -22,7 +22,7 @@ describe("CLI", () => {
   it("flags the canonical sentence in rules-only mode", () => {
     const result = run(["check", "Let's circle back and leverage our synergies to move the needle"]);
     expect(result.status).toBe(0);
-    expect(result.stdout).toContain("MIXED");
+    expect(result.stdout).toContain("EVASIVE");
     expect(result.stdout).toContain("circle back");
     expect(result.stdout).toContain("via heuristic");
   });

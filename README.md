@@ -53,7 +53,37 @@ The heuristic, used when no LLM key is set, looks at the whole message: missing 
 
 With `CORPO_LLM_API_KEY`, the model is the judge. The prompt is the rubric in [docs/research.md](docs/research.md): specificity, directness, ownership, commitment, candour, evasion, and signal. It returns the spans, why each one avoids something, what the message is hiding, the questions a direct reader would ask, and a rewrite that does not invent facts. Very short messages are skipped. Messages the heuristic already finds specific and owned are skipped unless `CORPO_LLM_PREFILTER=false`. Results are cached in the process. What leaves your network is described in [SECURITY.md](SECURITY.md).
 
-`npm run eval` reports precision and recall of the heuristic on `evals/corpus.json`.
+## Eval
+
+`npm run eval` scores `evals/corpus.json` with the heuristic. `npm run eval -- --llm` also sends every message to the model when `CORPO_LLM_API_KEY` is set (pre-filter off). With no key, that flag prints a skip line and leaves the heuristic numbers.
+
+The set has 142 labelled workplace messages: Slack, Telegram, email, status updates, incident notes, investor updates, and replies that include the question as context. Verdicts are direct (54), evasive (52), and mixed (36). Each non-direct item lists the avoidance tactics and a one-line rationale. Fourteen items carry a `note` where a second reader could flip the verdict without breaking the rules. Those stay in the scores and are also reported with the notes removed.
+
+Label rules, applied the same way on both splits:
+
+- **Direct.** A reader can act, or the question asked is answered. A measured fact with a period counts. So does an honest "I don't know; I will know by Tuesday." Politeness and jargon do not change the label. Tactics are empty.
+- **Evasive.** No usable fact. Process, optimism, abstraction, or a reply that ignores the question.
+- **Mixed.** One real anchor (a person, a date, a plain failure, or a bare number) and one material gap.
+
+The split was fixed before any scoring: 85 train, 57 test, with every verdict in both. Tuning used train only. Bands are the product's: direct under 35, mixed from 35 to 59, evasive at 60 and above. Binary precision and recall treat mixed and evasive as the positive class.
+
+Held-out heuristic result (test, n=57):
+
+| | Precision | Recall | F1 |
+| --- | ---: | ---: | ---: |
+| Binary (not direct) | 1.00 | 0.67 | 0.80 |
+| Binary, notes removed | 1.00 | 0.76 | 0.86 |
+| Direct | 0.58 | 1.00 | 0.73 |
+| Mixed | 0.40 | 0.13 | 0.19 |
+| Evasive | 0.90 | 0.83 | 0.86 |
+
+Macro F1 on the test split is 0.60. Confusion, gold rows by predicted columns (direct, mixed, evasive): direct 18/0/0, mixed 12/2/2, evasive 1/3/19. No direct message was flagged.
+
+Test tactic F1: deflection 0.91, hedge 0.85, no_commitment 0.71, no_owner 0.63, buried_news 0.55, padding 0.40, vagueness 0.00. Vagueness is almost invisible to the heuristic. It has no abstraction detector beyond a nominalization ratio.
+
+Train, for the record (n=85): binary F1 0.86, macro F1 0.78, evasive F1 0.96, mixed F1 0.53, direct recall 1.00. The gap from train to test is mostly the mixed class.
+
+Worst held-out misses: "It's complicated… Happy to walk through the nuance live" scored direct, because sentence-initial "Happy" was read as a person's name. "Should be able to get the export out next week, barring surprises" scored 84 (evasive) against a mixed label. "We're seeing something like a 3x…" scored mixed, not evasive. The recurring miss, on both splits, is a mixed note that already has a number and a date. The heuristic treats those two anchors as enough and calls it direct.
 
 ## CLI
 
