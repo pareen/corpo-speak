@@ -469,7 +469,12 @@
     "kind": "slack",
     "text": "We're exploring options and will share more when appropriate.",
     "verdict": "evasive",
-    "tactics": ["hedge", "vagueness", "no_commitment", "no_owner"],
+    "tactics": [
+      "hedge",
+      "vagueness",
+      "no_commitment",
+      "no_owner"
+    ],
     "rationale": "No option, no person, no date. Appropriate is not a deadline.",
     "split": "test"
   },
@@ -478,7 +483,12 @@
     "kind": "slack",
     "text": "There are some challenges in the current environment and steps are being taken.",
     "verdict": "evasive",
-    "tactics": ["vagueness", "buried_news", "no_owner", "no_commitment"],
+    "tactics": [
+      "vagueness",
+      "buried_news",
+      "no_owner",
+      "no_commitment"
+    ],
     "rationale": "Challenges are unnamed. Steps have no actor and no action.",
     "split": "train"
   },
@@ -487,7 +497,11 @@
     "kind": "slack",
     "text": "It was felt that a different direction might be worth considering going forward.",
     "verdict": "evasive",
-    "tactics": ["no_owner", "hedge", "vagueness"],
+    "tactics": [
+      "no_owner",
+      "hedge",
+      "vagueness"
+    ],
     "rationale": "Passive feeling, a hedge, and a direction nobody names.",
     "split": "test"
   },
@@ -496,7 +510,12 @@
     "kind": "slack",
     "text": "Let's circle back and leverage our synergies to move the needle.",
     "verdict": "evasive",
-    "tactics": ["hedge", "vagueness", "no_owner", "no_commitment"],
+    "tactics": [
+      "hedge",
+      "vagueness",
+      "no_owner",
+      "no_commitment"
+    ],
     "rationale": "A meeting with no question, no owner, no date, and no number.",
     "split": "train"
   },
@@ -506,7 +525,12 @@
     "text": "We're committed to supporting our people through this transition.",
     "context": "Who approved the cut and when do people leave?",
     "verdict": "evasive",
-    "tactics": ["deflection", "vagueness", "no_owner", "no_commitment"],
+    "tactics": [
+      "deflection",
+      "vagueness",
+      "no_owner",
+      "no_commitment"
+    ],
     "rationale": "The question asked who and when. The reply offers a posture.",
     "split": "test"
   },
@@ -515,7 +539,12 @@
     "kind": "slack",
     "text": "Thanks for your patience as we continue to assess the situation and will revert shortly.",
     "verdict": "evasive",
-    "tactics": ["padding", "hedge", "vagueness", "no_commitment"],
+    "tactics": [
+      "padding",
+      "hedge",
+      "vagueness",
+      "no_commitment"
+    ],
     "rationale": "Patience and shortly stand in for the situation and a time.",
     "split": "train"
   },
@@ -525,7 +554,11 @@
     "text": "Looking into it.",
     "context": "What broke in checkout at 14:10?",
     "verdict": "evasive",
-    "tactics": ["deflection", "hedge", "no_commitment"],
+    "tactics": [
+      "deflection",
+      "hedge",
+      "no_commitment"
+    ],
     "rationale": "Three words. The question asked what broke. The reply names no fault.",
     "split": "test"
   },
@@ -534,7 +567,11 @@
     "kind": "slack",
     "text": "Will revert shortly.",
     "verdict": "evasive",
-    "tactics": ["hedge", "no_commitment", "no_owner"],
+    "tactics": [
+      "hedge",
+      "no_commitment",
+      "no_owner"
+    ],
     "rationale": "Shortly is not a time, and no one is named.",
     "split": "train"
   },
@@ -543,7 +580,11 @@
     "kind": "telegram",
     "text": "We're aligned and will circle back with more color soon.",
     "verdict": "evasive",
-    "tactics": ["hedge", "vagueness", "no_commitment"],
+    "tactics": [
+      "hedge",
+      "vagueness",
+      "no_commitment"
+    ],
     "rationale": "Aligned on nothing named. Soon is not a deadline. Color is not a fact.",
     "split": "train"
   },
@@ -552,7 +593,11 @@
     "kind": "telegram",
     "text": "Let's take this offline and touch base when the timing is better.",
     "verdict": "evasive",
-    "tactics": ["hedge", "no_commitment", "no_owner"],
+    "tactics": [
+      "hedge",
+      "no_commitment",
+      "no_owner"
+    ],
     "rationale": "Moves the decision out of the room and offers no time.",
     "split": "test"
   },
@@ -561,7 +606,12 @@
     "kind": "email",
     "text": "I hope this email finds you well. I wanted to reach out regarding the ongoing situation and assure you that it is being reviewed as appropriate.",
     "verdict": "evasive",
-    "tactics": ["padding", "vagueness", "hedge", "no_owner"],
+    "tactics": [
+      "padding",
+      "vagueness",
+      "hedge",
+      "no_owner"
+    ],
     "rationale": "The situation is never named. Review and appropriate are the whole content.",
     "split": "train"
   },
@@ -570,7 +620,11 @@
     "kind": "email",
     "text": "Per my last note, we remain focused on delivering value and will provide an update in due course.",
     "verdict": "evasive",
-    "tactics": ["padding", "vagueness", "no_commitment"],
+    "tactics": [
+      "padding",
+      "vagueness",
+      "no_commitment"
+    ],
     "rationale": "Value is undefined. Due course is not a date.",
     "split": "test"
   },
@@ -579,7 +633,11 @@
     "kind": "status",
     "text": "Things are progressing well and the team is aligned on next steps.",
     "verdict": "evasive",
-    "tactics": ["vagueness", "no_owner", "no_commitment"],
+    "tactics": [
+      "vagueness",
+      "no_owner",
+      "no_commitment"
+    ],
     "rationale": "No thing, no step, no person, no date.",
     "split": "train"
   },
@@ -588,7 +646,11 @@
     "kind": "status",
     "text": "Work is underway across a number of workstreams and we expect to share more soon.",
     "verdict": "evasive",
-    "tactics": ["vagueness", "hedge", "no_commitment"],
+    "tactics": [
+      "vagueness",
+      "hedge",
+      "no_commitment"
+    ],
     "rationale": "Workstreams are unnamed. Soon replaces the update.",
     "split": "test"
   },
@@ -597,7 +659,11 @@
     "kind": "incident",
     "text": "We are aware of an issue and our team is actively investigating. More to come.",
     "verdict": "evasive",
-    "tactics": ["vagueness", "no_owner", "no_commitment"],
+    "tactics": [
+      "vagueness",
+      "no_owner",
+      "no_commitment"
+    ],
     "rationale": "An incident note with no start time, no symptom, and no owner.",
     "split": "train"
   },
@@ -606,7 +672,12 @@
     "kind": "incident",
     "text": "An incident occurred and steps are being taken to address it. We appreciate your patience.",
     "verdict": "evasive",
-    "tactics": ["buried_news", "padding", "no_owner", "no_commitment"],
+    "tactics": [
+      "buried_news",
+      "padding",
+      "no_owner",
+      "no_commitment"
+    ],
     "rationale": "Says an incident occurred and then withholds the incident.",
     "split": "test"
   },
@@ -615,7 +686,11 @@
     "kind": "investor",
     "text": "We continue to see strong momentum and are investing thoughtfully in the platform.",
     "verdict": "evasive",
-    "tactics": ["vagueness", "no_commitment", "no_owner"],
+    "tactics": [
+      "vagueness",
+      "no_commitment",
+      "no_owner"
+    ],
     "rationale": "No revenue, no burn, no month. Thoughtfully is not a number.",
     "split": "train"
   },
@@ -624,7 +699,11 @@
     "kind": "investor",
     "text": "The quarter reflected a dynamic environment. We are encouraged by the trajectory and remain disciplined.",
     "verdict": "evasive",
-    "tactics": ["vagueness", "buried_news", "no_commitment"],
+    "tactics": [
+      "vagueness",
+      "buried_news",
+      "no_commitment"
+    ],
     "rationale": "A quarter with no figures. Trajectory and disciplined replace the result.",
     "split": "test"
   },
@@ -634,7 +713,10 @@
     "text": "The team has been working incredibly hard and culture is in a great place.",
     "context": "Why did the launch slip?",
     "verdict": "evasive",
-    "tactics": ["deflection", "vagueness"],
+    "tactics": [
+      "deflection",
+      "vagueness"
+    ],
     "rationale": "The question asked why the date moved. The reply praises the team.",
     "split": "train"
   },
@@ -644,7 +726,11 @@
     "text": "People are our most important asset and we will navigate this with care.",
     "context": "How many people are we cutting?",
     "verdict": "evasive",
-    "tactics": ["deflection", "vagueness", "no_commitment"],
+    "tactics": [
+      "deflection",
+      "vagueness",
+      "no_commitment"
+    ],
     "rationale": "The question asked for a count. The reply is a value statement.",
     "split": "test"
   },
@@ -653,7 +739,11 @@
     "kind": "slack",
     "text": "Really proud of the team this quarter. A couple of things didn't go perfectly but overall we're in a good place.",
     "verdict": "evasive",
-    "tactics": ["buried_news", "vagueness", "no_commitment"],
+    "tactics": [
+      "buried_news",
+      "vagueness",
+      "no_commitment"
+    ],
     "rationale": "Praise first. The miss is 'a couple of things' with no name and no number.",
     "split": "train"
   },
@@ -662,7 +752,11 @@
     "kind": "slack",
     "text": "Excited to share that engagement is healthy. There were some challenges in retention but the story is strong.",
     "verdict": "evasive",
-    "tactics": ["buried_news", "vagueness", "hedge"],
+    "tactics": [
+      "buried_news",
+      "vagueness",
+      "hedge"
+    ],
     "rationale": "Healthy and strong wrap an unnamed retention problem.",
     "split": "test"
   },
@@ -671,7 +765,11 @@
     "kind": "slack",
     "text": "Engagement is up 12%.",
     "verdict": "mixed",
-    "tactics": ["no_commitment", "vagueness", "no_owner"],
+    "tactics": [
+      "no_commitment",
+      "vagueness",
+      "no_owner"
+    ],
     "rationale": "12% is a real magnitude with no window, no baseline, and no owner. The number is the only anchor.",
     "split": "train",
     "note": "Borderline evasive: the percent has no period. Labeled mixed because the magnitude itself is usable."
@@ -681,7 +779,12 @@
     "kind": "slack",
     "text": "We're seeing something like a 3x improvement across various initiatives.",
     "verdict": "evasive",
-    "tactics": ["hedge", "vagueness", "no_owner", "no_commitment"],
+    "tactics": [
+      "hedge",
+      "vagueness",
+      "no_owner",
+      "no_commitment"
+    ],
     "rationale": "Something like and various strip the 3x of a referent, a window, and an owner.",
     "split": "test"
   },
@@ -690,7 +793,11 @@
     "kind": "email",
     "text": "Mistakes were made during the migration. Lessons were learned and the matter is being reviewed.",
     "verdict": "evasive",
-    "tactics": ["no_owner", "buried_news", "vagueness"],
+    "tactics": [
+      "no_owner",
+      "buried_news",
+      "vagueness"
+    ],
     "rationale": "Classic passive. No person, no mistake, no change.",
     "split": "train"
   },
@@ -699,7 +806,12 @@
     "kind": "email",
     "text": "It was decided that a pause would be prudent at this time. Further details will be shared when appropriate.",
     "verdict": "evasive",
-    "tactics": ["no_owner", "hedge", "buried_news", "no_commitment"],
+    "tactics": [
+      "no_owner",
+      "hedge",
+      "buried_news",
+      "no_commitment"
+    ],
     "rationale": "A pause of unstated scope, decided by nobody, disclosed later.",
     "split": "test"
   },
@@ -708,7 +820,11 @@
     "kind": "telegram",
     "text": "Maybe we could potentially revisit this soon if needed.",
     "verdict": "evasive",
-    "tactics": ["hedge", "no_commitment", "no_owner"],
+    "tactics": [
+      "hedge",
+      "no_commitment",
+      "no_owner"
+    ],
     "rationale": "Four hedges and no subject.",
     "split": "train"
   },
@@ -717,7 +833,12 @@
     "kind": "status",
     "text": "The situation remains fluid and various options are being evaluated going forward.",
     "verdict": "evasive",
-    "tactics": ["vagueness", "hedge", "no_owner", "no_commitment"],
+    "tactics": [
+      "vagueness",
+      "hedge",
+      "no_owner",
+      "no_commitment"
+    ],
     "rationale": "Fluid, various, and going forward. No option and no judge.",
     "split": "train"
   },
@@ -726,7 +847,12 @@
     "kind": "incident",
     "text": "Service was impacted. The relevant teams have been engaged and a fuller picture will be shared in due course.",
     "verdict": "evasive",
-    "tactics": ["vagueness", "no_owner", "no_commitment", "buried_news"],
+    "tactics": [
+      "vagueness",
+      "no_owner",
+      "no_commitment",
+      "buried_news"
+    ],
     "rationale": "Impacted how, since when, and who. Due course replaces the picture.",
     "split": "test"
   },
@@ -735,7 +861,12 @@
     "kind": "investor",
     "text": "We are not in a position to give a figure at this time, but the underlying trends are positive.",
     "verdict": "evasive",
-    "tactics": ["hedge", "vagueness", "no_commitment", "buried_news"],
+    "tactics": [
+      "hedge",
+      "vagueness",
+      "no_commitment",
+      "buried_news"
+    ],
     "rationale": "Refuses the figure and covers the refusal with positive trends.",
     "split": "train"
   },
@@ -745,7 +876,11 @@
     "text": "We're being thoughtful about quality and won't compromise the customer experience.",
     "context": "What is the new ship date?",
     "verdict": "evasive",
-    "tactics": ["deflection", "vagueness", "no_commitment"],
+    "tactics": [
+      "deflection",
+      "vagueness",
+      "no_commitment"
+    ],
     "rationale": "Asked for a date. Received a value statement.",
     "split": "train"
   },
@@ -754,7 +889,9 @@
     "kind": "slack",
     "text": "Let's not get into the weeds. The important thing is that we're all rowing in the same direction.",
     "verdict": "evasive",
-    "tactics": ["vagueness"],
+    "tactics": [
+      "vagueness"
+    ],
     "rationale": "Refuses the detail and substitutes a metaphor. There is no fact left.",
     "split": "test"
   },
@@ -763,7 +900,11 @@
     "kind": "email",
     "text": "Just wanted to circle back on this and see if you had any thoughts. No rush at all, whenever is convenient.",
     "verdict": "evasive",
-    "tactics": ["padding", "hedge", "no_commitment"],
+    "tactics": [
+      "padding",
+      "hedge",
+      "no_commitment"
+    ],
     "rationale": "Circle back with no question and an explicit refusal to set a time.",
     "split": "train"
   },
@@ -772,7 +913,11 @@
     "kind": "telegram",
     "text": "Might be worth a look at some point. I'll leave it with you.",
     "verdict": "evasive",
-    "tactics": ["hedge", "no_commitment", "no_owner"],
+    "tactics": [
+      "hedge",
+      "no_commitment",
+      "no_owner"
+    ],
     "rationale": "Might and some point. Leaving it with you names no owner of a decision.",
     "split": "test"
   },
@@ -781,7 +926,10 @@
     "kind": "status",
     "text": "Nothing major to flag. A few areas need attention but nothing that should concern anyone.",
     "verdict": "evasive",
-    "tactics": ["buried_news", "vagueness"],
+    "tactics": [
+      "buried_news",
+      "vagueness"
+    ],
     "rationale": "Says there is nothing to see, then admits areas that need attention without naming them.",
     "split": "train"
   },
@@ -790,7 +938,11 @@
     "kind": "incident",
     "text": "Root cause is still being determined. We don't want to speculate.",
     "verdict": "evasive",
-    "tactics": ["no_commitment", "no_owner", "vagueness"],
+    "tactics": [
+      "no_commitment",
+      "no_owner",
+      "vagueness"
+    ],
     "rationale": "A cause update that adds no known fact: no symptom, no start time, no owner.",
     "split": "train"
   },
@@ -799,7 +951,11 @@
     "kind": "investor",
     "text": "We believe we are well positioned for the medium term and are exploring a number of strategic options.",
     "verdict": "evasive",
-    "tactics": ["hedge", "vagueness", "no_commitment"],
+    "tactics": [
+      "hedge",
+      "vagueness",
+      "no_commitment"
+    ],
     "rationale": "Medium term and strategic options. No option, no figure, no date.",
     "split": "test"
   },
@@ -809,7 +965,11 @@
     "text": "Spend is something we watch closely and finance is looped in.",
     "context": "Did you approve the $40k spend?",
     "verdict": "evasive",
-    "tactics": ["deflection", "vagueness", "no_owner"],
+    "tactics": [
+      "deflection",
+      "vagueness",
+      "no_owner"
+    ],
     "rationale": "A yes-or-no question. The reply describes a process.",
     "split": "train"
   },
@@ -818,7 +978,11 @@
     "kind": "slack",
     "text": "There might be some impact to timelines but it's too early to say and we'll see how things develop.",
     "verdict": "evasive",
-    "tactics": ["hedge", "vagueness", "no_commitment"],
+    "tactics": [
+      "hedge",
+      "vagueness",
+      "no_commitment"
+    ],
     "rationale": "Might, too early, and we'll see. No timeline and no impact.",
     "split": "train"
   },
@@ -827,7 +991,12 @@
     "kind": "email",
     "text": "We wanted to be transparent that considerations are ongoing. Stakeholders will be informed as appropriate.",
     "verdict": "evasive",
-    "tactics": ["vagueness", "hedge", "no_commitment", "no_owner"],
+    "tactics": [
+      "vagueness",
+      "hedge",
+      "no_commitment",
+      "no_owner"
+    ],
     "rationale": "Transparent is the claim. Considerations are the content. Appropriate is the date.",
     "split": "test"
   },
@@ -836,7 +1005,10 @@
     "kind": "telegram",
     "text": "Checking on this. Will update when I know more.",
     "verdict": "evasive",
-    "tactics": ["hedge", "no_commitment"],
+    "tactics": [
+      "hedge",
+      "no_commitment"
+    ],
     "rationale": "An acknowledgement with no fact and no time.",
     "split": "train",
     "note": "Ordinary Slack ack. A teammate may hear a promise to return. Labeled evasive because no fact and no time are in the message."
@@ -846,7 +1018,11 @@
     "kind": "status",
     "text": "Green across the board, with some yellow in a couple of areas that the team is across.",
     "verdict": "evasive",
-    "tactics": ["buried_news", "vagueness", "no_owner"],
+    "tactics": [
+      "buried_news",
+      "vagueness",
+      "no_owner"
+    ],
     "rationale": "Green buries yellow. The yellow areas and the team are unnamed.",
     "split": "test"
   },
@@ -855,7 +1031,11 @@
     "kind": "slack",
     "text": "We should probably sync at some point to make sure we're calibrated.",
     "verdict": "evasive",
-    "tactics": ["hedge", "no_commitment", "vagueness"],
+    "tactics": [
+      "hedge",
+      "no_commitment",
+      "vagueness"
+    ],
     "rationale": "A meeting with no time and no question. Calibrated on what is unstated.",
     "split": "train"
   },
@@ -864,7 +1044,11 @@
     "kind": "incident",
     "text": "The issue has been identified and a fix is being worked on.",
     "verdict": "evasive",
-    "tactics": ["vagueness", "no_owner", "no_commitment"],
+    "tactics": [
+      "vagueness",
+      "no_owner",
+      "no_commitment"
+    ],
     "rationale": "Identified and worked on, with no issue, no fixer, and no ETA.",
     "split": "test",
     "note": "Claims progress. A second reader might call it mixed. Labeled evasive because none of the progress is usable."
@@ -874,7 +1058,10 @@
     "kind": "investor",
     "text": "Customer love remains high and we are heads-down on the roadmap.",
     "verdict": "evasive",
-    "tactics": ["vagueness", "no_commitment"],
+    "tactics": [
+      "vagueness",
+      "no_commitment"
+    ],
     "rationale": "No retention, no revenue, no date. Love and heads-down are the report.",
     "split": "train"
   },
@@ -884,7 +1071,11 @@
     "text": "Payroll is a sensitive topic and we are handling it with the seriousness it deserves.",
     "context": "Who is on the hook for the missed payroll file?",
     "verdict": "evasive",
-    "tactics": ["deflection", "vagueness", "no_owner"],
+    "tactics": [
+      "deflection",
+      "vagueness",
+      "no_owner"
+    ],
     "rationale": "Asked who. Received a tone statement.",
     "split": "test"
   },
@@ -893,7 +1084,12 @@
     "kind": "email",
     "text": "Going forward we will endeavor to ensure that communications of this nature are handled in a more optimal fashion.",
     "verdict": "evasive",
-    "tactics": ["vagueness", "hedge", "no_owner", "no_commitment"],
+    "tactics": [
+      "vagueness",
+      "hedge",
+      "no_owner",
+      "no_commitment"
+    ],
     "rationale": "No change, no owner, no date. Optimal fashion is the whole promise.",
     "split": "train"
   },
@@ -902,7 +1098,10 @@
     "kind": "slack",
     "text": "It's complicated and there are a lot of moving parts. Happy to walk through the nuance live.",
     "verdict": "evasive",
-    "tactics": ["vagueness", "no_commitment"],
+    "tactics": [
+      "vagueness",
+      "no_commitment"
+    ],
     "rationale": "Complicated replaces the fact. The offer to talk is not the fact.",
     "split": "test"
   },
@@ -911,7 +1110,11 @@
     "kind": "slack",
     "text": "We should socialize this with the broader group before anyone gets too attached to a path.",
     "verdict": "evasive",
-    "tactics": ["hedge", "vagueness", "no_commitment"],
+    "tactics": [
+      "hedge",
+      "vagueness",
+      "no_commitment"
+    ],
     "rationale": "Socialize delays a path that is never named, with no meeting time.",
     "split": "train"
   },
@@ -920,7 +1123,11 @@
     "kind": "incident",
     "text": "We are monitoring the situation closely and will advise if anything changes.",
     "verdict": "evasive",
-    "tactics": ["vagueness", "no_owner", "no_commitment"],
+    "tactics": [
+      "vagueness",
+      "no_owner",
+      "no_commitment"
+    ],
     "rationale": "No situation, no current state, no person, no time.",
     "split": "train"
   },
@@ -929,7 +1136,11 @@
     "kind": "investor",
     "text": "This is a time for strategic patience. We like what we are seeing in the funnel.",
     "verdict": "evasive",
-    "tactics": ["vagueness", "hedge", "no_commitment"],
+    "tactics": [
+      "vagueness",
+      "hedge",
+      "no_commitment"
+    ],
     "rationale": "Patience and like what we are seeing. The funnel has no count.",
     "split": "test"
   },
@@ -938,7 +1149,11 @@
     "kind": "email",
     "text": "Let's park this and revisit it in a future planning cycle.",
     "verdict": "evasive",
-    "tactics": ["hedge", "no_commitment", "no_owner"],
+    "tactics": [
+      "hedge",
+      "no_commitment",
+      "no_owner"
+    ],
     "rationale": "Parked, with a cycle that has no quarter and no owner.",
     "split": "train"
   },
@@ -948,7 +1163,10 @@
     "text": "This isn't the right forum for that level of detail.",
     "context": "Why did the three enterprise deals slip?",
     "verdict": "evasive",
-    "tactics": ["deflection", "no_commitment"],
+    "tactics": [
+      "deflection",
+      "no_commitment"
+    ],
     "rationale": "The question asked why three deals slipped. The reply refuses the forum and gives no why.",
     "split": "train"
   },
@@ -957,7 +1175,11 @@
     "kind": "slack",
     "text": "The export is late. We're looking at options.",
     "verdict": "mixed",
-    "tactics": ["hedge", "no_owner", "no_commitment"],
+    "tactics": [
+      "hedge",
+      "no_owner",
+      "no_commitment"
+    ],
     "rationale": "Late is plain. Options, owner, and the new date are missing.",
     "split": "train"
   },
@@ -966,7 +1188,10 @@
     "kind": "slack",
     "text": "I'll send the numbers soon.",
     "verdict": "mixed",
-    "tactics": ["hedge", "no_commitment"],
+    "tactics": [
+      "hedge",
+      "no_commitment"
+    ],
     "rationale": "The writer owns the send. Soon is not a time, and the numbers are not in the message.",
     "split": "test"
   },
@@ -976,7 +1201,10 @@
     "text": "We'll get this sorted by Friday.",
     "context": "Who owns the fix?",
     "verdict": "mixed",
-    "tactics": ["deflection", "no_owner"],
+    "tactics": [
+      "deflection",
+      "no_owner"
+    ],
     "rationale": "Gives Friday and hides the person the question asked for.",
     "split": "train"
   },
@@ -985,7 +1213,9 @@
     "kind": "status",
     "text": "NPS is 42.",
     "verdict": "mixed",
-    "tactics": ["no_commitment"],
+    "tactics": [
+      "no_commitment"
+    ],
     "rationale": "A real score with no window and no comparison, so the reader cannot tell if it moved.",
     "split": "test",
     "note": "Some readers call a bare metric direct. Labeled mixed because a score without a period is not yet a fact you can act on."
@@ -995,7 +1225,10 @@
     "kind": "slack",
     "text": "Priya is on the export. Timing is still TBD.",
     "verdict": "mixed",
-    "tactics": ["hedge", "no_commitment"],
+    "tactics": [
+      "hedge",
+      "no_commitment"
+    ],
     "rationale": "The owner is real. TBD is an admitted missing date.",
     "split": "train"
   },
@@ -1004,7 +1237,11 @@
     "kind": "email",
     "text": "We missed the date. A revised plan will be shared when appropriate.",
     "verdict": "mixed",
-    "tactics": ["hedge", "no_commitment", "no_owner"],
+    "tactics": [
+      "hedge",
+      "no_commitment",
+      "no_owner"
+    ],
     "rationale": "The miss is plain. The plan has no author and no day.",
     "split": "test"
   },
@@ -1013,7 +1250,9 @@
     "kind": "incident",
     "text": "Checkout is down since 09:14. Cause is still unknown. I am on it.",
     "verdict": "mixed",
-    "tactics": ["no_commitment"],
+    "tactics": [
+      "no_commitment"
+    ],
     "rationale": "Start time and an owner. No ETA and no cause, both admitted.",
     "split": "train",
     "note": "Close to direct: the unknown is stated and someone is on it. Labeled mixed because an incident without an ETA still leaves the room waiting."
@@ -1023,7 +1262,10 @@
     "kind": "investor",
     "text": "Revenue grew, but I'm not putting a number on it until finance locks October.",
     "verdict": "mixed",
-    "tactics": ["no_commitment", "hedge"],
+    "tactics": [
+      "no_commitment",
+      "hedge"
+    ],
     "rationale": "Direction is stated and the writer explains the missing number, but the reader still has no figure.",
     "split": "test",
     "note": "The refusal is honest and owned. Labeled mixed rather than direct because the update's job was the number."
@@ -1034,7 +1276,10 @@
     "text": "The cause is a full disk on payments-3. I don't have an ETA yet.",
     "context": "What is the ETA?",
     "verdict": "mixed",
-    "tactics": ["deflection", "no_commitment"],
+    "tactics": [
+      "deflection",
+      "no_commitment"
+    ],
     "rationale": "Useful cause, and it does not answer the ETA that was asked.",
     "split": "train"
   },
@@ -1043,7 +1288,10 @@
     "kind": "slack",
     "text": "Great quarter. We missed the forecast by $2.1M.",
     "verdict": "mixed",
-    "tactics": ["buried_news", "no_owner"],
+    "tactics": [
+      "buried_news",
+      "no_owner"
+    ],
     "rationale": "The dollar miss is specific and sits after praise. Nobody owns it.",
     "split": "test"
   },
@@ -1052,7 +1300,9 @@
     "kind": "telegram",
     "text": "I can do it next week if legal signs off.",
     "verdict": "mixed",
-    "tactics": ["hedge"],
+    "tactics": [
+      "hedge"
+    ],
     "rationale": "A real week and a speaker, gated on legal with no name and no day inside the week.",
     "split": "train",
     "note": "A conditional yes. Labeled mixed because the condition can swallow the commitment. A second reader may call it direct."
@@ -1062,7 +1312,11 @@
     "kind": "status",
     "text": "Error rate is 2%, which is not where we want it. The team is looking into it.",
     "verdict": "mixed",
-    "tactics": ["no_owner", "hedge", "no_commitment"],
+    "tactics": [
+      "no_owner",
+      "hedge",
+      "no_commitment"
+    ],
     "rationale": "2% is real. No window, no owner, and looking into replaces the next step.",
     "split": "train"
   },
@@ -1071,7 +1325,10 @@
     "kind": "email",
     "text": "The partnership produced 0 leads. What we do about the contract is still being discussed.",
     "verdict": "mixed",
-    "tactics": ["no_owner", "no_commitment"],
+    "tactics": [
+      "no_owner",
+      "no_commitment"
+    ],
     "rationale": "Zero is blunt. The contract decision has no person and no date.",
     "split": "test"
   },
@@ -1080,7 +1337,9 @@
     "kind": "slack",
     "text": "Let's ship Friday.",
     "verdict": "mixed",
-    "tactics": ["no_owner"],
+    "tactics": [
+      "no_owner"
+    ],
     "rationale": "Friday is a real date. Let's names a crowd, not a person.",
     "split": "train",
     "note": "In a two-person thread Let's can mean the speaker. Labeled mixed because the owner is still implicit."
@@ -1090,7 +1349,10 @@
     "kind": "slack",
     "text": "Should be able to get the export out next week, barring surprises.",
     "verdict": "mixed",
-    "tactics": ["hedge", "no_owner"],
+    "tactics": [
+      "hedge",
+      "no_owner"
+    ],
     "rationale": "Next week is a real window. Should and barring keep the commitment optional, and no person is named.",
     "split": "test"
   },
@@ -1100,7 +1362,9 @@
     "text": "I won't discuss Sam in this channel. The org change is Thursday and I own the announcement.",
     "context": "Are you firing Sam?",
     "verdict": "mixed",
-    "tactics": ["deflection"],
+    "tactics": [
+      "deflection"
+    ],
     "rationale": "Refuses the named person, then gives a real Thursday and an owner for a broader change.",
     "split": "train",
     "note": "The privacy line is legitimate. Labeled mixed because the question was about Sam and the reply answers a wider question."
@@ -1110,7 +1374,9 @@
     "kind": "status",
     "text": "Latency improved. p95 was 420ms and is 180ms. No one owns the next cut yet.",
     "verdict": "mixed",
-    "tactics": ["no_owner"],
+    "tactics": [
+      "no_owner"
+    ],
     "rationale": "Both numbers are real. The missing owner is declared, so the next action is still unowned.",
     "split": "test"
   },
@@ -1119,7 +1385,9 @@
     "kind": "telegram",
     "text": "I'll try to send it today.",
     "verdict": "mixed",
-    "tactics": ["hedge"],
+    "tactics": [
+      "hedge"
+    ],
     "rationale": "Today and the speaker are real. Try keeps an exit.",
     "split": "train"
   },
@@ -1128,7 +1396,9 @@
     "kind": "incident",
     "text": "A decision was made to pause deploys. The pause lasts through Friday.",
     "verdict": "mixed",
-    "tactics": ["no_owner"],
+    "tactics": [
+      "no_owner"
+    ],
     "rationale": "The pause and Friday are concrete. The passive hides who decided.",
     "split": "test"
   },
@@ -1137,7 +1407,10 @@
     "kind": "slack",
     "text": "We cut 40 roles.",
     "verdict": "mixed",
-    "tactics": ["no_owner", "no_commitment"],
+    "tactics": [
+      "no_owner",
+      "no_commitment"
+    ],
     "rationale": "The count is blunt. Who decided and when the cuts happen are absent.",
     "split": "train",
     "note": "Blunt enough that some readers mark it direct. Labeled mixed because a headcount cut with no decider and no date is not yet an instruction."
@@ -1147,7 +1420,9 @@
     "kind": "status",
     "text": "Q3 logo count is 140, up from 121. The quality of those logos is a separate conversation.",
     "verdict": "mixed",
-    "tactics": ["vagueness"],
+    "tactics": [
+      "vagueness"
+    ],
     "rationale": "The count is exact. The second sentence refuses the quality question it just opened.",
     "split": "test",
     "note": "The count alone could be direct. Labeled mixed because the writer opens quality and then withholds it."
@@ -1157,7 +1432,10 @@
     "kind": "telegram",
     "text": "Maybe Friday, maybe the week after. I haven't picked.",
     "verdict": "mixed",
-    "tactics": ["hedge", "no_commitment"],
+    "tactics": [
+      "hedge",
+      "no_commitment"
+    ],
     "rationale": "The speaker owns the indecision. Neither day is chosen.",
     "split": "train",
     "note": "Owning 'I haven't picked' is candid. Labeled mixed because the reader still has no date."
@@ -1168,7 +1446,10 @@
     "text": "March 3 is the date on the slide.",
     "context": "Will you hit the March 3 date?",
     "verdict": "mixed",
-    "tactics": ["deflection", "hedge"],
+    "tactics": [
+      "deflection",
+      "hedge"
+    ],
     "rationale": "Repeats the slide and does not say yes or no.",
     "split": "train"
   },
@@ -1177,7 +1458,11 @@
     "kind": "slack",
     "text": "The feature is ready. Launch date depends.",
     "verdict": "mixed",
-    "tactics": ["hedge", "no_commitment", "no_owner"],
+    "tactics": [
+      "hedge",
+      "no_commitment",
+      "no_owner"
+    ],
     "rationale": "Ready is a fact. Depends is not a date and names no one.",
     "split": "test"
   },
@@ -1187,7 +1472,9 @@
     "text": "On it.",
     "context": "Can you take the export?",
     "verdict": "mixed",
-    "tactics": ["no_commitment"],
+    "tactics": [
+      "no_commitment"
+    ],
     "rationale": "The speaker accepts. There is no time.",
     "split": "test",
     "note": "A Slack yes. Labeled mixed because acceptance without a time is not a commitment a planner can use. Not tuned as a failure if the heuristic calls two-word acks direct."
@@ -1197,7 +1484,9 @@
     "kind": "investor",
     "text": "Churn was 4.2% in March. I don't have the logo list in front of me.",
     "verdict": "mixed",
-    "tactics": ["no_commitment"],
+    "tactics": [
+      "no_commitment"
+    ],
     "rationale": "A real rate and a month. The logos, which make the rate actionable, are missing and the writer says so.",
     "split": "train"
   },
@@ -1206,7 +1495,9 @@
     "kind": "email",
     "text": "The vendor is late by two weeks. I'm not ready to name a new date.",
     "verdict": "mixed",
-    "tactics": ["no_commitment"],
+    "tactics": [
+      "no_commitment"
+    ],
     "rationale": "The slip is quantified. The writer, who is in the sentence, refuses the replacement date.",
     "split": "test"
   },
@@ -1215,7 +1506,10 @@
     "kind": "slack",
     "text": "Hiring is paused for sales. Other teams are unchanged, I think.",
     "verdict": "mixed",
-    "tactics": ["hedge", "no_owner"],
+    "tactics": [
+      "hedge",
+      "no_owner"
+    ],
     "rationale": "Sales is specific. I think and the missing decider keep it short of an order.",
     "split": "train"
   },
@@ -1224,7 +1518,10 @@
     "kind": "incident",
     "text": "This is a Sev-1. Customer login is failing. Bridge link to follow.",
     "verdict": "mixed",
-    "tactics": ["no_owner", "no_commitment"],
+    "tactics": [
+      "no_owner",
+      "no_commitment"
+    ],
     "rationale": "Severity and symptom are plain. No incident lead and no time, and the bridge is promised instead of given.",
     "split": "train"
   },
@@ -1234,7 +1531,9 @@
     "text": "I can approve 10%. Anything above that needs Maya, and she is out until Thursday.",
     "context": "Can you approve a 25% discount for Acme?",
     "verdict": "mixed",
-    "tactics": ["deflection"],
+    "tactics": [
+      "deflection"
+    ],
     "rationale": "Does not approve the 25% that was asked, and does give the 10% limit, Maya, and Thursday.",
     "split": "test",
     "note": "Mostly direct. Labeled mixed because the asked number is declined only by implication."
@@ -1244,7 +1543,10 @@
     "kind": "investor",
     "text": "Pipeline is $8.4M. Coverage against the quarter is thin, and I won't pretend otherwise.",
     "verdict": "mixed",
-    "tactics": ["vagueness", "no_commitment"],
+    "tactics": [
+      "vagueness",
+      "no_commitment"
+    ],
     "rationale": "The dollar figure is real. Thin has no coverage ratio and no date.",
     "split": "train"
   },
@@ -1262,7 +1564,9 @@
     "kind": "email",
     "text": "Two engineers resigned this week. I am not naming them in email. Backfill decision is Friday.",
     "verdict": "mixed",
-    "tactics": ["no_owner"],
+    "tactics": [
+      "no_owner"
+    ],
     "rationale": "Count and week are real, and Friday is a decision date. Who decides the backfill is unstated. The writer only owns the silence.",
     "split": "test"
   },
@@ -1271,7 +1575,9 @@
     "kind": "slack",
     "text": "The original scope was 3 reports. We are now at 7, and I have not agreed to the extra 4.",
     "verdict": "mixed",
-    "tactics": ["no_commitment"],
+    "tactics": [
+      "no_commitment"
+    ],
     "rationale": "Both counts and the refusal are plain. No date for the decision on the extra four.",
     "split": "train"
   },
@@ -1280,7 +1586,9 @@
     "kind": "investor",
     "text": "The board hated the forecast. I will rewrite it. I don't have the new number tonight.",
     "verdict": "mixed",
-    "tactics": ["no_commitment"],
+    "tactics": [
+      "no_commitment"
+    ],
     "rationale": "The reaction and the owner are plain. The number and the delivery time are both missing.",
     "split": "train"
   },
@@ -1289,7 +1597,9 @@
     "kind": "telegram",
     "text": "Shipped to 10% of users at 16:40. Holding the rest until the error rate is under 1%.",
     "verdict": "mixed",
-    "tactics": ["no_owner"],
+    "tactics": [
+      "no_owner"
+    ],
     "rationale": "Percent, time, and the gate are specific. Nobody is named as the person who watches the gate.",
     "split": "test"
   },
@@ -1310,5 +1620,98 @@
     "tactics": [],
     "rationale": "The freeze, the end day, the person, the time, and the cause.",
     "split": "test"
+  },
+  {
+    "id": "e-de-zeitnah",
+    "kind": "slack",
+    "text": "Wir prüfen die Optionen und melden uns zeitnah.",
+    "verdict": "evasive",
+    "tactics": [
+      "hedge"
+    ],
+    "rationale": "Prüfen and zeitnah name no result and no date.",
+    "split": "test"
+  },
+  {
+    "id": "e-fr-echeant",
+    "kind": "email",
+    "text": "Nous explorons les options et reviendrons vers vous le cas échéant.",
+    "verdict": "evasive",
+    "tactics": [
+      "hedge"
+    ],
+    "rationale": "Le cas échéant is an unnamed condition. No owner, date, or option.",
+    "split": "test"
+  },
+  {
+    "id": "e-es-brevedad",
+    "kind": "slack",
+    "text": "Estamos explorando opciones y compartiremos más a la brevedad.",
+    "verdict": "evasive",
+    "tactics": [
+      "hedge"
+    ],
+    "rationale": "Exploring options and a la brevedad defer the fact.",
+    "split": "test"
+  },
+  {
+    "id": "e-de-gegebenenfalls",
+    "kind": "status",
+    "text": "Das klären wir gegebenenfalls.",
+    "verdict": "evasive",
+    "tactics": [
+      "hedge"
+    ],
+    "rationale": "Gegebenenfalls is not a condition or a date.",
+    "split": "train"
+  },
+  {
+    "id": "e-fr-on-verra",
+    "kind": "slack",
+    "text": "On verra, c'est en cours d'analyse.",
+    "verdict": "evasive",
+    "tactics": [
+      "hedge"
+    ],
+    "rationale": "On verra refuses the decision. Analysis is not a result.",
+    "split": "train"
+  },
+  {
+    "id": "e-es-ya-veremos",
+    "kind": "telegram",
+    "text": "Ya veremos, en principio.",
+    "verdict": "evasive",
+    "tactics": [
+      "hedge"
+    ],
+    "rationale": "Ya veremos and en principio both keep an exit.",
+    "split": "train"
+  },
+  {
+    "id": "d-de-freitag",
+    "kind": "slack",
+    "text": "Ich schicke den Export am Freitag. Die Zahl ist 12.",
+    "verdict": "direct",
+    "tactics": [],
+    "rationale": "The speaker, Friday, and the number 12 are all named.",
+    "split": "train"
+  },
+  {
+    "id": "d-fr-vendredi",
+    "kind": "email",
+    "text": "J'envoie le fichier vendredi. Le délai est 12ms.",
+    "verdict": "direct",
+    "tactics": [],
+    "rationale": "The sender, Friday, and 12ms are explicit.",
+    "split": "train"
+  },
+  {
+    "id": "d-es-viernes",
+    "kind": "slack",
+    "text": "Yo voy a enviar el archivo el viernes. Son 12.",
+    "verdict": "direct",
+    "tactics": [],
+    "rationale": "The speaker, Friday, and the number 12 are explicit.",
+    "split": "train"
   }
 ]

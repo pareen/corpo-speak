@@ -31,6 +31,38 @@ const HEDGE_PATTERNS: Array<{ re: RegExp; why: string }> = [
   { re: /\bvarious\b|\ba number of\b|\bsome challenges\b/i, why: "A pile of things with none of them named." },
 ];
 
+/** A few fixed hedges. The model path covers every other language. */
+const FOREIGN_HEDGES: Array<{ re: RegExp; why: string }> = [
+  ["zeitnah", "Zeitnah is not a date."],
+  ["gegebenenfalls", "Gegebenenfalls names no condition."],
+  ["wir melden uns", "A promise to write later, with no fact."],
+  ["soweit möglich", "Soweit möglich is an unnamed exception."],
+  ["wir prüfen", "Prüfen is not a result."],
+  ["mal schauen", "Mal schauen refuses a decision."],
+  ["éventuellement", "Éventuellement is not a commitment."],
+  ["le cas échéant", "Le cas échéant names no case."],
+  ["dans les meilleurs délais", "That is not a date."],
+  ["prochainement", "Prochainement is not a date."],
+  ["on verra", "On verra refuses a decision."],
+  ["en cours d'analyse", "Analysis is not a result."],
+  ["si possible", "Si possible is an unnamed exception."],
+  ["a lo mejor", "A lo mejor is not a probability."],
+  ["en su momento", "En su momento is not a date."],
+  ["próximamente", "Próximamente is not a date."],
+  ["ya veremos", "Ya veremos refuses a decision."],
+  ["lo estamos viendo", "Looking is not a result."],
+  ["en principio", "En principio keeps an exit."],
+  ["a la brevedad", "A la brevedad is not a date."],
+  ["estamos explorando opciones", "The options are not listed."],
+].map(([text, why]) => foreignPhrase(text, why));
+
+function foreignPhrase(text: string, why: string): { re: RegExp; why: string } {
+  const body = text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return { re: new RegExp(`(?:^|[^\\p{L}\\p{N}])${body}(?![\\p{L}\\p{N}])`, "iu"), why };
+}
+
+HEDGE_PATTERNS.push(...FOREIGN_HEDGES);
+
 const PASSIVE: Array<{ re: RegExp; why: string; tactic: Tactic }> = [
   { re: /\bit was (decided|felt|determined|agreed)\b/i, why: "Someone decided. The sentence hides who.", tactic: "no_owner" },
   { re: /\b(mistakes|errors) were made\b/i, why: "The actor is missing. Name who did it.", tactic: "no_owner" },
@@ -46,11 +78,11 @@ const PADDING = /\b(just wanted to|hope this (email )?finds you|thanks for your 
 
 const BAD_NEWS = /\b(failed|missed|late|wrong|broken|lost|cut|fired|slipped|bug|outage|no)\b/i;
 
-const DATE = /\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|march|april|may|june|july|august|september|october|november|december|today|tomorrow|eod|next week|this week|end of (the )?week|q[1-4]|\d{1,2}\/\d{1,2}|\d{1,2}:\d{2}(\s*(am|pm))?|\d{1,2}\s*(am|pm))\b/i;
+const DATE = /\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|march|april|may|june|july|august|september|october|november|december|today|tomorrow|eod|next week|this week|end of (the )?week|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|heute|morgen|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|aujourd'hui|demain|lunes|martes|miércoles|miercoles|jueves|viernes|sábado|sabado|domingo|hoy|mañana|manana|q[1-4]|\d{1,2}\/\d{1,2}|\d{1,2}:\d{2}(\s*(am|pm))?|\d{1,2}\s*(am|pm))\b/iu;
 
 const NUMBER = /\$\s?\d|\b\d+(\.\d+)?\s?(%|ms|s|k|m|x)?\b/i;
 
-const OWNER_I = /\b(i'll|i will|i own|i'm owning|i am owning|i am on it|i'm on it|i missed|i cut|i approved|i shipped|i haven't|i have not|i don't have|i do not have)\b/i;
+const OWNER_I = /\b(i'll|i will|i own|i'm owning|i am owning|i am on it|i'm on it|i missed|i cut|i approved|i shipped|i haven't|i have not|i don't have|i do not have|ich|j'envoie|je vais|yo voy|yo envío|yo envio)\b/iu;
 
 export function wordCount(text: string): number {
   const trimmed = text.trim();

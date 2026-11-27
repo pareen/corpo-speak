@@ -45,6 +45,19 @@ describe("structural heuristic", () => {
     expect(analysis.findings.some((finding) => finding.tactic === "deflection")).toBe(true);
   });
 
+  it("flags a few German, French, and Spanish hedges", async () => {
+    const samples = [
+      "Wir prüfen die Optionen und melden uns zeitnah.",
+      "Nous explorons les options et reviendrons vers vous le cas échéant.",
+      "Estamos explorando opciones y compartiremos más a la brevedad.",
+    ];
+    for (const text of samples) {
+      const analysis = await analyzeText(text, { useLlm: false });
+      expect(analysis.flagged).toBe(true);
+      expect(analysis.findings.some((finding) => finding.tactic === "hedge")).toBe(true);
+    }
+  });
+
   it("rewrites hedges as a sentence, not a splice", async () => {
     const exploring = await analyzeText("We're exploring options and will share more when appropriate.", { useLlm: false });
     expect(exploring.rewrite).toBe("[owner] will decide by [date]. The number is [number].");
