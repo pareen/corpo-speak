@@ -212,6 +212,39 @@ MCP is published on port 8787. The bots exit on startup if their tokens are blan
 
 Messages land in SQLite at `CORPO_DB_PATH` (default `./data/corpo.sqlite`), with WAL and a busy timeout so the bots and MCP can share the file. Each row has platform, channel, author id, display name, time, text, score, phrases, and translation. `src/storage/db.ts` is the only place that talks to SQL. Swap it if you outgrow one file.
 
+## Vercel
+
+The static report and the stateless HTTP API deploy as Vercel functions. The demo leaderboard is scored in memory from the seed corpus. SQLite is not used there, so messages received by the webhooks are not kept.
+
+| URL | What it does |
+| --- | --- |
+| `/` | The sample HTML report |
+| `POST /api/check` | JSON `{ "text": "..." }`. Also `GET /api/check?text=` |
+| `GET /api/report` | Demo leaderboard as JSON. `?format=md` returns Markdown |
+| `POST /api/mcp` and `POST /mcp` | Stateless MCP Streamable HTTP (JSON-RPC) |
+| `POST /api/slack/events` | Slack Events API |
+| `POST /api/slack/command` | Slash command `/corpo` |
+| `POST /api/telegram` | Telegram webhook |
+
+Set these on the Vercel project, not in a file on the deployment machine:
+
+- `SLACK_SIGNING_SECRET` so Slack requests are verified
+- `SLACK_BOT_TOKEN` if reactions should be added
+- `SLACK_REACTION_CHANNELS` — comma-separated channel IDs, or `*`. Empty means never react
+- `TELEGRAM_BOT_TOKEN`
+- `TELEGRAM_WEBHOOK_SECRET` — required; the route rejects updates without it
+- `TELEGRAM_REACTION_CHATS` — chat IDs, or `*`
+
+After the deployment URL exists, point Slack's Event Subscriptions request URL at `https://<host>/api/slack/events` and the `/corpo` command request URL at `https://<host>/api/slack/command`. Turn Socket Mode off for that app. Then:
+
+```bash
+curl "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/setWebhook" \
+  -d "url=https://<host>/api/telegram" \
+  -d "secret_token=$TELEGRAM_WEBHOOK_SECRET"
+```
+
+`corpo slack` (Socket Mode) and `corpo telegram` (long polling) still need a process that stays up: your machine, Docker, or another host. So does a leaderboard that includes messages people actually sent. The weekly Slack digest is part of that process too.
+
 ## Tests
 
 ```bash

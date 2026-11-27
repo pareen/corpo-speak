@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { isCategory, type Category } from "../types.js";
 import { CorpoError } from "../util.js";
@@ -54,16 +55,26 @@ export function clearLexiconCache(): void {
 export function loadLexicon(filePath = resolveLexiconPath()): Lexicon {
   const cached = cache.get(filePath);
   if (cached) return cached;
-  let parsed: unknown;
   try {
-    parsed = JSON.parse(readFileSync(filePath, "utf8"));
+    const parsed = JSON.parse(readFileSync(filePath, "utf8"));
+    const lexicon = compileLexicon(parsed, filePath);
+    cache.set(filePath, lexicon);
+    return lexicon;
   } catch (error) {
+    const fromCwd = path.join(process.cwd(), "config", "lexicon.json");
+    if (fromCwd !== filePath) {
+      try {
+        const parsed = JSON.parse(readFileSync(fromCwd, "utf8"));
+        const lexicon = compileLexicon(parsed, fromCwd);
+        cache.set(filePath, lexicon);
+        return lexicon;
+      } catch {
+        // The deployment bundle may not sit next to the source tree. Try cwd next, then fail.
+      }
+    }
     const message = error instanceof Error ? error.message : String(error);
     throw new CorpoError(`Could not read lexicon at ${filePath}: ${message}`);
   }
-  const lexicon = compileLexicon(parsed, filePath);
-  cache.set(filePath, lexicon);
-  return lexicon;
 }
 
 export function compileLexicon(raw: unknown, source = "lexicon"): Lexicon {

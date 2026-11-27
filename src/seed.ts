@@ -1,8 +1,8 @@
 import { analyzeText } from "./core/detect.js";
 import type { Store } from "./storage/db.js";
-import type { Platform } from "./types.js";
+import type { Item, Platform } from "./types.js";
 
-interface SeedMessage {
+export interface SeedMessage {
   platform: Platform;
   channelId: string;
   channelName: string;
@@ -16,7 +16,7 @@ function at(month: number, day: number, hour = 15, minute = 0): number {
   return Date.UTC(2026, month - 1, day, hour, minute);
 }
 
-const SEED: SeedMessage[] = [
+export const SEED: SeedMessage[] = [
   {
     platform: "slack",
     channelId: "C_LEADERSHIP",
@@ -468,3 +468,33 @@ export async function seedDatabase(store: Store, options: { reset?: boolean } = 
 }
 
 export const SEED_SIZE = SEED.length;
+
+let scoredSeed: Item[] | null = null;
+
+/** Scores the demo corpus in memory. Nothing is written, so it works on a stateless host. */
+export async function seedItems(): Promise<Item[]> {
+  if (scoredSeed) return scoredSeed;
+  const items: Item[] = [];
+  for (const [index, message] of SEED.entries()) {
+    const analysis = await analyzeText(message.text, { useLlm: false });
+    items.push({
+      id: index + 1,
+      platform: message.platform,
+      channelId: message.channelId,
+      channelName: message.channelName,
+      authorId: message.authorId,
+      authorName: message.authorName,
+      timestamp: message.timestamp,
+      text: message.text,
+      score: analysis.score,
+      flagged: analysis.flagged,
+      threshold: analysis.threshold,
+      phrases: analysis.phrases,
+      translation: analysis.translation,
+      tier: "rules",
+      sourceRef: `seed:${String(index + 1).padStart(3, "0")}`,
+    });
+  }
+  scoredSeed = items;
+  return items;
+}
