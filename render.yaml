@@ -3,7 +3,7 @@ services:
     name: corpo-speak-slack
     runtime: docker
     dockerfilePath: ./Dockerfile
-    dockerCommand: node dist/cli.js slack
+    dockerCommand: slack
     envVars:
       - key: SLACK_BOT_TOKEN
         sync: false

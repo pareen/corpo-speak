@@ -39,8 +39,8 @@ After they fork, change repository-url to their fork. Framework: Other. Leave th
 
 Path B. Railway or Render (always on, Socket Mode).
 1. They do not need a public URL. The bot connects out to Slack.
-2. Railway: https://railway.com/new — New project, Deploy from their GitHub fork, Dockerfile. Set the start command to: node dist/cli.js slack
-   Render: https://render.com/deploy?repo=https://github.com/pareen/corpo-speak and point the repo at their fork. render.yaml starts the Slack worker. Add a second worker with start command node dist/cli.js telegram only if they chose Telegram.
+2. Railway: https://railway.com/new — New project, Deploy from their GitHub fork, Dockerfile. railway.json sets the start command to node dist/cli.js slack. Railway replaces the image entrypoint, so that full command is required.
+   Render: https://render.com/deploy?repo=https://github.com/pareen/corpo-speak and point the repo at their fork. render.yaml sets dockerCommand to slack. Render replaces only the image CMD, and the entrypoint is already node dist/cli.js, so the value is just slack. A second worker, if they chose Telegram, uses telegram, not a second copy of the node command.
 3. Slack manifest is slack/manifest.socket.yml. No YOUR-HOST to replace. They paste it at https://api.slack.com/apps, create the app, install it, and put the bot token (xoxb-) and the app-level token (xapp-, connections:write) in the host's env. Not in this chat.
 4. SQLite needs a disk, or they set CORPO_DATABASE_URL to Neon (https://neon.tech) if they want a card. Without storage the bot still scores and reacts, and /corpo card explains what to add.
 
@@ -74,7 +74,7 @@ Deploy first. You need the URL before you create the Slack app.
 The bot stays running and opens the Slack connection itself. You do not publish a URL.
 
 1. Fork the repo.
-2. Railway: new project from your fork, Dockerfile, start command `node dist/cli.js slack`. Render: use the button above, then point it at your fork. `render.yaml` starts the Slack worker.
+2. Railway: new project from your fork, Dockerfile. `railway.json` sets the start command to `node dist/cli.js slack`, because Railway replaces the image entrypoint. Render: use the button above, then point it at your fork. `render.yaml` sets the command to `slack` only, because Render keeps the entrypoint `node dist/cli.js` and replaces the default arguments.
 3. Paste `slack/manifest.socket.yml` at https://api.slack.com/apps. You also need an app-level token (`xapp-`, scope `connections:write`) in `SLACK_APP_TOKEN`.
 4. For a culture card, add a disk for SQLite or set `CORPO_DATABASE_URL` to a Neon Postgres URL.
 

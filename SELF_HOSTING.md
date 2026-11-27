@@ -111,6 +111,16 @@ npx vercel
 npx vercel --prod
 ```
 
+### Railway and Render
+
+The image entrypoint is `node dist/cli.js`. The two hosts apply a start command differently.
+
+Railway's `startCommand` replaces that entrypoint. `railway.json` sets the full command `node dist/cli.js slack`.
+
+Render's `dockerCommand` replaces only the image `CMD`, then Docker still runs the entrypoint. `render.yaml` sets `dockerCommand: slack`, which becomes `node dist/cli.js slack`. Setting the full command there would run `node dist/cli.js node dist/cli.js slack`.
+
+Docker Compose does the same as Render: `command: ["slack"]`.
+
 ### Docker on a machine you control
 
 `docker-compose.yml` runs the Slack Socket Mode bot, the Telegram long-polling bot, and the MCP HTTP server. They share a SQLite file at `/data/corpo.sqlite`.
