@@ -20,7 +20,7 @@ describe("serverless http", () => {
     expect(verifySlackSignature(raw, "1", signature, secret)).toBe(false);
   });
 
-  it("answers the Slack URL challenge and does not react without an allow-list", async () => {
+  it("answers the Slack URL challenge and reacts only inside the allow-list", async () => {
     const challenge = await handleSlackEvent({ type: "url_verification", challenge: "abc" }, {});
     expect(challenge.json).toEqual({ challenge: "abc" });
     const scored = await handleSlackEvent(
@@ -31,7 +31,9 @@ describe("serverless http", () => {
       {},
     );
     expect(scored.json).toMatchObject({ flagged: true, reacted: false });
+    expect(slackReactionsAllowed("C1", {})).toBe(true);
     expect(slackReactionsAllowed("C1", { SLACK_REACTION_CHANNELS: "C9" })).toBe(false);
+    expect(slackReactionsAllowed("C1", { SLACK_REACTION_CHANNELS: "none" })).toBe(false);
     expect(slackReactionsAllowed("C1", { SLACK_REACTION_CHANNELS: "*" })).toBe(true);
   });
 

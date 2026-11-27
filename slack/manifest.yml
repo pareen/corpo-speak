@@ -1,45 +1,46 @@
+# Vercel and any HTTPS host. Replace YOUR-HOST with the deployment origin, no trailing slash.
+# Socket Mode lives in slack/manifest.socket.yml.
 display_information:
   name: Corpo Speak Detector
-  description: Scores corporate jargon, tracks who uses it, and can react when a channel opts in.
+  description: Scores evasive workplace writing and can react in channels the bot has joined.
   background_color: "#1a1714"
 features:
   bot_user:
     display_name: Corpo Speak
-    always_online: true
+    always_online: false
   slash_commands:
     - command: /corpo
-      description: Check text, show a report, or opt in or out
-      usage_hint: "check <text> | card [period] | report [channel] [period] | enable | disable | threshold <n>"
+      url: https://YOUR-HOST/api/slack/command
+      description: Check text, show a report, or turn channel reactions on or off
+      usage_hint: "check <text> | card [period] | publish [period] | report [channel] [period] | enable | disable | threshold <n>"
       should_escape: false
 oauth_config:
   scopes:
     bot:
-      # Read messages in conversations the bot has been added to.
       - channels:history
       - groups:history
       - im:history
       - mpim:history
-      # Resolve display names and channel names for reports.
       - users:read
       - channels:read
       - groups:read
       - mpim:read
       - im:read
-      # Post the optional weekly digest. Slash-command replies do not need this.
       - chat:write
-      # Emoji reaction on flagged messages. Still opt-in per channel.
       - reactions:write
-      # Upload the culture card image.
       - files:write
-      # /corpo
       - commands
 settings:
   event_subscriptions:
+    request_url: https://YOUR-HOST/api/slack/events
     bot_events:
       - message.channels
       - message.groups
       - message.im
       - message.mpim
+  interactivity:
+    is_enabled: true
+    request_url: https://YOUR-HOST/api/slack/command
   org_deploy_enabled: false
-  socket_mode_enabled: true
+  socket_mode_enabled: false
   token_rotation_enabled: false

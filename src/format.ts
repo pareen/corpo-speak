@@ -10,14 +10,15 @@ export function helpText(platform: "slack" | "telegram" | "cli" = "cli"): string
     "check <text>          score a message for evasion",
     "card [period]         culture card from aggregates. Periods: 7d, 30d, 90d, ever.",
     "report [channel] [period]   leaderboard. Periods: 7d, 30d, 90d, ever.",
-    "enable / disable      reactions for this channel",
+    "enable / disable      admin: reactions for this channel",
+    "publish [period]      post the culture card aggregate to the board",
     "threshold <0-100>     channel flag line",
   ];
   if (platform === "telegram") {
     lines.push("optout / optin        stop or resume scoring you. Opt-out deletes your stored messages.");
   }
   if (platform === "slack") {
-    lines.push("There is no personal opt-out on Slack. Reactions are on or off for the whole channel.");
+    lines.push("Reactions are on in every channel the bot is in, unless an admin turns them off.");
   }
   return lines.join("\n");
 }
@@ -45,7 +46,7 @@ export function formatAnalysis(analysis: Analysis, color = false): string {
       lines.push(`  - ${tacticLabel(finding.tactic)}  "${finding.text}"  ${finding.why}`);
     }
   }
-  if (analysis.tier === "heuristic") lines.push("", "Engine: structural heuristic (no LLM key, or the pre-filter skipped the model).");
+  if (analysis.tier === "heuristic") lines.push("", "Engine: structural heuristic (no model configured, the call timed out, or the pre-filter skipped it).");
   return lines.join("\n");
 }
 

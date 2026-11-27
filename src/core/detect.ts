@@ -9,6 +9,7 @@ export interface AnalyzeOptions {
   context?: string;
   fetchImpl?: typeof fetch;
   prefilter?: boolean;
+  env?: NodeJS.ProcessEnv;
 }
 
 /**
@@ -18,7 +19,7 @@ export interface AnalyzeOptions {
  * and whether a reply answers the question in context.
  */
 export async function analyzeText(text: string, options: AnalyzeOptions = {}): Promise<Analysis> {
-  const config = loadConfig();
+  const config = loadConfig(options.env);
   const threshold = options.threshold ?? config.threshold;
   const cached = cachedAnalysis(text, options.context);
   if (cached) return { ...cached, threshold, flagged: cached.score >= threshold };
@@ -28,9 +29,10 @@ export async function analyzeText(text: string, options: AnalyzeOptions = {}): P
   const skipForLength = words < 8 && !options.context;
   const clearlyDirect = heuristic.score < 25 && heuristic.dimensions.specificity >= 50 && heuristic.dimensions.ownership >= 70;
   const prefilter = options.prefilter ?? config.llmPrefilter;
-  const wantLlm = options.useLlm !== false && Boolean(config.llmApiKey) && !skipForLength && !(prefilter && clearlyDirect);
+  const canCallModel = Boolean(config.llmApiKey) || config.llmExplicitBase;
+  const wantLlm = options.useLlm !== false && canCallModel && !skipForLength && !(prefilter && clearlyDirect);
 
-  if (!wantLlm || !config.llmApiKey) {
+  if (!wantLlm) {
     rememberAnalysis(text, options.context, heuristic);
     return heuristic;
   }
@@ -39,7 +41,7 @@ export async function analyzeText(text: string, options: AnalyzeOptions = {}): P
     text,
     context: options.context,
     heuristic,
-    apiKey: config.llmApiKey,
+    apiKey: config.llmApiKey ?? "",
     baseUrl: config.llmBaseUrl,
     model: config.llmModel,
     fetchImpl: options.fetchImpl,

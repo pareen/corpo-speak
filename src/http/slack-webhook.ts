@@ -1,14 +1,19 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
-import { parseBotCommand } from "../commands.js";
-import { analyzeText } from "../core/detect.js";
-import { formatAnalysis, formatChatReport } from "../format.js";
-import { seedReport } from "./report-data.js";
+import { runBotCommand } from "../bot-actions.js";
+import { databaseRequired } from "../copy.js";
+import { evaluateMessage } from "../pipeline.js";
+import { slackReactionsAllowed, telegramReactionsAllowed } from "../reactions.js";
+import { slackUserIsAdmin } from "../slack/admin.js";
+import { openWebhookStore } from "../storage/open.js";
+import { NullStore } from "../storage/null-store.js";
 
-const TELEGRAM_REACTIONS = new Set(["👀", "🤔", "🤨", "🔥", "💯", "🤯", "👎"]);
+const TELEGRAM_REACTIONS = new Set(["👀", "🤔", "🤨", "🔥", "💯", "🤯", "👎", "🤝"]);
 
 function telegramEmoji(value: string): string {
   return TELEGRAM_REACTIONS.has(value) ? value : "👀";
 }
+
+export { slackReactionsAllowed, telegramReactionsAllowed };
 
 export function verifySlackSignature(rawBody: string, timestamp: string | null, signature: string | null, secret: string): boolean {
   if (!timestamp || !signature) return false;
@@ -18,20 +23,6 @@ export function verifySlackSignature(rawBody: string, timestamp: string | null, 
   const left = Buffer.from(digest);
   const right = Buffer.from(signature);
   return left.length === right.length && timingSafeEqual(left, right);
-}
-
-export function reactionChannels(env: NodeJS.ProcessEnv = process.env): Set<string> | "all" | "none" {
-  const raw = env.SLACK_REACTION_CHANNELS?.trim();
-  if (!raw) return "none";
-  if (raw === "*") return "all";
-  return new Set(raw.split(",").map((item) => item.trim()).filter(Boolean));
-}
-
-export function slackReactionsAllowed(channelId: string, env: NodeJS.ProcessEnv = process.env): boolean {
-  const channels = reactionChannels(env);
-  if (channels === "none") return false;
-  if (channels === "all") return true;
-  return channels.has(channelId);
 }
 
 export async function handleSlackEvent(body: unknown, env: NodeJS.ProcessEnv = process.env): Promise<{ status: number; json: unknown }> {
@@ -50,54 +41,85 @@ export async function handleSlackEvent(body: unknown, env: NodeJS.ProcessEnv = p
   if (event.subtype || event.bot_id || !event.text?.trim() || !event.user || !event.channel || !event.ts) {
     return { status: 200, json: { ok: true, ignored: true } };
   }
-  const analysis = await analyzeText(event.text, { useLlm: false });
+  const store = await openWebhookStore(env);
+  const decision = await evaluateMessage(
+    {
+      platform: "slack",
+      channelId: event.channel,
+      channelName: event.channel,
+      authorId: event.user,
+      authorName: event.user,
+      text: event.text,
+      timestamp: slackTime(event.ts),
+      sourceRef: `${event.channel}:${event.ts}`,
+    },
+    store,
+    { env },
+  );
   let reacted = false;
-  if (analysis.flagged && slackReactionsAllowed(event.channel, env) && env.SLACK_BOT_TOKEN) {
+  if (decision.react && env.SLACK_BOT_TOKEN) {
     reacted = await addSlackReaction(env.SLACK_BOT_TOKEN, event.channel, event.ts, (env.SLACK_REACTION ?? "dart").replace(/:/g, ""));
   }
-  return { status: 200, json: { ok: true, score: analysis.score, flagged: analysis.flagged, reacted } };
+  return { status: 200, json: { ok: true, score: decision.analysis.score, flagged: decision.analysis.flagged, reacted, recorded: decision.recorded } };
 }
 
 export async function handleSlackCommand(params: URLSearchParams, env: NodeJS.ProcessEnv = process.env): Promise<string> {
+  const payload = params.get("payload");
+  if (payload) return handleSlackAction(payload, env);
   const text = params.get("text") ?? "";
   const channelId = params.get("channel_id") ?? "";
   const channelName = params.get("channel_name") ? `#${params.get("channel_name")}` : channelId;
-  const command = parseBotCommand(text);
-  if (command.kind === "help") {
-    return [
-      "Corpo Speak on Vercel",
-      "check <text>     score a sentence",
-      "report [period]  demo leaderboard (live messages are not stored here)",
-      "Reactions fire only for channel IDs listed in SLACK_REACTION_CHANNELS.",
-      "Opt-in that survives a restart needs the long-running `corpo slack` process.",
-    ].join("\n");
-  }
-  if (command.kind === "check") {
-    if (!command.text.trim()) return "Usage: /corpo check <text>";
-    const analysis = await analyzeText(command.text, { useLlm: false });
-    return formatAnalysis(analysis);
-  }
-  if (command.kind === "report") {
-    const { report } = await seedReport({
+  const userId = params.get("user_id") ?? "";
+  const userName = params.get("user_name") ?? userId;
+  const store = await openWebhookStore(env);
+  const head = text.trim().split(/\s+/)[0]?.toLowerCase() ?? "";
+  const needsAdmin = head === "enable" || head === "disable" || head === "on" || head === "off" || head === "threshold";
+  const isAdmin = needsAdmin && env.SLACK_BOT_TOKEN && userId ? await slackUserIsAdmin(env.SLACK_BOT_TOKEN, userId) : !needsAdmin;
+  const reply = await runBotCommand(
+    {
       platform: "slack",
-      channel: command.allChannels ? undefined : command.channel,
-      from: command.range.from,
-      to: command.range.to,
-    });
-    report.filterLabel = `demo corpus · ${command.range.label}`;
-    return `${formatChatReport(report)}\n\nLive channel traffic is not stored on this deployment.`;
+      channelId,
+      channelName,
+      userId,
+      userName,
+      isDirect: channelId.startsWith("D"),
+      isAdmin,
+      text,
+    },
+    store,
+  );
+  if (reply.images?.length && env.SLACK_BOT_TOKEN && channelId) {
+    await uploadSlackFiles(env.SLACK_BOT_TOKEN, channelId, reply.images).catch(() => undefined);
   }
-  if (command.kind === "enable" || command.kind === "disable" || command.kind === "threshold") {
-    const allowed = slackReactionsAllowed(channelId, env);
-    return `This deployment has no database, so /corpo ${command.kind} is not saved. Channel ${channelName} is ${allowed ? "listed" : "not listed"} in SLACK_REACTION_CHANNELS. Set that variable (channel IDs, or *) and redeploy. The Socket Mode bot on a long-running host stores the opt-in instead.`;
+  if (store instanceof NullStore && (head === "card" || head === "report" || head === "publish")) return reply.text || databaseRequired();
+  return reply.text;
+}
+
+async function handleSlackAction(raw: string, env: NodeJS.ProcessEnv): Promise<string> {
+  let body: { type?: string; actions?: Array<{ value?: string }>; user?: { id?: string } };
+  try {
+    body = JSON.parse(raw) as typeof body;
+  } catch {
+    return "That button payload was not JSON.";
   }
-  if (command.kind === "optout" || command.kind === "optin") {
-    return "Slack has no personal opt-out. Reactions are on or off for the channel via /corpo enable, or via SLACK_REACTION_CHANNELS on this deployment.";
-  }
-  if (command.kind === "card") {
-    return "A culture card needs the messages stored on your own bot. This demo stores nothing. Run /corpo card on the self-hosted bot, then click Publish to board.";
-  }
-  return "Usage: /corpo check <text>, /corpo report, or /corpo card";
+  if (body.type !== "block_actions") return "Ignored.";
+  const token = body.actions?.[0]?.value ?? "30d";
+  const store = await openWebhookStore(env);
+  const userId = body.user?.id ?? "";
+  const reply = await runBotCommand(
+    {
+      platform: "slack",
+      channelId: "action",
+      channelName: "action",
+      userId,
+      userName: userId,
+      isDirect: false,
+      isAdmin: true,
+      text: `publish ${token}`,
+    },
+    store,
+  );
+  return reply.text;
 }
 
 async function addSlackReaction(token: string, channel: string, timestamp: string, name: string): Promise<boolean> {
@@ -110,32 +132,79 @@ async function addSlackReaction(token: string, channel: string, timestamp: strin
   return Boolean(payload.ok) || payload.error === "already_reacted";
 }
 
-export function telegramChats(env: NodeJS.ProcessEnv = process.env): Set<string> | "all" | "none" {
-  const raw = env.TELEGRAM_REACTION_CHATS?.trim();
-  if (!raw) return "none";
-  if (raw === "*") return "all";
-  return new Set(raw.split(",").map((item) => item.trim()).filter(Boolean));
-}
-
-export function telegramReactionsAllowed(chatId: string, env: NodeJS.ProcessEnv = process.env): boolean {
-  const chats = telegramChats(env);
-  if (chats === "none") return false;
-  if (chats === "all") return true;
-  return chats.has(chatId);
+async function uploadSlackFiles(token: string, channel: string, images: Array<{ filename: string; png: Buffer }>): Promise<void> {
+  const files: Array<{ id: string; title: string }> = [];
+  for (const image of images) {
+    const meta = new URLSearchParams({ filename: image.filename, length: String(image.png.length) });
+    const ticket = await fetch("https://slack.com/api/files.getUploadURLExternal", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/x-www-form-urlencoded" },
+      body: meta,
+    });
+    const opened = (await ticket.json()) as { ok?: boolean; upload_url?: string; file_id?: string };
+    if (!opened.ok || !opened.upload_url || !opened.file_id) continue;
+    await fetch(opened.upload_url, { method: "POST", body: new Uint8Array(image.png) });
+    files.push({ id: opened.file_id, title: image.filename });
+  }
+  if (files.length === 0) return;
+  await fetch("https://slack.com/api/files.completeUploadExternal", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ files, channel_id: channel, initial_comment: "Culture card. Aggregate only." }),
+  });
 }
 
 export async function handleTelegramUpdate(update: unknown, env: NodeJS.ProcessEnv = process.env): Promise<{ status: number; text: string }> {
-  const message = (update as { message?: TelegramMessage }).message;
-  if (!message?.text || message.from?.is_bot) return { status: 200, text: "" };
+  const message = (update as { message?: TelegramMessage; callback_query?: { data?: string; message?: TelegramMessage; from?: { id?: number } } }).message
+    ?? (update as { callback_query?: { message?: TelegramMessage; data?: string; from?: { id?: number } } }).callback_query?.message;
+  const callback = (update as { callback_query?: { data?: string; from?: { id?: number } } }).callback_query;
+  if (!message) return { status: 200, text: "" };
+  if (!callback && (!message.text || message.from?.is_bot)) return { status: 200, text: "" };
   const chatId = String(message.chat.id);
-  const text = message.text.trim();
-  if (text.startsWith("/")) {
-    const reply = await telegramCommand(text, chatId, env);
-    if (env.TELEGRAM_BOT_TOKEN && reply) await sendTelegram(env.TELEGRAM_BOT_TOKEN, chatId, reply);
-    return { status: 200, text: reply };
+  const text = callback?.data?.startsWith("cardpub:") ? `publish ${callback.data.slice("cardpub:".length)}` : (message.text ?? "").trim();
+  if (!text) return { status: 200, text: "" };
+  if (text.startsWith("/") || callback) {
+    const commandText = text.replace(/^\/(\w+)(?:@\w+)?/, "$1");
+    const store = await openWebhookStore(env);
+    const userId = String(callback?.from?.id ?? message.from?.id ?? "");
+    const head = commandText.split(/\s+/)[0]?.toLowerCase() ?? "";
+    const needsAdmin = head === "enable" || head === "disable" || head === "threshold";
+    const isAdmin = needsAdmin ? await telegramIsAdmin(env.TELEGRAM_BOT_TOKEN, chatId, userId) : true;
+    const reply = await runBotCommand(
+      {
+        platform: "telegram",
+        channelId: chatId,
+        channelName: message.chat.title ?? chatId,
+        userId,
+        userName: message.from?.first_name ?? userId,
+        isDirect: message.chat.type === "private",
+        isAdmin,
+        text: commandText,
+      },
+      store,
+    );
+    if (env.TELEGRAM_BOT_TOKEN) {
+      if (reply.images?.[0]) await sendTelegramPhoto(env.TELEGRAM_BOT_TOKEN, chatId, reply.images[0].png, reply.text);
+      else if (reply.text) await sendTelegram(env.TELEGRAM_BOT_TOKEN, chatId, reply.text);
+    }
+    return { status: 200, text: reply.text };
   }
-  const analysis = await analyzeText(text, { useLlm: false });
-  if (analysis.flagged && telegramReactionsAllowed(chatId, env) && env.TELEGRAM_BOT_TOKEN) {
+  const store = await openWebhookStore(env);
+  const decision = await evaluateMessage(
+    {
+      platform: "telegram",
+      channelId: chatId,
+      channelName: message.chat.title ?? chatId,
+      authorId: String(message.from?.id ?? ""),
+      authorName: message.from?.first_name ?? "member",
+      text,
+      timestamp: (message.date ?? Math.floor(Date.now() / 1000)) * 1000,
+      sourceRef: `${chatId}:${message.message_id}`,
+    },
+    store,
+    { env },
+  );
+  if (decision.react && env.TELEGRAM_BOT_TOKEN) {
     const emoji = telegramEmoji(env.TELEGRAM_REACTION ?? "👀");
     await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/setMessageReaction`, {
       method: "POST",
@@ -152,33 +221,22 @@ export async function handleTelegramUpdate(update: unknown, env: NodeJS.ProcessE
 
 interface TelegramMessage {
   message_id: number;
+  date?: number;
   text?: string;
-  from?: { is_bot?: boolean; first_name?: string };
+  from?: { id?: number; is_bot?: boolean; first_name?: string };
   chat: { id: number; title?: string; type?: string };
 }
 
-async function telegramCommand(text: string, chatId: string, env: NodeJS.ProcessEnv): Promise<string> {
-  const command = parseBotCommand(text.replace(/^\/(\w+)(?:@\w+)?/, "$1"));
-  if (command.kind === "check") {
-    if (!command.text.trim()) return "Usage: /check <text>";
-    return formatAnalysis(await analyzeText(command.text, { useLlm: false }));
+async function telegramIsAdmin(token: string | undefined, chatId: string, userId: string): Promise<boolean> {
+  if (!token || !userId) return false;
+  try {
+    const response = await fetch(`https://api.telegram.org/bot${token}/getChatMember?chat_id=${encodeURIComponent(chatId)}&user_id=${encodeURIComponent(userId)}`);
+    const payload = (await response.json()) as { result?: { status?: string } };
+    const status = payload.result?.status;
+    return status === "administrator" || status === "creator";
+  } catch {
+    return false;
   }
-  if (command.kind === "report") {
-    const { report } = await seedReport({ platform: "telegram", from: command.range.from, to: command.range.to });
-    report.filterLabel = `demo corpus · ${command.range.label}`;
-    return `${formatChatReport(report)}\n\nLive group traffic is not stored on this deployment.`;
-  }
-  if (command.kind === "enable" || command.kind === "disable") {
-    const on = telegramReactionsAllowed(chatId, env);
-    return `Reactions for this chat are ${on ? "on" : "off"} via TELEGRAM_REACTION_CHATS. This deployment does not save /enable. List the chat id there, or run \`corpo telegram\` on a long-running host.`;
-  }
-  if (command.kind === "optout" || command.kind === "optin") {
-    return "Opt-out is stored by the long-running Telegram bot. This webhook only scores commands and reacts in chats listed in TELEGRAM_REACTION_CHATS.";
-  }
-  if (command.kind === "card") {
-    return "A culture card needs the messages stored on your own bot. This webhook stores nothing. Run /card there, then tap Publish to board.";
-  }
-  return "Commands: /check <text>, /report, /card. Reactions need TELEGRAM_REACTION_CHATS.";
 }
 
 async function sendTelegram(token: string, chatId: string, text: string): Promise<void> {
@@ -187,4 +245,17 @@ async function sendTelegram(token: string, chatId: string, text: string): Promis
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ chat_id: chatId, text: text.slice(0, 4000) }),
   });
+}
+
+async function sendTelegramPhoto(token: string, chatId: string, png: Buffer, caption: string): Promise<void> {
+  const form = new FormData();
+  form.set("chat_id", chatId);
+  form.set("caption", caption.slice(0, 1000));
+  form.set("photo", new Blob([new Uint8Array(png)]), "culture-card.png");
+  await fetch(`https://api.telegram.org/bot${token}/sendPhoto`, { method: "POST", body: form });
+}
+
+function slackTime(ts: string): number {
+  const seconds = Number(ts);
+  return Number.isFinite(seconds) ? Math.round(seconds * 1000) : Date.now();
 }

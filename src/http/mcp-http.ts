@@ -1,6 +1,10 @@
 import { analyzeText } from "../core/detect.js";
 import { parseGoogleDocId } from "../docs/google.js";
 import { formatScan, scanTarget } from "../docs/scan.js";
+import { databaseRequired } from "../copy.js";
+import { cultureCardTool } from "../mcp/tools.js";
+import { openWebhookStore } from "../storage/open.js";
+import { NullStore } from "../storage/null-store.js";
 import { seedReport } from "./report-data.js";
 
 const PROTOCOL = "2025-03-26";
@@ -56,6 +60,17 @@ const TOOLS = [
     description: "Score a Google Docs URL. Local files are not available on this host; use the CLI for those.",
     inputSchema: { type: "object", properties: { path: { type: "string" } }, required: ["path"] },
   },
+  {
+    name: "culture_card",
+    description: "Aggregate culture card from messages stored on this deployment. Needs CORPO_DATABASE_URL. Does not include message text.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        period: { type: "string" },
+        publish: { type: "boolean" },
+      },
+    },
+  },
 ];
 
 interface RpcMessage {
@@ -99,7 +114,7 @@ async function callTool(name: string, args: Record<string, unknown>) {
   if (name === "score_text" || name === "translate_corpo_speak") {
     const text = String(args.text ?? "");
     const threshold = typeof args.threshold === "number" ? args.threshold : undefined;
-    const analysis = await analyzeText(text, { threshold, useLlm: false });
+    const analysis = await analyzeText(text, { threshold });
     const payload =
       name === "score_text"
         ? analysis
@@ -136,6 +151,24 @@ async function callTool(name: string, args: Record<string, unknown>) {
           }
         : { note, markdown, report };
     return { content: [{ type: "text", text: JSON.stringify(payload, null, 2) }] };
+  }
+  if (name === "culture_card") {
+    const store = await openWebhookStore();
+    if (store instanceof NullStore) {
+      return { isError: true, content: [{ type: "text", text: databaseRequired() }] };
+    }
+    try {
+      const card = await cultureCardTool(store, typeof args.period === "string" ? args.period : "30d", args.publish === true);
+      return {
+        content: [
+          { type: "text", text: JSON.stringify({ caption: card.caption, xIntent: card.xIntent, linkedInIntent: card.linkedInIntent, stats: card.stats, published: card.published }, null, 2) },
+          { type: "image", data: card.pngX.toString("base64"), mimeType: "image/png" },
+        ],
+      };
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      return { isError: true, content: [{ type: "text", text: message }] };
+    }
   }
   if (name === "scan_document") {
     const target = String(args.path ?? "");

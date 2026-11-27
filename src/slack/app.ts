@@ -7,6 +7,7 @@ import { buildReport } from "../reports/build.js";
 import { formatChatReport } from "../format.js";
 import { weeklyDecision } from "../schedule.js";
 import { openDatabase } from "../storage/open.js";
+import { slackUserIsAdmin } from "./admin.js";
 import { CorpoError, log } from "../util.js";
 
 const userNames = new Map<string, string>();
@@ -18,7 +19,7 @@ export function createSlackApp(tokens?: { botToken?: string; appToken?: string }
   const appToken = tokens?.appToken ?? config.slackAppToken;
   if (!token || !appToken) {
     throw new CorpoError(
-      "Slack needs SLACK_BOT_TOKEN (xoxb-…) and SLACK_APP_TOKEN (xapp-… with connections:write). Create the app from slack/manifest.yml, enable Socket Mode, and install it.",
+      "Slack Socket Mode needs SLACK_BOT_TOKEN (xoxb-…) and SLACK_APP_TOKEN (xapp-… with connections:write). Create the app from slack/manifest.socket.yml and install it. Webhooks use slack/manifest.webhook.yml.",
     );
   }
   const app = new App({ token, appToken, socketMode: true });
@@ -33,7 +34,7 @@ export function createSlackApp(tokens?: { botToken?: string; appToken?: string }
         userId: command.user_id,
         userName: command.user_name,
         isDirect: command.channel_id.startsWith("D") || command.channel_name === "directmessage",
-        isAdmin: true,
+        isAdmin: await slackUserIsAdmin(token, command.user_id),
         text: command.text ?? "",
       },
       store,

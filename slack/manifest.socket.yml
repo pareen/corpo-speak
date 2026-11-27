@@ -1,0 +1,41 @@
+# Long-running process: node dist/cli.js slack. Needs SLACK_APP_TOKEN with connections:write.
+# Webhooks use slack/manifest.webhook.yml.
+display_information:
+  name: Corpo Speak Detector
+  description: Scores evasive workplace writing and can react in channels the bot has joined.
+  background_color: "#1a1714"
+features:
+  bot_user:
+    display_name: Corpo Speak
+    always_online: true
+  slash_commands:
+    - command: /corpo
+      description: Check text, show a report, or turn channel reactions on or off
+      usage_hint: "check <text> | card [period] | publish [period] | report [channel] [period] | enable | disable | threshold <n>"
+      should_escape: false
+oauth_config:
+  scopes:
+    bot:
+      - channels:history
+      - groups:history
+      - im:history
+      - mpim:history
+      - users:read
+      - channels:read
+      - groups:read
+      - mpim:read
+      - im:read
+      - chat:write
+      - reactions:write
+      - files:write
+      - commands
+settings:
+  event_subscriptions:
+    bot_events:
+      - message.channels
+      - message.groups
+      - message.im
+      - message.mpim
+  org_deploy_enabled: false
+  socket_mode_enabled: true
+  token_rotation_enabled: false

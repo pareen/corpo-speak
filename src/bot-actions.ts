@@ -7,6 +7,8 @@ import { loadConfig } from "./config.js";
 import { buildCultureCard, readLogo } from "./card/render.js";
 import { loadOrCreateListingKey } from "./card/sign.js";
 import { listingFromCard, postListing } from "./board/client.js";
+import { databaseRequired, retentionBlocksHistory } from "./copy.js";
+import { NullStore } from "./storage/null-store.js";
 import { CorpoError } from "./util.js";
 
 export interface BotReply {
@@ -46,6 +48,7 @@ export async function runBotCommand(input: BotCommandInput, store: AnyStore): Pr
       return say(formatAnalysis(analysis));
     }
     case "report": {
+      if (!storesHistory(store)) return say(historyMissing());
       const channel = command.allChannels ? undefined : (command.channel ?? input.channelId);
       const items = await Promise.resolve(store.listItems({
         platform: input.platform,
@@ -67,7 +70,11 @@ export async function runBotCommand(input: BotCommandInput, store: AnyStore): Pr
       return say(formatChatReport(report));
     }
     case "card":
+      if (!storesHistory(store)) return say(historyMissing());
       return cardReply(store, command.range, command.token, now);
+    case "publish":
+      if (!storesHistory(store)) return say(historyMissing());
+      return say(await publishBotCard(store, command.token, now));
     case "enable":
     case "disable":
       return setReactions(input, store, command.kind === "enable");
@@ -150,12 +157,22 @@ async function cardReply(store: AnyStore, range: { from?: number; to?: number; l
   }
 }
 
+function storesHistory(store: AnyStore): boolean {
+  if (store instanceof NullStore) return false;
+  return loadConfig().retention !== "none";
+}
+
+function historyMissing(): string {
+  return loadConfig().retention === "none" && !(loadConfig().storage === "none") ? retentionBlocksHistory() : databaseRequired();
+}
+
 async function setReactions(input: BotCommandInput, store: AnyStore, enabled: boolean): Promise<BotReply> {
-  if (input.isDirect) return say("Reactions are for channels and groups. Invite the bot there, then enable them.");
-  if (input.platform === "telegram" && !input.isAdmin) {
-    return say(enabled
-      ? "Only a group admin can turn reactions on. They stay off until then."
-      : "Only a group admin can turn reactions off.");
+  if (input.isDirect) return say("Reactions are for channels and groups. Invite the bot there.");
+  if (!input.isAdmin) {
+    return say("Only a workspace admin on Slack, or a group admin on Telegram, can turn reactions on or off.");
+  }
+  if (store instanceof NullStore) {
+    return say("There is no database, so this is not saved. Leave SLACK_REACTION_CHANNELS and TELEGRAM_REACTION_CHATS unset, or set them to *, to react in every channel the bot is in. Set a comma-separated list of ids to restrict that. Set either one to none to react nowhere.");
   }
   await Promise.resolve(store.setReactions(input.platform, input.channelId, enabled));
   return say(enabled

@@ -41,6 +41,7 @@ export type BotCommand =
   | { kind: "optin" }
   | { kind: "threshold"; value: number | null }
   | { kind: "card"; range: PeriodRange; token: string }
+  | { kind: "publish"; token: string }
   | { kind: "unknown"; text: string };
 
 export function parseBotCommand(text: string, now = Date.now(), defaultPeriod = "30d"): BotCommand {
@@ -80,6 +81,11 @@ export function parseBotCommand(text: string, now = Date.now(), defaultPeriod = 
       const range = parsed ?? parsePeriod(defaultPeriod, now);
       if (!range) return { kind: "unknown", text: trimmed };
       return { kind: "card", range, token: parsed ? requested : defaultPeriod };
+    }
+    case "publish": {
+      const token = rest[0] ?? defaultPeriod;
+      if (!parsePeriod(token, now)) return { kind: "unknown", text: trimmed };
+      return { kind: "publish", token };
     }
     default:
       return { kind: "check", text: trimmed };

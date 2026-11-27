@@ -139,12 +139,12 @@ async function complete(fetchImpl: typeof fetch, request: LlmRequest, body: Reco
     fetchImpl(`${request.baseUrl}/chat/completions`, {
       method: "POST",
       headers: {
-        Authorization: `Bearer ${request.apiKey}`,
+        ...(request.apiKey ? { Authorization: `Bearer ${request.apiKey}` } : {}),
         "Content-Type": "application/json",
         "User-Agent": "corpo-speak/1.0",
       },
       body: JSON.stringify(payload),
-      signal: AbortSignal.timeout(20000),
+      signal: AbortSignal.timeout(12000),
     });
   let response = await send({ ...body, response_format: { type: "json_object" } });
   if (response.status === 400) response = await send(body);
