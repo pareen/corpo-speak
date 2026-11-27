@@ -276,12 +276,29 @@ function cleanRewrite(text: string, facts: { number: boolean; date: boolean; own
   const hedged = HEDGE_PATTERNS.some((hedge) => hedge.re.test(original)) || PADDING.test(original);
   if (!hedged && !PASSIVE.some((item) => item.re.test(original))) return original;
   if (!hedged) return original;
-  const about = original.match(/\b(?:about|on|for) (?:the |a |an )?([a-z][a-z]+(?: [a-z][a-z]+){0,2})\b/i);
-  const banned = new Set(["options", "this", "that", "it", "synergies", "needle", "timeline", "appropriate", "more", "base", "loop"]);
-  if (about && !banned.has(about[1].toLowerCase())) {
-    return finishRewrite(`[owner] will decide on ${about[1].toLowerCase()} by [date].`, facts, original);
-  }
+  const object = decisionObject(original);
+  if (object) return finishRewrite(`[owner] will decide on ${object} by [date].`, facts, original);
   return finishRewrite("[owner] will decide by [date].", facts, original);
+}
+
+const OBJECT_STOP = new Set([
+  "options", "option", "synergies", "synergy", "needle", "appropriate", "more", "this", "that", "it",
+  "base", "loop", "something", "things", "stuff", "coming", "later", "soon", "time", "course", "moment",
+]);
+
+const OBJECT_FUNCTION = new Set(["and", "or", "to", "will", "we", "when", "so", "that", "with", "by", "of", "in", "the", "a", "an"]);
+
+function decisionObject(text: string): string | null {
+  const match = text.match(/\b(?:about|on|for|around|regarding)\s+((?:the|a|an)\s+)?([a-z0-9][a-z0-9'-]*)/i);
+  if (!match) return null;
+  const article = (match[1] ?? "").trim().toLowerCase();
+  const head = match[2].toLowerCase();
+  if (OBJECT_STOP.has(head) || OBJECT_FUNCTION.has(head)) return null;
+  const rest = text.slice((match.index ?? 0) + match[0].length);
+  const second = rest.match(/^\s+([a-z][a-z'-]*)/i);
+  const extra = second?.[1].toLowerCase() ?? "";
+  const phrase = extra && !OBJECT_STOP.has(extra) && !OBJECT_FUNCTION.has(extra) ? `${head} ${extra}` : head;
+  return article ? `${article} ${phrase}` : phrase;
 }
 
 function passiveTemplate(text: string): string | null {

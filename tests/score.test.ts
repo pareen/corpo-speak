@@ -79,9 +79,18 @@ describe("structural heuristic", () => {
     expect(exploring.rewrite).toBe("[owner] will decide by [date]. The number is [number].");
     expect(exploring.rewrite).not.toMatch(/we're and will/i);
     const circle = await analyzeText("Let's circle back and leverage our synergies to move the needle.", { useLlm: false });
-    expect(circle.rewrite.startsWith("[owner] will ")).toBe(true);
-    expect(circle.rewrite).not.toMatch(/\bleverage\b/i);
-    expect(circle.rewrite).toMatch(/\.$/);
+    expect(circle.rewrite).toBe("[owner] will decide by [date]. The number is [number].");
+    expect(circle.rewrite).not.toMatch(/\bleverage\b|\bsynergies\b/i);
+  });
+
+  it("keeps a clean object in the rewrite and falls back when there is none", async () => {
+    const named = await analyzeText("Let's circle back on the export.", { useLlm: false });
+    expect(named.rewrite.startsWith("[owner] will decide on the export by [date].")).toBe(true);
+    const timeline = await analyzeText("We're exploring options around the timeline and will share more when appropriate.", { useLlm: false });
+    expect(timeline.rewrite).toContain("decide on the timeline");
+    expect(timeline.rewrite).not.toMatch(/\baround\b|\bexploring\b/i);
+    const bare = await analyzeText("We're exploring options and will share more when appropriate.", { useLlm: false });
+    expect(bare.rewrite).toBe("[owner] will decide by [date]. The number is [number].");
   });
 
   it("flags a passive decision that has a date and no owner", async () => {
