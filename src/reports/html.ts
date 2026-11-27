@@ -225,6 +225,13 @@ export function renderHtml(report: Report): string {
     color: var(--muted);
     font-size: 13px;
   }
+  footer {
+    width: min(1080px, calc(100% - 48px));
+    margin: 0 auto 32px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  footer a { color: inherit; }
   .empty {
     padding: 18px 0 8px;
     color: var(--muted);
@@ -272,6 +279,7 @@ export function renderHtml(report: Report): string {
     Emoji reactions stay off until a channel opts in. A person who opts out is deleted from storage and left out of this report.
   </p>
 </main>
+<footer>Made by <a href="https://x.com/pareenl" target="_blank" rel="noopener">@pareen</a></footer>
 </body>
 </html>
 `;

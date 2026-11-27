@@ -102,8 +102,10 @@ describe("report generator", () => {
     expect(html).toContain("<mark");
     expect(html).toContain("Dana Cho");
     expect(html).toContain("Who is actually");
+    expect(html).toContain("Made by");
+    expect(html).toContain("https://x.com/pareenl");
+    expect(html.replaceAll("https://x.com/pareenl", "")).not.toContain("https://");
     expect(html).not.toContain("http://");
-    expect(html).not.toContain("https://");
   });
 
   it("says when the range is empty", () => {
