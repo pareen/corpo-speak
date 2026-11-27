@@ -58,6 +58,22 @@ describe("structural heuristic", () => {
     }
   });
 
+  it("rewrites French, German, and Spanish hedges with the same template", async () => {
+    const samples = [
+      "Nous explorons les options et partagerons davantage le moment venu.",
+      "Wir prüfen die Optionen und melden uns zu gegebener Zeit.",
+      "Exploramos las opciones y compartiremos más en su debido momento.",
+    ];
+    for (const text of samples) {
+      const analysis = await analyzeText(text, { useLlm: false });
+      expect(analysis.flagged).toBe(true);
+      expect(analysis.findings.some((finding) => finding.tactic === "hedge")).toBe(true);
+      expect(analysis.rewrite).not.toBe(text);
+      expect(analysis.rewrite.startsWith("[owner] will decide")).toBe(true);
+      expect(analysis.rewrite).toContain("[date]");
+    }
+  });
+
   it("rewrites hedges as a sentence, not a splice", async () => {
     const exploring = await analyzeText("We're exploring options and will share more when appropriate.", { useLlm: false });
     expect(exploring.rewrite).toBe("[owner] will decide by [date]. The number is [number].");

@@ -38,6 +38,7 @@ const FOREIGN_HEDGES: Array<{ re: RegExp; why: string }> = [
   ["wir melden uns", "A promise to write later, with no fact."],
   ["soweit möglich", "Soweit möglich is an unnamed exception."],
   ["wir prüfen", "Prüfen is not a result."],
+  ["zu gegebener zeit", "Zu gegebener Zeit is not a date."],
   ["mal schauen", "Mal schauen refuses a decision."],
   ["éventuellement", "Éventuellement is not a commitment."],
   ["le cas échéant", "Le cas échéant names no case."],
@@ -46,6 +47,10 @@ const FOREIGN_HEDGES: Array<{ re: RegExp; why: string }> = [
   ["on verra", "On verra refuses a decision."],
   ["en cours d'analyse", "Analysis is not a result."],
   ["si possible", "Si possible is an unnamed exception."],
+  ["explorons les options", "The options are not listed."],
+  ["explorons des options", "The options are not listed."],
+  ["le moment venu", "Le moment venu is not a date."],
+  ["partagerons davantage", "A later share is not the fact."],
   ["a lo mejor", "A lo mejor is not a probability."],
   ["en su momento", "En su momento is not a date."],
   ["próximamente", "Próximamente is not a date."],
@@ -54,6 +59,9 @@ const FOREIGN_HEDGES: Array<{ re: RegExp; why: string }> = [
   ["en principio", "En principio keeps an exit."],
   ["a la brevedad", "A la brevedad is not a date."],
   ["estamos explorando opciones", "The options are not listed."],
+  ["exploramos las opciones", "The options are not listed."],
+  ["exploramos opciones", "The options are not listed."],
+  ["en su debido momento", "En su debido momento is not a date."],
 ].map(([text, why]) => foreignPhrase(text, why));
 
 function foreignPhrase(text: string, why: string): { re: RegExp; why: string } {
