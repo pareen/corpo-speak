@@ -1,5 +1,5 @@
-import { Bot, type Context } from "grammy";
-import { runBotCommand } from "../bot-actions.js";
+import { Bot, InlineKeyboard, InputFile, type Context } from "grammy";
+import { publishBotCard, runBotCommand } from "../bot-actions.js";
 import { loadConfig } from "../config.js";
 import { evaluateMessage } from "../pipeline.js";
 import { openDatabase } from "../storage/open.js";
@@ -19,13 +19,27 @@ export function createTelegramBot(token?: string): Bot {
     throw new CorpoError("Telegram needs TELEGRAM_BOT_TOKEN from @BotFather.");
   }
   const bot = new Bot(resolved);
-  for (const name of ["check", "report", "enable", "disable", "optout", "optin", "threshold", "help", "corpo", "start"]) {
+  for (const name of ["check", "report", "card", "enable", "disable", "optout", "optin", "threshold", "help", "corpo", "start"]) {
     bot.command(name, async (ctx) => {
       const text = commandText(ctx, name);
       const reply = await runBotCommand(await commandInput(ctx, text), await openDatabase());
-      await ctx.reply(reply);
+      if (reply.images) {
+        for (const image of reply.images) {
+          await ctx.replyWithPhoto(new InputFile(image.png, image.filename));
+        }
+      }
+      const keyboard = reply.publishToken
+        ? new InlineKeyboard().text("Publish to board", `cardpub:${reply.publishToken}`)
+        : undefined;
+      await ctx.reply(reply.text.slice(0, 4000), keyboard ? { reply_markup: keyboard } : undefined);
     });
   }
+  bot.callbackQuery(/^cardpub:(.+)$/, async (ctx) => {
+    const token = ctx.match[1] ?? "30d";
+    await ctx.answerCallbackQuery({ text: "Publishing the aggregate…" });
+    const text = await publishBotCard(await openDatabase(), token);
+    await ctx.reply(text);
+  });
   bot.on("message:text", async (ctx) => {
     const text = ctx.message.text;
     if (text.startsWith("/")) return;

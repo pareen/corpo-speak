@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { Command } from "commander";
+import { parsePeriod } from "./commands.js";
 import { loadConfig } from "./config.js";
 import { analyzeText } from "./core/detect.js";
 import { formatScan, scanTarget } from "./docs/scan.js";
@@ -10,6 +11,11 @@ import { renderLeaderboardCsv } from "./reports/csv.js";
 import { renderHtml } from "./reports/html.js";
 import { renderMarkdown } from "./reports/markdown.js";
 import { writeReport, type ReportFormat } from "./reports/write.js";
+import { mkdirSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { buildCultureCard, readLogo } from "./card/render.js";
+import { loadOrCreateListingKey } from "./card/sign.js";
+import { deleteListing, listingFromCard, postListing } from "./board/client.js";
 import { seedDatabase } from "./seed.js";
 import { startSlack } from "./slack/app.js";
 import { openDatabase } from "./storage/open.js";
@@ -105,6 +111,66 @@ program
       else console.log(renderMarkdown(report));
     },
   );
+
+program
+  .command("card")
+  .description("Render a culture card from stored aggregates, and optionally publish it")
+  .argument("[period]", "7d, 30d, 90d, quarter, or ever", "30d")
+  .option("-o, --out <dir>", "directory for the PNGs and caption", "reports/card")
+  .option("--from <date>", "YYYY-MM-DD")
+  .option("--to <date>", "YYYY-MM-DD")
+  .option("--publish", "post the signed aggregate to the board")
+  .option("--unpublish", "remove this instance's listing")
+  .option("--hiring", "mark the org as hiring")
+  .option("--no-hiring", "do not mark the org as hiring")
+  .action(async (period: string, options: { out: string; from?: string; to?: string; publish?: boolean; unpublish?: boolean; hiring?: boolean; noHiring?: boolean }) => {
+    const config = loadConfig();
+    const keys = loadOrCreateListingKey(config.listingKeyPath);
+    if (options.unpublish) {
+      console.log(await deleteListing(config.boardUrl, keys.publicKey, keys.privateKey));
+      return;
+    }
+    const now = Date.now();
+    const range = options.from || options.to
+      ? {
+          from: parseBoundary(options.from, false),
+          to: parseBoundary(options.to, true),
+          label: `${options.from ?? "start"} to ${options.to ?? "now"}`,
+        }
+      : parsePeriod(period, now);
+    if (!range) throw new CorpoError("Period must be 7d, 30d, 90d, quarter, or ever.");
+    const store = await openDatabase();
+    const items = await Promise.resolve(store.listItems({ from: range.from, to: range.to }));
+    const logo = config.orgLogo ? await readLogo(config.orgLogo).catch(() => undefined) : undefined;
+    const hiring = options.noHiring ? false : options.hiring === true ? true : config.hiring;
+    const card = await buildCultureCard(items, range, {
+      orgName: config.orgName,
+      website: config.orgWebsite,
+      sector: config.orgSector,
+      hiring,
+      careersUrl: config.careersUrl,
+      publicUrl: config.publicUrl,
+      logoBytes: logo?.bytes,
+      logoMime: logo?.mime,
+    }, now);
+    mkdirSync(options.out, { recursive: true });
+    writeFileSync(path.join(options.out, "card-x.png"), card.pngs.x);
+    writeFileSync(path.join(options.out, "card-linkedin.png"), card.pngs.linkedin);
+    writeFileSync(path.join(options.out, "card-og.png"), card.pngs.og);
+    writeFileSync(path.join(options.out, "caption.txt"), `${card.caption}\n\nX: ${card.xIntent}\n${card.linkedInIntent ? `LinkedIn: ${card.linkedInIntent}\n` : "LinkedIn: set CORPO_PUBLIC_URL to the page that hosts this card.\n"}`);
+    console.log(card.caption);
+    console.log("");
+    console.log(path.join(options.out, "card-x.png"));
+    console.log(path.join(options.out, "card-linkedin.png"));
+    console.log(path.join(options.out, "card-og.png"));
+    console.log(card.xIntent);
+    if (options.publish) {
+      const listing = listingFromCard(card, keys.publicKey, keys.privateKey);
+      console.log(await postListing(config.boardUrl, listing, card.pngs.x));
+    } else {
+      console.log("Publish to board: corpo card --publish. That sends the aggregate only.");
+    }
+  });
 
 program
   .command("seed")

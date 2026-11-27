@@ -6,7 +6,7 @@ import type { Server } from "node:http";
 import { z } from "zod";
 import { openDatabase, type AnyStore } from "../storage/open.js";
 import { CorpoError, log } from "../util.js";
-import { reportFromStore, scanDocumentTool, scoreTextTool, translateTool } from "./tools.js";
+import { cultureCardTool, reportFromStore, scanDocumentTool, scoreTextTool, translateTool } from "./tools.js";
 
 export function createMcpServer(store: AnyStore): McpServer {
   const server = new McpServer({ name: "corpo-speak", version: "1.0.0" });
@@ -112,6 +112,32 @@ export function createMcpServer(store: AnyStore): McpServer {
             topTactic: person.topTactics[0]?.tactic ?? null,
           })),
         });
+      } catch (error) {
+        return errorResult(error);
+      }
+    },
+  );
+
+  server.registerTool(
+    "culture_card",
+    {
+      title: "Culture card",
+      description:
+        "Aggregate culture card for the stored window: directness, flag rate, strengths, trend, tier. Optional publish posts the signed totals and card image to the board. Message text and names are not included.",
+      inputSchema: {
+        period: z.string().optional().describe("7d, 30d, 90d, quarter, or ever. Default 30d."),
+        publish: z.boolean().optional().describe("Post the signed aggregate to the board."),
+      },
+    },
+    async ({ period, publish }) => {
+      try {
+        const card = await cultureCardTool(store, period ?? "30d", publish === true);
+        return {
+          content: [
+            { type: "text" as const, text: JSON.stringify({ caption: card.caption, xIntent: card.xIntent, linkedInIntent: card.linkedInIntent, stats: card.stats, published: card.published }, null, 2) },
+            { type: "image" as const, data: card.pngX.toString("base64"), mimeType: "image/png" },
+          ],
+        };
       } catch (error) {
         return errorResult(error);
       }

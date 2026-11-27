@@ -29,6 +29,15 @@ export interface AppConfig {
   googleClientSecret?: string;
   googleRefreshToken?: string;
   mcpPort: number;
+  orgName: string;
+  orgWebsite?: string;
+  orgSector: string;
+  orgLogo?: string;
+  hiring: boolean;
+  careersUrl?: string;
+  publicUrl?: string;
+  boardUrl: string;
+  listingKeyPath: string;
 }
 
 function blank(value: string | undefined): string | undefined {
@@ -79,6 +88,15 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     googleClientSecret: blank(env.GOOGLE_CLIENT_SECRET),
     googleRefreshToken: blank(env.GOOGLE_REFRESH_TOKEN),
     mcpPort: integerIn("CORPO_MCP_PORT", env.CORPO_MCP_PORT, 8787, 1, 65535),
+    orgName: blank(env.CORPO_ORG_NAME) ?? "Your org",
+    orgWebsite: blank(env.CORPO_ORG_WEBSITE),
+    orgSector: blank(env.CORPO_ORG_SECTOR) ?? "unspecified",
+    orgLogo: blank(env.CORPO_ORG_LOGO),
+    hiring: blank(env.CORPO_HIRING) === "true",
+    careersUrl: blank(env.CORPO_CAREERS_URL),
+    publicUrl: blank(env.CORPO_PUBLIC_URL),
+    boardUrl: (blank(env.CORPO_BOARD_URL) ?? "https://corpo-speak-blond.vercel.app").replace(/\/$/, ""),
+    listingKeyPath: path.resolve(blank(env.CORPO_LISTING_KEY) ?? "data/listing-key.pem"),
   };
 }
 

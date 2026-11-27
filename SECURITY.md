@@ -1,6 +1,6 @@
 # Security and privacy
 
-Corpo Speak is self-hosted. There is no central service, no telemetry, and no phone-home. Each organization runs its own process with its own tokens and its own database. The public demo, if one exists, is just another deployment. The code does not call it.
+The bot is self-hosted. Message text stays on the org's infrastructure. There is no telemetry. The only optional call to the public site is `corpo card --publish` or the Publish to board button, and that call carries an aggregate.
 
 ## What stays on your infrastructure
 
@@ -34,6 +34,16 @@ The request body is an OpenAI-compatible chat completion to `CORPO_LLM_BASE_URL`
 It does not include Slack tokens, Telegram tokens, database URLs, or message history beyond that one message and its context. The provider you configure sees that payload under their terms. This project does not add another recipient.
 
 If the key is unset, nothing is sent. Scoring stays on the structural heuristic.
+
+## What the board stores
+
+Only after someone publishes. The request is a signed JSON listing plus the card PNG.
+
+Stored fields: company name, website, optional logo URL, sector, hiring flag, careers URL, period, sample size, directness, flagged percent, trend, tier, up to three strength labels, the instance public key, the signature, and the card image. The signature covers those totals. The image must match `cardSha256`.
+
+Not stored: message text, rewrites, author names, channel names, Slack or Telegram tokens, or the instance private key. A listing with any other field is rejected. The same key can replace or delete its row. Publishes are limited to one every 10 minutes per key.
+
+The board page reads that store and nothing else.
 
 ## Reporting a problem
 

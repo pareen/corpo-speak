@@ -1,6 +1,6 @@
 import { App } from "@slack/bolt";
 import type { WebClient } from "@slack/web-api";
-import { runBotCommand } from "../bot-actions.js";
+import { publishBotCard, runBotCommand } from "../bot-actions.js";
 import { loadConfig } from "../config.js";
 import { evaluateMessage } from "../pipeline.js";
 import { buildReport } from "../reports/build.js";
@@ -22,10 +22,10 @@ export function createSlackApp(tokens?: { botToken?: string; appToken?: string }
     );
   }
   const app = new App({ token, appToken, socketMode: true });
-  app.command("/corpo", async ({ command, ack, respond }) => {
+  app.command("/corpo", async ({ command, ack, respond, client }) => {
     await ack();
     const store = await openDatabase();
-    const text = await runBotCommand(
+    const reply = await runBotCommand(
       {
         platform: "slack",
         channelId: command.channel_id,
@@ -38,6 +38,46 @@ export function createSlackApp(tokens?: { botToken?: string; appToken?: string }
       },
       store,
     );
+    if (reply.images?.length) {
+      try {
+        await client.files.uploadV2({
+          channel_id: command.channel_id,
+          file_uploads: reply.images.map((image) => ({ file: image.png, filename: image.filename })),
+          initial_comment: "Culture card. Aggregate only.",
+        });
+      } catch (error) {
+        log(`Slack card upload failed: ${error instanceof Error ? error.message : String(error)}`);
+      }
+    }
+    await respond({
+      response_type: "ephemeral",
+      text: reply.text,
+      blocks: reply.publishToken
+        ? [
+            { type: "section", text: { type: "mrkdwn", text: reply.text.slice(0, 2900) } },
+            {
+              type: "actions",
+              elements: [
+                {
+                  type: "button",
+                  action_id: "publish_card",
+                  value: reply.publishToken,
+                  text: { type: "plain_text", text: "Publish to board" },
+                },
+                ...(reply.xIntent
+                  ? [{ type: "button" as const, url: reply.xIntent, text: { type: "plain_text" as const, text: "Post on X" } }]
+                  : []),
+              ],
+            },
+          ]
+        : undefined,
+    });
+  });
+  app.action("publish_card", async ({ ack, body, respond }) => {
+    await ack();
+    const value = "actions" in body ? body.actions?.[0] : undefined;
+    const token = value && "value" in value ? value.value ?? "30d" : "30d";
+    const text = await publishBotCard(await openDatabase(), token);
     await respond({ response_type: "ephemeral", text });
   });
   app.message(async ({ message, client }) => {

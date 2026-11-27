@@ -8,6 +8,7 @@ export function helpText(platform: "slack" | "telegram" | "cli" = "cli"): string
   const lines = [
     "Corpo Speak",
     "check <text>          score a message for evasion",
+    "card [period]         culture card from aggregates. Periods: 7d, 30d, 90d, ever.",
     "report [channel] [period]   leaderboard. Periods: 7d, 30d, 90d, ever.",
     "enable / disable      reactions for this channel",
     "threshold <0-100>     channel flag line",

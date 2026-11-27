@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Culture board. Who says the thing.</title>
+<meta name="description" content="Companies that publish an aggregate culture card from their own Corpo Speak bot. No message text.">
+<style>
+  :root { --bg:#12110e; --ink:#f3ecdf; --muted:#b7ab9a; --line:#2c2822; --dart:#e2a53a; --flag:#e24b32; --good:#8fbf7a; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:radial-gradient(900px 420px at 90% -10%, rgba(226,165,58,.16), transparent 55%), var(--bg); color:var(--ink); font-family:"Avenir Next","Segoe UI",sans-serif; line-height:1.45; }
+  a { color:inherit; }
+  header, main { width:min(1180px, calc(100% - 32px)); margin:0 auto; }
+  header { display:flex; justify-content:space-between; gap:16px; align-items:center; padding:22px 0; }
+  .mark { font-family:ui-monospace,Menlo,Consolas,monospace; letter-spacing:.16em; font-size:12px; color:var(--dart); }
+  nav { display:flex; gap:16px; font-size:14px; }
+  nav a { color:var(--muted); text-decoration:none; }
+  h1 { font-family:"Iowan Old Style",Palatino,Georgia,serif; font-weight:500; font-size:clamp(40px,6vw,72px); letter-spacing:-.04em; margin:8px 0; line-height:.95; }
+  h1 em { font-style:italic; color:var(--dart); }
+  .dek { max-width:42rem; color:var(--muted); font-size:18px; }
+  .banner, .empty { border:1px solid var(--line); border-radius:16px; padding:14px 16px; color:var(--muted); background:#1b1915; }
+  .filters { display:flex; flex-wrap:wrap; gap:10px; margin:18px 0; }
+  label { color:var(--muted); font-size:14px; display:flex; gap:6px; align-items:center; }
+  select { background:#1b1915; color:var(--ink); border:1px solid var(--line); border-radius:999px; padding:8px 12px; font:inherit; }
+  table { width:100%; border-collapse:collapse; font-size:15px; }
+  th, td { text-align:left; padding:12px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; font-size:12px; letter-spacing:.08em; text-transform:uppercase; cursor:pointer; }
+  .num { text-align:right; font-variant-numeric:tabular-nums; }
+  .badge { display:inline-block; border-radius:999px; padding:2px 8px; font-size:12px; border:1px solid var(--line); color:var(--muted); margin-right:4px; }
+  .badge.example { color:var(--dart); border-color:var(--dart); }
+  .badge.stale { color:var(--flag); border-color:var(--flag); }
+  .badge.hire { color:var(--good); border-color:var(--good); }
+  .card { margin-top:8px; background:#1b1915; border:1px solid var(--line); border-radius:16px; padding:14px; max-width:460px; }
+  .card strong { font-family:Georgia,serif; font-size:22px; font-weight:500; }
+  .card .tier { color:var(--dart); font-family:Georgia,serif; font-style:italic; }
+  .card img { width:100%; border-radius:12px; margin-top:8px; }
+  .fine { color:var(--muted); font-size:13px; }
+  @media (max-width:800px) { header { flex-direction:column; align-items:flex-start; } table { display:block; overflow-x:auto; } }
+</style>
+</head>
+<body>
+<header>
+  <a class="mark" href="/">CORPO SPEAK</a>
+  <nav>
+    <a href="/">Home</a>
+    <a href="#board">Board</a>
+  </nav>
+</header>
+<main>
+  <p class="mark">SELF-REPORTED · AGGREGATE ONLY</p>
+  <h1>Who says the <em>thing.</em></h1>
+  <p class="dek">Each row is a company that runs the bot itself and clicked Publish. The board stores the totals, the period, the sample size, the name, the site, the logo, the hiring flag, and the card image. Not the messages. Not the names.</p>
+  <p class="banner" id="banner">Loading the board…</p>
+  <div class="filters" id="board">
+    <label>Sector <select id="sector"><option value="">All</option></select></label>
+    <label>Size <select id="size"><option value="">All</option><option value="small">40–99</option><option value="mid">100–499</option><option value="large">500+</option></select></label>
+    <label><input type="checkbox" id="hiring"> Hiring now</label>
+    <label><input type="checkbox" id="examples"> Show examples</label>
+    <label><input type="checkbox" id="stale" checked> Hide stale (90 days)</label>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th data-key="rank">#</th>
+        <th data-key="company">Company</th>
+        <th data-key="directness">Directness</th>
+        <th data-key="flaggedPct">Flagged</th>
+        <th data-key="rankScore">Rank score</th>
+        <th data-key="sampleSize">Sample</th>
+        <th data-key="trend">Trend</th>
+        <th>Hiring</th>
+      </tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p class="fine">Rank score pulls a 40-message sample toward 50: (directness × n + 50 × 40) / (n + 40). Stale means the export is older than 90 days. Get on the board: fork, run, click publish.</p>
+</main>
+<script>
+  const STALE = 90 * 86400000;
+  let listings = [];
+  let sortKey = "rankScore";
+  let sortDir = -1;
+  const sectorSelect = document.getElementById("sector");
+  function sizeBucket(n) { return n < 100 ? "small" : n < 500 ? "mid" : "large"; }
+  function visible(row) {
+    const real = listings.some((item) => !item.example);
+    if (row.example && !document.getElementById("examples").checked) return false;
+    if (!row.example && document.getElementById("examples").checked && !real) return false;
+    if (document.getElementById("hiring").checked && !row.hiring) return false;
+    if (document.getElementById("stale").checked && row.stale) return false;
+    if (sectorSelect.value && row.sector !== sectorSelect.value) return false;
+    const size = document.getElementById("size").value;
+    if (size && sizeBucket(row.sampleSize) !== size) return false;
+    return true;
+  }
+  function esc(value) {
+    return String(value ?? "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+  }
+  function card(row) {
+    const strengths = row.strengths && row.strengths.length ? row.strengths.map(esc).join(" · ") : "No strength cleared the bar.";
+    const image = row.hasCard ? '<img alt="' + esc(row.company) + ' culture card" src="/api/board/card?id=' + esc(row.id) + '">' : "";
+    const hire = row.hiring && row.careersUrl ? '<a href="' + esc(row.careersUrl) + '">Careers</a>' : "";
+    return '<div class="card"><strong>' + esc(row.company) + '</strong><div class="tier">' + esc(row.tierLabel) + '</div><div>' + esc(row.directness) + '/100 direct · ' + esc(row.flaggedPct) + '% flagged · ' + esc(row.trend) + '</div><div>' + strengths + '</div><div class="fine">' + esc(row.sampleSize) + ' messages · ' + esc(row.periodFrom) + ' to ' + esc(row.periodTo) + ' · ' + esc(row.sector) + ' ' + hire + '</div>' + image + '</div>';
+  }
+  function draw() {
+    const real = listings.filter((row) => !row.example);
+    const rows = listings.filter(visible).sort((a, b) => {
+      const av = a[sortKey];
+      const bv = b[sortKey];
+      if (typeof av === "string") return av.localeCompare(bv) * sortDir;
+      return (av - bv) * sortDir;
+    });
+    const body = document.getElementById("rows");
+    body.replaceChildren();
+    if (rows.length === 0) {
+      const tr = document.createElement("tr");
+      tr.innerHTML = '<td colspan="8"><div class="empty">No company has published yet. Fork the repo, run the bot, then click Publish to board.</div></td>';
+      body.appendChild(tr);
+      return;
+    }
+    let realRank = 0;
+    for (const row of rows) {
+      if (!row.example) realRank += 1;
+      const tr = document.createElement("tr");
+      const badges = [
+        row.example ? '<span class="badge example">Example</span>' : "",
+        row.stale ? '<span class="badge stale">Stale</span>' : "",
+        '<span class="badge">self-reported</span>',
+      ].join("");
+      const hire = row.hiring && row.careersUrl ? '<span class="badge hire">Hiring</span> <a href="' + esc(row.careersUrl) + '">Careers</a>' : "No";
+      tr.innerHTML = [
+        "<td>" + (row.example ? "–" : String(realRank)) + "</td>",
+        "<td><a href='" + esc(row.website) + "'>" + esc(row.company) + "</a><div>" + badges + "</div>" + card(row) + "</td>",
+        '<td class="num">' + esc(row.directness) + "</td>",
+        '<td class="num">' + esc(row.flaggedPct) + "%</td>",
+        '<td class="num">' + esc(row.rankScore) + "</td>",
+        '<td class="num">' + esc(row.sampleSize) + "</td>",
+        "<td>" + esc(row.trend) + "</td>",
+        "<td>" + hire + "</td>",
+      ].join("");
+      body.appendChild(tr);
+    }
+    document.getElementById("banner").textContent = real.length === 0
+      ? "These rows are examples, not real companies. Fork, run, click publish."
+      : "Self-reported. A signature shows the file was not edited after export. It does not prove the numbers. Fork, run, click publish.";
+  }
+  document.querySelectorAll("th").forEach((th) => {
+    th.addEventListener("click", () => {
+      const key = th.getAttribute("data-key");
+      if (!key || key === "rank") return;
+      sortDir = sortKey === key ? -sortDir : (key === "company" || key === "trend" ? 1 : -1);
+      sortKey = key;
+      draw();
+    });
+  });
+  for (const id of ["sector", "size", "hiring", "examples", "stale"]) document.getElementById(id).addEventListener("change", draw);
+  fetch("/api/board").then((response) => response.json()).then((payload) => {
+    const now = Date.now();
+    listings = (payload.listings || []).map((row) => ({ ...row, stale: now - Date.parse(row.generatedAt) > STALE }));
+    const sectors = [...new Set(listings.map((row) => row.sector))].sort();
+    for (const sector of sectors) {
+      const option = document.createElement("option");
+      option.value = sector;
+      option.textContent = sector;
+      sectorSelect.appendChild(option);
+    }
+    if (!listings.some((row) => !row.example)) document.getElementById("examples").checked = true;
+    if (payload.storage === "unconfigured") {
+      document.getElementById("banner").textContent = "The board store is not configured on this deployment.";
+    }
+    draw();
+  }).catch(() => {
+    document.getElementById("banner").textContent = "The board did not answer.";
+    draw();
+  });
+</script>
+</body>
+</html>

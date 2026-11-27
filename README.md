@@ -85,6 +85,14 @@ Train, for the record (n=85): binary F1 0.86, macro F1 0.78, evasive F1 0.96, mi
 
 Worst held-out misses: "It's complicated… Happy to walk through the nuance live" scored direct, because sentence-initial "Happy" was read as a person's name. "Should be able to get the export out next week, barring surprises" scored 84 (evasive) against a mixed label. "We're seeing something like a 3x…" scored mixed, not evasive. The recurring miss, on both splits, is a mixed note that already has a number and a date. The heuristic treats those two anchors as enough and calls it direct.
 
+## Culture card and board
+
+`corpo card 30d` writes three PNGs (X 1200×675, LinkedIn 1200×627, Open Graph 1200×630) and a caption. It needs at least 40 scored messages across 7 days. The card is directness (100 minus the average evasion score), the flag rate, up to three strengths, the trend, the sample, and a tier from Musk-grade direct down to McKinsey fog. A high flag rate cannot wear the top badge.
+
+`/corpo card` in Slack and `/card` in Telegram do the same and show a **Publish to board** button. `corpo card --publish` posts without the button. Both send the signed aggregate and the card image to `CORPO_BOARD_URL`. Message text and names stay on your machine. The same instance key updates or deletes the row (`corpo card --unpublish`).
+
+The board at `board.html` reads that store only. Get on it: fork, run, click publish.
+
 ## CLI
 
 ```bash

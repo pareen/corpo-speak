@@ -43,6 +43,18 @@ cp .env.example .env
 
 What the model receives is described in `SECURITY.md`.
 
+## Culture card
+
+Set `CORPO_ORG_NAME`, `CORPO_ORG_WEBSITE`, and, if you are hiring, `CORPO_HIRING=true` plus `CORPO_CAREERS_URL`.
+
+```bash
+node dist/cli.js card 30d
+node dist/cli.js card 30d --publish
+node dist/cli.js card --unpublish
+```
+
+Publish is the only way onto the public board. It posts a signed aggregate to `CORPO_BOARD_URL` (`/api/board/submit`). The private key is created at `data/listing-key.pem` and stays on your host. Slack's Publish to board button and Telegram's button call the same endpoint. The board does not accept a pull request.
+
 ## 3. Slack app
 
 **Socket Mode (a process that stays up).** Create the app from `slack/manifest.yml`. Install it. Put the bot token and the app-level token in the environment. Invite the bot. In the channel, `/corpo enable`. There is no personal opt-out on Slack.
@@ -54,7 +66,7 @@ What the model receives is described in `SECURITY.md`.
 - Set `SLACK_SIGNING_SECRET` and `SLACK_BOT_TOKEN`.
 - Reactions only fire for channels listed in `SLACK_REACTION_CHANNELS`.
 
-Bot scopes are listed in `slack/manifest.yml`: history, names, `chat:write`, `reactions:write`, `commands`.
+Bot scopes are listed in `slack/manifest.yml`: history, names, `chat:write`, `reactions:write`, `files:write`, `commands`. `/corpo card` uploads the PNG and shows Publish to board.
 
 ## 4. Telegram
 

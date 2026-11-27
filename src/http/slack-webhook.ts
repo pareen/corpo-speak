@@ -94,7 +94,10 @@ export async function handleSlackCommand(params: URLSearchParams, env: NodeJS.Pr
   if (command.kind === "optout" || command.kind === "optin") {
     return "Slack has no personal opt-out. Reactions are on or off for the channel via /corpo enable, or via SLACK_REACTION_CHANNELS on this deployment.";
   }
-  return "Usage: /corpo check <text> or /corpo report";
+  if (command.kind === "card") {
+    return "A culture card needs the messages stored on your own bot. This demo stores nothing. Run /corpo card on the self-hosted bot, then click Publish to board.";
+  }
+  return "Usage: /corpo check <text>, /corpo report, or /corpo card";
 }
 
 async function addSlackReaction(token: string, channel: string, timestamp: string, name: string): Promise<boolean> {
@@ -172,7 +175,10 @@ async function telegramCommand(text: string, chatId: string, env: NodeJS.Process
   if (command.kind === "optout" || command.kind === "optin") {
     return "Opt-out is stored by the long-running Telegram bot. This webhook only scores commands and reacts in chats listed in TELEGRAM_REACTION_CHATS.";
   }
-  return "Commands: /check <text>, /report. Reactions need TELEGRAM_REACTION_CHATS.";
+  if (command.kind === "card") {
+    return "A culture card needs the messages stored on your own bot. This webhook stores nothing. Run /card there, then tap Publish to board.";
+  }
+  return "Commands: /check <text>, /report, /card. Reactions need TELEGRAM_REACTION_CHATS.";
 }
 
 async function sendTelegram(token: string, chatId: string, text: string): Promise<void> {

@@ -1,9 +1,13 @@
+import { parsePeriod } from "../commands.js";
+import { loadConfig } from "../config.js";
+import { buildCultureCard, readLogo } from "../card/render.js";
+import { loadOrCreateListingKey } from "../card/sign.js";
+import { listingFromCard, postListing } from "../board/client.js";
 import { analyzeText } from "../core/detect.js";
 import { formatScan, scanTarget } from "../docs/scan.js";
 import { buildReport, type Report } from "../reports/build.js";
 import { renderMarkdown } from "../reports/markdown.js";
 import type { AnyStore } from "../storage/open.js";
-import { loadConfig } from "../config.js";
 import { CorpoError } from "../util.js";
 
 export interface ReportQuery {
@@ -69,6 +73,38 @@ export async function reportFromStore(store: AnyStore, query: ReportQuery): Prom
   const items = await Promise.resolve(store.listItems(filter));
   const report = buildReport(items, { filter, threshold: loadConfig().threshold });
   return { report, markdown: renderMarkdown(report) };
+}
+
+export async function cultureCardTool(store: AnyStore, period = "30d", publish = false) {
+  const now = Date.now();
+  const range = parsePeriod(period, now);
+  if (!range) throw new CorpoError("Period must be 7d, 30d, 90d, quarter, or ever.");
+  const config = loadConfig();
+  const items = await Promise.resolve(store.listItems({ from: range.from, to: range.to }));
+  const logo = config.orgLogo ? await readLogo(config.orgLogo).catch(() => undefined) : undefined;
+  const card = await buildCultureCard(items, range, {
+    orgName: config.orgName,
+    website: config.orgWebsite,
+    sector: config.orgSector,
+    hiring: config.hiring,
+    careersUrl: config.careersUrl,
+    publicUrl: config.publicUrl,
+    logoBytes: logo?.bytes,
+    logoMime: logo?.mime,
+  }, now);
+  let published: string | undefined;
+  if (publish) {
+    const keys = loadOrCreateListingKey(config.listingKeyPath);
+    published = await postListing(config.boardUrl, listingFromCard(card, keys.publicKey, keys.privateKey), card.pngs.x);
+  }
+  return {
+    caption: card.caption,
+    xIntent: card.xIntent,
+    linkedInIntent: card.linkedInIntent ?? null,
+    stats: card.stats,
+    published: published ?? null,
+    pngX: card.pngs.x,
+  };
 }
 
 function parseBoundary(value: string | undefined, end: boolean): number | undefined {

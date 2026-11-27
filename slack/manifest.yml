@@ -9,7 +9,7 @@ features:
   slash_commands:
     - command: /corpo
       description: Check text, show a report, or opt in or out
-      usage_hint: "check <text> | report [channel] [period] | enable | disable | optout | optin | threshold <n>"
+      usage_hint: "check <text> | card [period] | report [channel] [period] | enable | disable | threshold <n>"
       should_escape: false
 oauth_config:
   scopes:
@@ -29,6 +29,8 @@ oauth_config:
       - chat:write
       # Emoji reaction on flagged messages. Still opt-in per channel.
       - reactions:write
+      # Upload the culture card image.
+      - files:write
       # /corpo
       - commands
 settings:

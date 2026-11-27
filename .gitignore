@@ -2,6 +2,7 @@ node_modules/
 dist/
 .env
 data/*.sqlite
+data/*.pem
 data/*.sqlite-*
 data/*.sqlite-journal
 *.log

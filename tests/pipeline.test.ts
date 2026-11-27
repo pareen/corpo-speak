@@ -43,7 +43,7 @@ describe("privacy and reactions", () => {
   it("refuses a Slack opt-out and still scores the person", async () => {
     const store = new Store(":memory:");
     const reply = await runBotCommand(command("optout"), store);
-    expect(reply).toContain("no personal opt-out");
+    expect(reply.text).toContain("no personal opt-out");
     expect(store.isOptedOut("slack", "U1")).toBe(false);
     store.setReactions("slack", "C1", true);
     const decision = await evaluateMessage(incoming("4"), store, { useLlm: false });
@@ -64,7 +64,7 @@ describe("privacy and reactions", () => {
     expect(hidden.recorded).toBe(false);
     expect(store.listItems().map((item) => item.authorId)).not.toContain("U1");
     const back = await runBotCommand({ ...command("optin"), platform: "telegram" }, store);
-    expect(back).toContain("opted back in");
+    expect(back.text).toContain("opted back in");
     expect(store.isOptedOut("telegram", "U1")).toBe(false);
     store.close();
   });
@@ -72,12 +72,12 @@ describe("privacy and reactions", () => {
   it("refuses to enable reactions in a direct message and requires a telegram admin", async () => {
     const store = new Store(":memory:");
     const direct = await runBotCommand({ ...command("enable"), isDirect: true }, store);
-    expect(direct).toContain("channels and groups");
+    expect(direct.text).toContain("channels and groups");
     expect(store.getChannel("slack", "C1").reactionsEnabled).toBe(false);
     const denied = await runBotCommand({ ...command("enable"), platform: "telegram", isAdmin: false }, store);
-    expect(denied).toContain("admin");
+    expect(denied.text).toContain("admin");
     const allowed = await runBotCommand({ ...command("enable"), platform: "telegram", isAdmin: true }, store);
-    expect(allowed).toContain("Reactions are on");
+    expect(allowed.text).toContain("Reactions are on");
     expect(store.getChannel("telegram", "C1").reactionsEnabled).toBe(true);
     store.close();
   });
