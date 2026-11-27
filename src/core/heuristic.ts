@@ -140,8 +140,8 @@ export function evaluateHeuristic(text: string, options: { threshold?: number; c
   const concreteAct = /\b(pause|failed|shipped|cut|decided|raised|hired|fired|launched|broke)\b/i.test(trimmed);
   const askNumber = !number && score >= threshold && !(owner && date && hedgeCount === 0) && !(date && hedgeCount === 0 && concreteAct);
   const questions = directQuestions({ number, date, owner, context: options.context, askNumber });
-  const hiding = hidingLine(trimmed, findings, { number, date, owner, askNumber });
-  const rewrite = roughRewrite(trimmed, { number, date, owner, askNumber });
+  const hiding = hidingLine(trimmed, findings, { number, date, owner, askNumber }, score, threshold);
+  const rewrite = cleanRewrite(trimmed, { number, date, owner, askNumber }, score);
   const dimensions = dimensionsFrom(score, { number, date, owner, candour, nominalRatio, deflection: Boolean(unanswered) });
   return finish(trimmed, score, threshold, "heuristic", mergeFindings(trimmed, dedupe(findings)), hiding, questions, rewrite, options.context, dimensions);
 }
@@ -195,7 +195,16 @@ function directQuestions(facts: { number: boolean; date: boolean; owner: boolean
   return questions.slice(0, 4);
 }
 
-function hidingLine(text: string, findings: Finding[], facts: { number: boolean; date: boolean; owner: boolean; askNumber: boolean }): string {
+function hidingLine(
+  text: string,
+  findings: Finding[],
+  facts: { number: boolean; date: boolean; owner: boolean; askNumber: boolean },
+  score: number,
+  threshold: number,
+): string {
+  if (score < threshold) {
+    return facts.owner || facts.number || facts.date ? "The message states a fact." : "";
+  }
   const quoted = new Map<Tactic, string[]>();
   for (const finding of findings) {
     if (finding.start === 0 && finding.end === text.length) continue;
@@ -208,38 +217,56 @@ function hidingLine(text: string, findings: Finding[], facts: { number: boolean;
   const parts = [...quoted.entries()].map(([tactic, quotes]) => `${tacticLabel(tactic)} (${quotes.map((quote) => `"${quote}"`).join(", ")})`);
   const missing = [!facts.owner ? "the owner" : "", !facts.date ? "the date" : "", facts.askNumber ? "the number" : ""].filter(Boolean);
   if (missing.length > 0) parts.push(`Missing ${missing.join(", ")}.`);
-  if (parts.length === 0) {
-    return facts.number && facts.owner ? "The message states a fact and an owner." : "A hedge is doing the work of a decision.";
-  }
+  if (parts.length === 0) return "The message does not name a decision.";
   return parts.join(". ").replace(/\.\./g, ".");
 }
 
-function roughRewrite(text: string, facts: { number: boolean; date: boolean; owner: boolean; askNumber: boolean }): string {
+function cleanRewrite(text: string, facts: { number: boolean; date: boolean; owner: boolean; askNumber: boolean }, score: number): string {
   const original = text.trim().replace(/\s+/g, " ");
-  if (facts.number && facts.date && facts.owner && !PADDING.test(original) && !HEDGE_PATTERNS.some((hedge) => hedge.re.test(original)) && !PASSIVE.some((item) => item.re.test(original))) {
-    return original;
+  if (score < 40) return original;
+  const passive = passiveTemplate(original);
+  if (passive) return finishRewrite(passive, facts, original);
+  const action = original.match(/\bdo (a|an|the) ([a-z][a-z]+(?: [a-z][a-z]+){0,3})\b/i);
+  if (action) {
+    const topic = action[2].replace(/[.!?].*$/, "").trim();
+    if (topic && !/^(it|this|that)$/i.test(topic)) {
+      return finishRewrite(`[owner] will do ${action[1].toLowerCase()} ${topic} by [date].`, facts, original);
+    }
   }
-  let body = original;
-  body = body.replace(/\b(A|The) decision was made to\b/gi, "[owner] decided to");
-  body = body.replace(/\b(mistakes|errors) were made\b/gi, "[owner] made $1");
-  body = body.replace(/\bit was (decided|determined|agreed|felt)\b/gi, "[owner] $1");
-  body = body.replace(/\blessons were learned\b/gi, "[owner] named the change");
-  for (const hedge of HEDGE_PATTERNS) body = body.replace(hedge.re, " ");
-  body = body.replace(PADDING, " ");
-  body = body.replace(/\b(let's|let us)\b/gi, " ");
-  body = body.replace(/\s+/g, " ").replace(/\s+([,.!?])/g, "$1").trim();
-  let guard = 0;
-  while (guard < 6 && /^(and|so|to|we can|we will|we should)\b[, ]*/i.test(body)) {
-    body = body.replace(/^(and|so|to|we can|we will|we should)\b[, ]*/i, "").trim();
-    guard += 1;
+  const hedged = HEDGE_PATTERNS.some((hedge) => hedge.re.test(original)) || PADDING.test(original);
+  if (!hedged && !PASSIVE.some((item) => item.re.test(original))) return original;
+  if (!hedged) return original;
+  const about = original.match(/\b(?:about|on|for) (?:the |a |an )?([a-z][a-z]+(?: [a-z][a-z]+){0,2})\b/i);
+  const banned = new Set(["options", "this", "that", "it", "synergies", "needle", "timeline", "appropriate", "more", "base", "loop"]);
+  if (about && !banned.has(about[1].toLowerCase())) {
+    return finishRewrite(`[owner] will decide on ${about[1].toLowerCase()} by [date].`, facts, original);
   }
-  if (!facts.owner && !/\[owner\]/i.test(body)) {
-    body = body ? `[owner] ${body.charAt(0).toLowerCase()}${body.slice(1)}` : "[owner] states the fact";
+  return finishRewrite("[owner] will decide by [date].", facts, original);
+}
+
+function passiveTemplate(text: string): string | null {
+  const decision = text.match(/\b(?:a|the) decision was made to\s+([^.]*)/i);
+  if (decision) {
+    const after = text.slice((decision.index ?? 0) + decision[0].length).replace(/^\.\s*/, "").trim();
+    const head = `[owner] decided to ${decision[1].trim()}.`;
+    return after ? `${head} ${/[.!?]$/.test(after) ? after : `${after}.`}` : head;
   }
-  body = body.replace(/\s+/g, " ").trim();
-  if (body && !/[.!?]$/.test(body)) body += ".";
-  if (!facts.date && !/\[date\]/i.test(body)) body = `${body.replace(/[.!?]$/, "")} by [date].`;
-  if (facts.askNumber && !/\[number\]/i.test(body)) body = `${body} The number is [number].`;
+  const mistakes = text.match(/\b(mistakes|errors) were made(?: during ([^.]*))?/i);
+  if (mistakes) {
+    return mistakes[2]
+      ? `[owner] made the ${mistakes[1].toLowerCase()} during ${mistakes[2].trim()}.`
+      : `[owner] made the ${mistakes[1].toLowerCase()}.`;
+  }
+  const itWas = text.match(/\bit was (decided|determined|agreed|felt)(?: that)?\s+([^.]*)/i);
+  if (itWas) return `[owner] ${itWas[1].toLowerCase()} ${itWas[2].trim()}.`;
+  return null;
+}
+
+function finishRewrite(sentence: string, facts: { date: boolean; askNumber: boolean }, original: string): string {
+  let body = sentence.replace(/\s+/g, " ").trim();
+  if (!/[.!?]$/.test(body)) body += ".";
+  if (!facts.date && !DATE.test(original) && !/\[date\]/.test(body)) body = `${body.replace(/[.!?]$/, "")} by [date].`;
+  if (facts.askNumber && !/\[number\]/.test(body)) body += " The number is [number].";
   return body.replace(/\s+/g, " ").trim();
 }
 

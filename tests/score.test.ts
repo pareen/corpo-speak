@@ -45,6 +45,16 @@ describe("structural heuristic", () => {
     expect(analysis.findings.some((finding) => finding.tactic === "deflection")).toBe(true);
   });
 
+  it("rewrites hedges as a sentence, not a splice", async () => {
+    const exploring = await analyzeText("We're exploring options and will share more when appropriate.", { useLlm: false });
+    expect(exploring.rewrite).toBe("[owner] will decide by [date]. The number is [number].");
+    expect(exploring.rewrite).not.toMatch(/we're and will/i);
+    const circle = await analyzeText("Let's circle back and leverage our synergies to move the needle.", { useLlm: false });
+    expect(circle.rewrite.startsWith("[owner] will ")).toBe(true);
+    expect(circle.rewrite).not.toMatch(/\bleverage\b/i);
+    expect(circle.rewrite).toMatch(/\.$/);
+  });
+
   it("flags a passive decision that has a date and no owner", async () => {
     const analysis = await analyzeText("A decision was made to pause deploys. The pause lasts through Friday.", { useLlm: false });
     expect(analysis.flagged).toBe(true);
@@ -60,6 +70,8 @@ describe("structural heuristic", () => {
     const analysis = await analyzeText(DIRECT, { useLlm: false });
     expect(analysis.score).toBeLessThan(40);
     expect(analysis.hiding).not.toContain("the number");
+    expect(analysis.hiding).not.toContain("A hedge is doing the work of a decision");
+    expect(analysis.rewrite).toBe(DIRECT);
     expect(analysis.rewrite).not.toContain("[number]");
   });
 

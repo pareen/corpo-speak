@@ -48,7 +48,7 @@ describe("per-message rewrite", () => {
     const second = await analyzeText("Mistakes were made during the rollout.", { useLlm: false });
     expect(first.hiding).not.toBe(second.hiding);
     expect(first.rewrite).not.toBe(second.rewrite);
-    expect(first.rewrite).toContain("deep dive");
+    expect(first.rewrite).toBe("[owner] will do a deep dive by [date]. The number is [number].");
     expect(first.rewrite).toContain("[owner]");
     expect(first.rewrite).toContain("[date]");
     expect(second.rewrite).toContain("rollout");
