@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Corpo Speak. Say the thing.</title>
 <meta name="description" content="Evasive workplace writing hides the owner, the number, and the bad news. Fork the detector and run it on your own Slack, Telegram, and model.">
+<link rel="icon" href="/favicon.svg">
 <style>
   :root {
     --bg: #12110e;
@@ -29,7 +30,7 @@
       var(--bg);
   }
   a { color: inherit; }
-  header, main { width: min(1080px, calc(100% - 32px)); margin: 0 auto; }
+  header, main { width: min(1180px, calc(100% - 48px)); margin: 0 auto; }
   header { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; gap: 16px; }
   .mark { font-family: ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.16em; font-size: 12px; color: var(--dart); }
   nav { display: flex; gap: 16px; font-size: 14px; }
@@ -45,7 +46,7 @@
     line-height: 0.9;
   }
   h1 em { font-style: italic; color: var(--dart); }
-  .dek { max-width: 38rem; font-size: 20px; color: var(--muted); margin: 18px 0 0; }
+  .dek { max-width: 48rem; font-size: 21px; color: var(--muted); margin: 18px 0 0; }
   .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
   .btn, button.btn {
     appearance: none;
@@ -105,10 +106,18 @@
     background: #100e0c;
     border-radius: 12px;
     padding: 12px;
-    overflow: auto;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
     color: var(--good);
+    font-size: 15px;
   }
   footer { border-top: 1px solid var(--line); margin-top: 20px; padding: 18px 0 32px; color: var(--muted); font-size: 13px; }
+  @media (min-width: 1100px) {
+    body { font-size: 18px; }
+    .dek { font-size: 22px; }
+    article.card p, .fine { font-size: 16px; }
+  }
   @media (max-width: 800px) {
     .grid, .split, .host { grid-template-columns: 1fr; }
     header { align-items: flex-start; flex-direction: column; }
@@ -146,8 +155,6 @@
     <p class="dek">That is what Corpo Speak Detector is for. Run it on your own Slack or Telegram. Publish your culture card to the board. Show candidates how your team actually communicates.</p>
     <div class="row">
       <a class="btn" href="board.html">See the board</a>
-      <a class="btn ghost" data-repo-link href="https://github.com/pareen/corpo-speak/fork">Fork it and run it</a>
-      <a class="btn ghost" href="install.html">Install without being technical</a>
     </div>
   </section>
 
@@ -208,7 +215,6 @@
     <h2>The culture board.</h2>
     <p class="dek">Run the bot in your Slack or Telegram. When the sample is big enough, click Publish. The board stores the totals, the period, the sample size, the company, the site, the logo, whether you're hiring, and the card image. Message text never leaves your instance.</p>
     <div class="row">
-      <a class="btn" href="board.html">See the board</a>
       <a class="btn ghost" data-repo-link href="https://github.com/pareen/corpo-speak/fork">Fork, run, click publish</a>
     </div>
   </section>
@@ -218,7 +224,7 @@
       <h2>Your org. Your keys. Your database.</h2>
       <p class="dek">Fork the repo. Point it at your Slack app, your Telegram bot, and your own OpenAI-compatible model, including one running on your network. If you set no database, it scores and reacts and stores nothing. SQLite for a box you control. Your own Postgres URL if you want a serverless leaderboard.</p>
       <div class="row">
-        <a class="btn" id="deploy-link" href="https://vercel.com/new/clone?repository-url=https://github.com/pareen/corpo-speak&amp;project-name=corpo-speak&amp;env=CORPO_LLM_API_KEY,CORPO_LLM_BASE_URL,SLACK_BOT_TOKEN,SLACK_SIGNING_SECRET,SLACK_REACTION_CHANNELS,TELEGRAM_BOT_TOKEN,TELEGRAM_WEBHOOK_SECRET,TELEGRAM_REACTION_CHATS,CORPO_ORG_NAME,CORPO_ORG_WEBSITE,CORPO_CAREERS_URL,CORPO_DATABASE_URL">Deploy with Vercel</a>
+        <a class="btn" id="deploy-link" href="https://vercel.com/new/clone?repository-url=https://github.com/pareen/corpo-speak&amp;project-name=corpo-speak&amp;env=CORPO_LLM_API_KEY,CORPO_LLM_BASE_URL,CORPO_LLM_MODEL,CORPO_LLM_PREFILTER,CORPO_THRESHOLD,CORPO_STORAGE,CORPO_RETENTION,CORPO_RETENTION_DAYS,CORPO_DATABASE_URL,SLACK_BOT_TOKEN,SLACK_SIGNING_SECRET,SLACK_REACTION,SLACK_REACTION_CHANNELS,TELEGRAM_BOT_TOKEN,TELEGRAM_WEBHOOK_SECRET,TELEGRAM_REACTION,TELEGRAM_REACTION_CHATS,CORPO_ORG_NAME,CORPO_ORG_WEBSITE,CORPO_ORG_SECTOR,CORPO_ORG_LOGO,CORPO_HIRING,CORPO_CAREERS_URL,CORPO_PUBLIC_URL,CORPO_BOARD_URL,BLOB_READ_WRITE_TOKEN">Deploy with Vercel</a>
         <a class="btn ghost" href="report.html">Sample report</a>
       </div>
       <p class="fine" style="margin-top:12px">The Vercel button imports a Git repository into <em>your</em> account. This demo site is not a dependency of the code. Setup for Slack, Telegram, Docker, and retention is in <span class="path">SELF_HOSTING.md</span>.</p>
@@ -233,9 +239,9 @@ CORPO_DB_PATH=./data/corpo.sqlite \
   </section>
 </main>
 <footer>
-  <div style="width:min(1080px,calc(100% - 32px));margin:0 auto">
+  <div style="width:min(1180px,calc(100% - 48px));margin:0 auto">
     No analytics. No third-party scripts. The model request, if you configure one, goes only to the endpoint in your environment.
-    <div style="margin-top:8px">Made by <a href="https://x.com/pareenl" target="_blank" rel="noopener">@pareen</a></div>
+    <div style="margin-top:8px">Made by <a href="https://x.com/pareen" target="_blank" rel="noopener">@pareen</a></div>
   </div>
 </footer>
 <script src="/site-config.js"></script>
@@ -245,7 +251,7 @@ CORPO_DB_PATH=./data/corpo.sqlite \
     for (const link of document.querySelectorAll("[data-repo-link]")) link.href = repoUrl + "/fork";
     const deploy = document.getElementById("deploy-link");
     if (deploy) {
-      const env = "CORPO_LLM_API_KEY,CORPO_LLM_BASE_URL,SLACK_BOT_TOKEN,SLACK_SIGNING_SECRET,SLACK_REACTION_CHANNELS,TELEGRAM_BOT_TOKEN,TELEGRAM_WEBHOOK_SECRET,TELEGRAM_REACTION_CHATS,CORPO_ORG_NAME,CORPO_ORG_WEBSITE,CORPO_CAREERS_URL,CORPO_DATABASE_URL";
+      const env = "CORPO_LLM_API_KEY,CORPO_LLM_BASE_URL,CORPO_LLM_MODEL,CORPO_LLM_PREFILTER,CORPO_THRESHOLD,CORPO_STORAGE,CORPO_RETENTION,CORPO_RETENTION_DAYS,CORPO_DATABASE_URL,SLACK_BOT_TOKEN,SLACK_SIGNING_SECRET,SLACK_REACTION,SLACK_REACTION_CHANNELS,TELEGRAM_BOT_TOKEN,TELEGRAM_WEBHOOK_SECRET,TELEGRAM_REACTION,TELEGRAM_REACTION_CHATS,CORPO_ORG_NAME,CORPO_ORG_WEBSITE,CORPO_ORG_SECTOR,CORPO_ORG_LOGO,CORPO_HIRING,CORPO_CAREERS_URL,CORPO_PUBLIC_URL,CORPO_BOARD_URL,BLOB_READ_WRITE_TOKEN";
       deploy.href = "https://vercel.com/new/clone?repository-url=" + encodeURIComponent(repoUrl) + "&project-name=corpo-speak&env=" + env;
     }
   }

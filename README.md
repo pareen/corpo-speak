@@ -8,9 +8,9 @@ Scores workplace writing for evasion: no owner, no date, no number, buried bad n
 
 Repo: https://github.com/pareen/corpo-speak · Fork: https://github.com/pareen/corpo-speak/fork
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/pareen/corpo-speak&project-name=corpo-speak&env=CORPO_LLM_API_KEY,CORPO_LLM_BASE_URL,SLACK_BOT_TOKEN,SLACK_SIGNING_SECRET,SLACK_REACTION_CHANNELS,TELEGRAM_BOT_TOKEN,TELEGRAM_WEBHOOK_SECRET,TELEGRAM_REACTION_CHATS,CORPO_ORG_NAME,CORPO_ORG_WEBSITE,CORPO_CAREERS_URL,CORPO_DATABASE_URL)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/pareen/corpo-speak&project-name=corpo-speak&env=CORPO_LLM_API_KEY,CORPO_LLM_BASE_URL,CORPO_LLM_MODEL,CORPO_LLM_PREFILTER,CORPO_THRESHOLD,CORPO_STORAGE,CORPO_RETENTION,CORPO_RETENTION_DAYS,CORPO_DATABASE_URL,SLACK_BOT_TOKEN,SLACK_SIGNING_SECRET,SLACK_REACTION,SLACK_REACTION_CHANNELS,TELEGRAM_BOT_TOKEN,TELEGRAM_WEBHOOK_SECRET,TELEGRAM_REACTION,TELEGRAM_REACTION_CHATS,CORPO_ORG_NAME,CORPO_ORG_WEBSITE,CORPO_ORG_SECTOR,CORPO_ORG_LOGO,CORPO_HIRING,CORPO_CAREERS_URL,CORPO_PUBLIC_URL,CORPO_BOARD_URL,BLOB_READ_WRITE_TOKEN)
 
-The public page explains the cost of evasive writing and lets you paste a message. A sample leaderboard is at `report.html` after `npm run demo`.
+`/` on the public site is the landing page. A sample leaderboard is at `report.html` after `npm run demo`.
 
 ![Sample report from the demo corpus](docs/report-preview.png)
 
@@ -24,12 +24,13 @@ npm run build
 node dist/cli.js check "Let's circle back and leverage our synergies to move the needle"
 ```
 
-That flags the sentence. It names no owner, no date, and no number. The direct version tells you what is missing. With no API key this is the structural heuristic. Set `CORPO_LLM_API_KEY` and the model judges the whole message.
+That flags the sentence. It names no owner, no date, and no number. The direct version tells you what is missing. With no API key and no `CORPO_LLM_BASE_URL` this is the structural heuristic. Set `CORPO_LLM_API_KEY`, or set `CORPO_LLM_BASE_URL` alone for a local server, and the model judges the whole message. A timeout falls back to the heuristic.
 
 ```bash
 npm run demo
-open reports/demo.html
 ```
+
+Then open `reports/demo.html` in a browser (`xdg-open` on Linux, `open` on macOS, `start` on Windows).
 
 `npm run demo` loads 47 sample messages and writes `reports/demo.md`, `reports/demo.html`, `reports/demo.csv`, and `reports/demo-items.csv`. `corpo report` does the same load automatically when the database is empty.
 
@@ -111,6 +112,8 @@ node dist/cli.js scan ./notes.docx
 node dist/cli.js scan ./brief.pdf
 node dist/cli.js scan "https://docs.google.com/document/d/DOC_ID/edit"
 node dist/cli.js report --platform slack --from 2026-10-01 --format all --out reports/q4
+node dist/cli.js card 30d              # culture card from the last 30 days
+node dist/cli.js card 30d --publish
 node dist/cli.js seed                  # add the demo corpus
 node dist/cli.js seed --reset          # wipe the database, then add it
 node dist/cli.js slack
@@ -125,11 +128,11 @@ node dist/cli.js mcp --http 8787       # Streamable HTTP
 
 ## Privacy
 
-Reactions are off until someone opts a channel in. Scoring for the local report still happens.
+Reactions are on in every channel the bot is invited to. An admin can turn them off for one channel. Leave `SLACK_REACTION_CHANNELS` and `TELEGRAM_REACTION_CHATS` unset (or set them to `*`) for that default. Set a comma-separated list of ids to restrict it, or `none` to react nowhere.
 
-- Slack: `/corpo enable` and `/corpo disable` in a channel. Restrict who can run the slash command in the Slack app settings if you do not want every member to flip it.
+- Slack: `/corpo enable` and `/corpo disable` in a channel. Only a workspace admin (`users.info` `is_admin` or `is_owner`) can run them.
 - Telegram: `/enable` and `/disable` work only for a group admin.
-- Telegram: `/optout` deletes that person's stored messages on this deployment. Slack has no personal opt-out. Reactions there are on or off for the whole channel.
+- Telegram: `/optout` deletes that person's stored messages on this deployment. Slack does not have that command.
 - `/corpo threshold 55` sets a channel flag line. `threshold default` returns to `CORPO_THRESHOLD`. On Telegram, only an admin can change it.
 
 Reports omit opted-out people. The weekly Slack post is a separate switch: it runs only if `SLACK_WEEKLY_CHANNEL` is set.
@@ -138,22 +141,22 @@ Reports omit opted-out people. The weekly Slack post is a separate switch: it ru
 
 Socket Mode, so the bot does not need a public URL.
 
-1. Go to [api.slack.com/apps](https://api.slack.com/apps) → **Create New App** → **From a manifest**. Paste `slack/manifest.yml`.
+1. Go to [api.slack.com/apps](https://api.slack.com/apps) → **Create New App** → **From a manifest**. For this long-running bot, paste `slack/manifest.socket.yml`.
 2. Install the app to the workspace. Copy the **Bot User OAuth Token** (`xoxb-…`) to `SLACK_BOT_TOKEN`.
-3. **Basic Information → App-level tokens → Generate Token and Scopes**, with the scope `connections:write`. Copy the `xapp-…` token to `SLACK_APP_TOKEN`. The manifest turns Socket Mode on; this token is what the socket uses.
+3. **Basic Information → App-level tokens → Generate Token and Scopes**, with the scope `connections:write`. Copy the `xapp-…` token to `SLACK_APP_TOKEN`. That manifest turns Socket Mode on; this token is what the socket uses.
 4. Invite **@Corpo Speak** to a channel.
 5. `node dist/cli.js slack`
-6. In that channel, `/corpo enable`.
+6. Flagged messages get `:dart:` in every channel the bot is in. A workspace admin runs `/corpo disable` to turn that off for one channel.
 
 Bot scopes in the manifest:
 
 - `channels:history`, `groups:history`, `im:history`, `mpim:history` — read messages where the bot has been added
 - `channels:read`, `groups:read`, `im:read`, `mpim:read`, `users:read` — names for the report
 - `chat:write` — the optional weekly digest
-- `reactions:write` — the emoji, only after `/corpo enable`
+- `reactions:write` — the emoji
 - `commands` — `/corpo`
 
-`/corpo` subcommands: `check <text>`, `report [channel] [period]`, `enable`, `disable`, `threshold <n>`, `help`. There is no opt-out. Periods look like `7d`, `30d`, `90d`, or `ever`. `report all` is every channel. Replies are ephemeral. The default reaction is `:dart:` (`SLACK_REACTION`, name only, no colons). A custom emoji name works if the workspace has it. Unknown names fall back only if you set `dart`.
+`/corpo` subcommands: `check <text>`, `card [period]`, `publish [period]`, `report [channel] [period]`, `enable`, `disable`, `threshold <n>`, `help`. Periods look like `7d`, `30d`, `90d`, or `ever`. `report all` is every channel. Replies are ephemeral. The default reaction is `:dart:` (`SLACK_REACTION`, name only, no colons). A custom emoji name works if the workspace has it. Unknown names fall back only if you set `dart`. `enable` and `disable` require a workspace admin.
 
 Set `SLACK_WEEKLY_CHANNEL` to a channel ID (`C…`) to post last week's leaderboard once during `SLACK_WEEKLY_HOUR` (default 9) on `SLACK_WEEKLY_WEEKDAY` (1 = Monday) in `SLACK_TIMEZONE`.
 
@@ -162,9 +165,9 @@ Set `SLACK_WEEKLY_CHANNEL` to a channel ID (`C…`) to post last week's leaderbo
 1. Message [@BotFather](https://t.me/BotFather), `/newbot`, and put the token in `TELEGRAM_BOT_TOKEN`.
 2. `/setprivacy`, choose the bot, **Disable**. Privacy mode hides ordinary group messages from the bot. Turning it off, or making the bot a group admin, is what lets it score the room. Then remove and re-add the bot so Telegram applies the change.
 3. `node dist/cli.js telegram`
-4. In the group, an admin runs `/enable`.
+4. Flagged messages get 👀 in every group the bot is in. An admin runs `/disable` to turn that off for one group.
 
-Commands: `/check`, `/report`, `/enable`, `/disable`, `/optout`, `/optin`, `/threshold`, `/help`.
+Commands: `/check`, `/card`, `/publish`, `/report`, `/enable`, `/disable`, `/optout`, `/optin`, `/threshold`, `/help`.
 
 Flagged messages get a reaction via `setMessageReaction`. The default is 👀. 🎯 is not in Telegram's reaction set. It is only valid as a dice emoji. `TELEGRAM_REACTION` must be one of 👀 🤔 🤨 🔥 💯 🤯 👎 🤝. A group that has disabled reactions will reject the call. The message is still scored and the error is logged.
 
@@ -252,15 +255,17 @@ MCP is published on port 8787. The bots exit on startup if their tokens are blan
 
 ## Storage
 
-Messages land in SQLite at `CORPO_DB_PATH` (default `./data/corpo.sqlite`), with WAL and a busy timeout so the bots and MCP can share the file. Each row has platform, channel, author id, display name, time, text, score, phrases, and translation. `src/storage/db.ts` is the only place that talks to SQL. Swap it if you outgrow one file.
+The CLI uses SQLite at `CORPO_DB_PATH`, default `./data/corpo.sqlite`, with WAL and a busy timeout so the bots and MCP can share the file. Set `CORPO_DATABASE_URL` and `auto` uses Postgres instead, including on the webhook host. Each row has platform, channel, author id, display name, time, text, score, phrases, and translation. `scores` retention keeps the author, the score, the tactics, and spans capped at 80 characters, never the full message or the rewrite.
 
 ## Vercel
 
-The static report and the stateless HTTP API deploy as Vercel functions. The demo leaderboard is scored in memory from the seed corpus. SQLite is not used there, so messages received by the webhooks are not kept.
+`/` is the landing page. The HTML report, the paste box, and the HTTP API deploy as Vercel functions. SQLite is not used there. Set `CORPO_DATABASE_URL` (a free Postgres from [Neon](https://neon.tech) works) and the webhook stores messages in that database, respects `CORPO_RETENTION`, and `/corpo card`, `/report`, and `/publish` use those rows. Without the URL, the bot still scores and reacts, and the card command says what to add.
+
+`BLOB_READ_WRITE_TOKEN` is only needed if this deployment hosts its own board. Leave it blank when you publish cards to the shared board.
 
 | URL | What it does |
 | --- | --- |
-| `/` | The sample HTML report |
+| `/` | Landing page |
 | `POST /api/check` | JSON `{ "text": "..." }`. Also `GET /api/check?text=` |
 | `GET /api/report` | Demo leaderboard as JSON. `?format=md` returns Markdown |
 | `POST /api/mcp` and `POST /mcp` | Stateless MCP Streamable HTTP (JSON-RPC) |
@@ -272,12 +277,15 @@ Set these on the Vercel project, not in a file on the deployment machine:
 
 - `SLACK_SIGNING_SECRET` so Slack requests are verified
 - `SLACK_BOT_TOKEN` if reactions should be added
-- `SLACK_REACTION_CHANNELS` — comma-separated channel IDs, or `*`. Empty means never react
+- `CORPO_DATABASE_URL` — Postgres. Required for cards and live reports. [Neon](https://neon.tech) has a free database
+- `CORPO_RETENTION` — `full`, `scores`, or `none`
+- `SLACK_REACTION_CHANNELS` — unset or `*` reacts everywhere the bot is invited. A list of channel IDs restricts that. `none` reacts nowhere
 - `TELEGRAM_BOT_TOKEN`
 - `TELEGRAM_WEBHOOK_SECRET` — required; the route rejects updates without it
-- `TELEGRAM_REACTION_CHATS` — chat IDs, or `*`
+- `TELEGRAM_REACTION_CHATS` — same rule as the Slack list
+- `BLOB_READ_WRITE_TOKEN` — only to host your own board
 
-After the deployment URL exists, point Slack's Event Subscriptions request URL at `https://<host>/api/slack/events` and the `/corpo` command request URL at `https://<host>/api/slack/command`. Turn Socket Mode off for that app. Then:
+Create the Slack app from `slack/manifest.webhook.yml`. Replace every `YOUR-HOST` with the deployment origin before you paste it. Socket Mode stays off. The long-running bot uses `slack/manifest.socket.yml` instead. Then:
 
 ```bash
 curl "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/setWebhook" \
@@ -285,7 +293,7 @@ curl "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/setWebhook" \
   -d "secret_token=$TELEGRAM_WEBHOOK_SECRET"
 ```
 
-`corpo slack` (Socket Mode) and `corpo telegram` (long polling) still need a process that stays up: your machine, Docker, or another host. So does a leaderboard that includes messages people actually sent. The weekly Slack digest is part of that process too.
+`corpo slack` (Socket Mode) and `corpo telegram` (long polling) still need a process that stays up: your machine, Docker, or another host. The weekly Slack digest is part of that process too. A webhook deployment with `CORPO_DATABASE_URL` stores live messages itself.
 
 ## Tests
 
@@ -293,4 +301,4 @@ curl "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/setWebhook" \
 npm test
 ```
 
-The suite covers the scorer (including the canonical sentence and the LLM fallback), the report math and the three exports, opt-in reactions and opt-out deletion, document and PDF reading, the weekly clock, the MCP tools over an in-memory transport, HTTP `/health`, and the CLI.
+The suite covers the scorer (including the canonical sentence and the LLM fallback), the report math and the three exports, channel reactions and Telegram deletion, document and PDF reading, the weekly clock, the MCP tools over an in-memory transport, HTTP `/health` on an ephemeral port, and the CLI.

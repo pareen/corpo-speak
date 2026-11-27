@@ -1,6 +1,6 @@
 rank,author_name,author_id,platforms,messages,avg_score,flag_rate,flagged,load,pattern,top_tactic,top_tactic_count
 1,Dana Cho,U_DANA,slack|document,10,68,0.9000,9,680,mostly avoids ownership,no_owner,6
-2,Lina Ortega,U_LINA,slack|document,8,66,1.0000,8,528,mostly avoids ownership,no_owner,6
+2,Lina Ortega,U_LINA,slack|document,8,74.3,1.0000,8,594,mostly avoids ownership,no_owner,6
 3,Marcus Hale,U_MARCUS,slack|document,9,40.2,0.5556,5,362,mostly avoids ownership,no_owner,5
 4,Chris Adelman,U_CHRIS,slack,5,49.2,0.8000,4,246,mostly avoids ownership,no_owner,5
 5,Priya Shah,U_PRIYA,slack,6,40.7,0.6667,4,244,mostly avoids ownership,no_owner,4

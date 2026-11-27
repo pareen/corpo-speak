@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-27T16:32:39.503Z",
+  "generatedAt": "2026-11-27T17:12:57.970Z",
   "filter": {},
   "filterLabel": "all platforms · all time",
   "threshold": 40,
@@ -7,9 +7,9 @@
     "messages": 47,
     "flagged": 33,
     "flagRate": 0.7021276595744681,
-    "avgScore": 49.276595744680854,
+    "avgScore": 50.680851063829785,
     "people": 7,
-    "load": 2316
+    "load": 2382
   },
   "people": [
     {
@@ -44,7 +44,7 @@
       "worst": [
         {
           "text": "Let's circle back and take this offline so we can do a deep dive on the low-hanging fruit.",
-          "rewrite": "Let's circle back and take this offline so we can do a deep dive on the low-hanging fruit. [owner] owns this by [date]. The number is [number].",
+          "rewrite": "[owner] do a deep dive on the low-hanging fruit by [date]. The number is [number].",
           "hiding": "hedges the commitment (\"circle back\", \"take this offline\"). Missing the owner, the date, the number.",
           "score": 100,
           "findings": [
@@ -60,11 +60,11 @@
           "authorId": "U_DANA",
           "platform": "slack",
           "channelName": "#leadership",
-          "timestamp": 1793112000000
+          "timestamp": 1794156457143
         },
         {
           "text": "Let's circle back and leverage our synergies to move the needle.",
-          "rewrite": "Let's circle back and leverage our synergies to move the needle. [owner] owns this by [date]. The number is [number].",
+          "rewrite": "[owner] leverage our synergies to move the needle by [date]. The number is [number].",
           "hiding": "hedges the commitment (\"circle back\"). Missing the owner, the date, the number.",
           "score": 80,
           "findings": [
@@ -80,11 +80,11 @@
           "authorId": "U_DANA",
           "platform": "slack",
           "channelName": "#leadership",
-          "timestamp": 1795537200000
+          "timestamp": 1795796400000
         },
         {
           "text": "Going forward, leaders should socialize this with stakeholders and align on the north star.",
-          "rewrite": "Going forward, leaders should socialize this with stakeholders and align on the north star. [owner] owns this by [date]. The number is [number].",
+          "rewrite": "[owner] , leaders should socialize this with stakeholders and align on the north star by [date]. The number is [number].",
           "hiding": "hedges the commitment (\"Going forward\"). Missing the owner, the date, the number.",
           "score": 80,
           "findings": [
@@ -100,58 +100,44 @@
           "authorId": "U_DANA",
           "platform": "document",
           "channelName": "Q3 Strategy Memo",
-          "timestamp": 1793779800000
+          "timestamp": 1794594157143
         }
       ],
       "trend": [
         {
-          "bucket": "Oct 12",
-          "start": 1791763200000,
-          "avgScore": 60,
-          "count": 1,
-          "flagged": 1
-        },
-        {
-          "bucket": "Oct 19",
-          "start": 1792368000000,
-          "avgScore": 60,
-          "count": 1,
-          "flagged": 1
-        },
-        {
           "bucket": "Oct 26",
           "start": 1792972800000,
-          "avgScore": 100,
+          "avgScore": 60,
           "count": 1,
           "flagged": 1
         },
         {
           "bucket": "Nov 2",
           "start": 1793577600000,
+          "avgScore": 80,
+          "count": 2,
+          "flagged": 2
+        },
+        {
+          "bucket": "Nov 9",
+          "start": 1794182400000,
           "avgScore": 63,
           "count": 4,
           "flagged": 3
         },
         {
-          "bucket": "Nov 9",
-          "start": 1794182400000,
-          "avgScore": 68,
-          "count": 1,
-          "flagged": 1
-        },
-        {
           "bucket": "Nov 16",
           "start": 1794787200000,
-          "avgScore": 60,
+          "avgScore": 68,
           "count": 1,
           "flagged": 1
         },
         {
           "bucket": "Nov 23",
           "start": 1795392000000,
-          "avgScore": 80,
-          "count": 1,
-          "flagged": 1
+          "avgScore": 70,
+          "count": 2,
+          "flagged": 2
         }
       ]
     },
@@ -169,8 +155,8 @@
       "count": 8,
       "flagged": 8,
       "flagRate": 1,
-      "avgScore": 66,
-      "load": 528,
+      "avgScore": 74.25,
+      "load": 594,
       "pattern": "mostly avoids ownership",
       "topTactics": [
         {
@@ -187,9 +173,9 @@
       "worst": [
         {
           "text": "Thanks for your patience as steps are being taken on the payroll miss.",
-          "rewrite": "Thanks for your patience as steps are being taken on the payroll miss. [owner] owns this by [date]. The number is [number].",
+          "rewrite": "[owner] as steps are being taken on the payroll miss by [date]. The number is [number].",
           "hiding": "buries the bad news (\"steps are being taken\"). pads instead of deciding (\"Thanks for your patience\"). Missing the owner, the date, the number.",
-          "score": 76,
+          "score": 98,
           "findings": [
             {
               "text": "Thanks for your patience as steps are being taken on the payroll miss.",
@@ -203,13 +189,13 @@
           "authorId": "U_LINA",
           "platform": "slack",
           "channelName": "#leadership",
-          "timestamp": 1795513800000
+          "timestamp": 1795773000000
         },
         {
           "text": "Mistakes were made during the rollout, and lessons were learned.",
-          "rewrite": "Mistakes were made during the rollout, and lessons were learned. [owner] owns this by [date]. The number is [number].",
+          "rewrite": "[owner] made Mistakes during the rollout, and [owner] named the change by [date]. The number is [number].",
           "hiding": "avoids ownership (\"Mistakes were made\"). buries the bad news (\"lessons were learned\"). Missing the owner, the date, the number.",
-          "score": 76,
+          "score": 98,
           "findings": [
             {
               "text": "Mistakes were made during the rollout, and lessons were learned.",
@@ -223,13 +209,13 @@
           "authorId": "U_LINA",
           "platform": "slack",
           "channelName": "#leadership",
-          "timestamp": 1792765200000
+          "timestamp": 1793915800000
         },
         {
           "text": "It was decided that the offsite will be paused.",
-          "rewrite": "It was decided that the offsite will be paused. [owner] owns this by [date]. The number is [number].",
+          "rewrite": "[owner] decided that the offsite will be paused by [date]. The number is [number].",
           "hiding": "avoids ownership (\"It was decided\"). Missing the owner, the date, the number.",
-          "score": 68,
+          "score": 90,
           "findings": [
             {
               "text": "It was decided that the offsite will be paused.",
@@ -243,58 +229,44 @@
           "authorId": "U_LINA",
           "platform": "slack",
           "channelName": "#leadership",
-          "timestamp": 1794834900000
+          "timestamp": 1795340978571
         }
       ],
       "trend": [
         {
-          "bucket": "Oct 12",
-          "start": 1791763200000,
+          "bucket": "Oct 26",
+          "start": 1792972800000,
           "avgScore": 60,
           "count": 1,
           "flagged": 1
         },
         {
-          "bucket": "Oct 19",
-          "start": 1792368000000,
-          "avgScore": 76,
-          "count": 1,
-          "flagged": 1
-        },
-        {
-          "bucket": "Oct 26",
-          "start": 1792972800000,
-          "avgScore": 0,
-          "count": 0,
-          "flagged": 0
-        },
-        {
           "bucket": "Nov 2",
           "start": 1793577600000,
-          "avgScore": 68,
+          "avgScore": 98,
           "count": 1,
           "flagged": 1
         },
         {
           "bucket": "Nov 9",
           "start": 1794182400000,
-          "avgScore": 60,
+          "avgScore": 68,
           "count": 1,
           "flagged": 1
         },
         {
           "bucket": "Nov 16",
           "start": 1794787200000,
-          "avgScore": 62.666666666666664,
-          "count": 3,
-          "flagged": 3
+          "avgScore": 75,
+          "count": 2,
+          "flagged": 2
         },
         {
           "bucket": "Nov 23",
           "start": 1795392000000,
-          "avgScore": 76,
-          "count": 1,
-          "flagged": 1
+          "avgScore": 72.66666666666667,
+          "count": 3,
+          "flagged": 3
         }
       ]
     },
@@ -335,7 +307,7 @@
       "worst": [
         {
           "text": "We'll circle back on hiring after we close the loop with finance.",
-          "rewrite": "We'll circle back on hiring after we close the loop with finance. [owner] owns this by [date]. The number is [number].",
+          "rewrite": "[owner] we'll on hiring after we close the loop with finance by [date]. The number is [number].",
           "hiding": "hedges the commitment (\"circle back\"). Missing the owner, the date, the number.",
           "score": 80,
           "findings": [
@@ -351,11 +323,11 @@
           "authorId": "U_MARCUS",
           "platform": "document",
           "channelName": "All-hands script",
-          "timestamp": 1794384300000
+          "timestamp": 1795011250000
         },
         {
           "text": "Quick level set: the deliverable slips unless we touch base Friday.",
-          "rewrite": "Quick level set: the deliverable slips unless we touch base Friday. [owner] owns the next step. The number is [number].",
+          "rewrite": "[owner] quick level set: the deliverable slips unless we Friday. The number is [number].",
           "hiding": "hedges the commitment (\"touch base\"). Missing the owner, the number.",
           "score": 64,
           "findings": [
@@ -371,11 +343,11 @@
           "authorId": "U_MARCUS",
           "platform": "slack",
           "channelName": "#product",
-          "timestamp": 1793182500000
+          "timestamp": 1794189235714
         },
         {
           "text": "Can we table this until the cadence review?",
-          "rewrite": "Can we table this until the cadence review? [owner] owns this by [date]. The number is [number].",
+          "rewrite": "[owner] can we table this until the cadence review by [date]. The number is [number].",
           "hiding": "Missing the owner, the date, the number.",
           "score": 60,
           "findings": [
@@ -391,51 +363,37 @@
           "authorId": "U_MARCUS",
           "platform": "slack",
           "channelName": "#product",
-          "timestamp": 1794501600000
+          "timestamp": 1795123142857
         }
       ],
       "trend": [
         {
-          "bucket": "Oct 12",
-          "start": 1791763200000,
+          "bucket": "Oct 26",
+          "start": 1792972800000,
           "avgScore": 12,
           "count": 2,
           "flagged": 0
         },
         {
-          "bucket": "Oct 19",
-          "start": 1792368000000,
+          "bucket": "Nov 2",
+          "start": 1793577600000,
           "avgScore": 60,
           "count": 1,
           "flagged": 1
         },
         {
-          "bucket": "Oct 26",
-          "start": 1792972800000,
-          "avgScore": 64,
-          "count": 1,
-          "flagged": 1
-        },
-        {
-          "bucket": "Nov 2",
-          "start": 1793577600000,
-          "avgScore": 0,
-          "count": 1,
-          "flagged": 0
-        },
-        {
           "bucket": "Nov 9",
           "start": 1794182400000,
-          "avgScore": 66.66666666666667,
-          "count": 3,
-          "flagged": 3
+          "avgScore": 32,
+          "count": 2,
+          "flagged": 1
         },
         {
           "bucket": "Nov 16",
           "start": 1794787200000,
-          "avgScore": 0,
-          "count": 0,
-          "flagged": 0
+          "avgScore": 66.66666666666667,
+          "count": 3,
+          "flagged": 3
         },
         {
           "bucket": "Nov 23",
@@ -471,7 +429,7 @@
       "worst": [
         {
           "text": "We create a win-win by leveraging the whitespace in mid-market.",
-          "rewrite": "We create a win-win by leveraging the whitespace in mid-market. [owner] owns this by [date]. The number is [number].",
+          "rewrite": "[owner] we create a win-win by leveraging the whitespace in mid-market by [date]. The number is [number].",
           "hiding": "Missing the owner, the date, the number.",
           "score": 60,
           "findings": [
@@ -487,11 +445,11 @@
           "authorId": "U_CHRIS",
           "platform": "slack",
           "channelName": "#sales",
-          "timestamp": 1794924300000
+          "timestamp": 1795405707143
         },
         {
           "text": "Let's run it up the flagpole and get mindshare with the buyer.",
-          "rewrite": "Let's run it up the flagpole and get mindshare with the buyer. [owner] owns this by [date]. The number is [number].",
+          "rewrite": "[owner] run it up the flagpole and get mindshare with the buyer by [date]. The number is [number].",
           "hiding": "Missing the owner, the date, the number.",
           "score": 60,
           "findings": [
@@ -507,11 +465,11 @@
           "authorId": "U_CHRIS",
           "platform": "slack",
           "channelName": "#sales",
-          "timestamp": 1794311700000
+          "timestamp": 1794974921429
         },
         {
           "text": "This is a best-in-class, world-class, truly transformative platform.",
-          "rewrite": "This is a best-in-class, world-class, truly transformative platform. [owner] owns this by [date]. The number is [number].",
+          "rewrite": "[owner] this is a best-in-class, world-class, truly transformative platform by [date]. The number is [number].",
           "hiding": "Missing the owner, the date, the number.",
           "score": 60,
           "findings": [
@@ -527,41 +485,34 @@
           "authorId": "U_CHRIS",
           "platform": "slack",
           "channelName": "#sales",
-          "timestamp": 1793121900000
+          "timestamp": 1794173192857
         }
       ],
       "trend": [
         {
-          "bucket": "Oct 19",
-          "start": 1792368000000,
-          "avgScore": 60,
-          "count": 1,
-          "flagged": 1
-        },
-        {
-          "bucket": "Oct 26",
-          "start": 1792972800000,
-          "avgScore": 60,
-          "count": 1,
-          "flagged": 1
-        },
-        {
           "bucket": "Nov 2",
           "start": 1793577600000,
+          "avgScore": 60,
+          "count": 2,
+          "flagged": 2
+        },
+        {
+          "bucket": "Nov 9",
+          "start": 1794182400000,
           "avgScore": 6,
           "count": 1,
           "flagged": 0
         },
         {
-          "bucket": "Nov 9",
-          "start": 1794182400000,
+          "bucket": "Nov 16",
+          "start": 1794787200000,
           "avgScore": 60,
           "count": 1,
           "flagged": 1
         },
         {
-          "bucket": "Nov 16",
-          "start": 1794787200000,
+          "bucket": "Nov 23",
+          "start": 1795392000000,
           "avgScore": 60,
           "count": 1,
           "flagged": 1
@@ -598,7 +549,7 @@
       "worst": [
         {
           "text": "Can we unpack the single source of truth for plan limits?",
-          "rewrite": "Can we unpack the single source of truth for plan limits? [owner] owns this by [date]. The number is [number].",
+          "rewrite": "[owner] can we unpack the single source of truth for plan limits by [date]. The number is [number].",
           "hiding": "Missing the owner, the date, the number.",
           "score": 60,
           "findings": [
@@ -614,11 +565,11 @@
           "authorId": "U_PRIYA",
           "platform": "slack",
           "channelName": "#product",
-          "timestamp": 1794586500000
+          "timestamp": 1795180264286
         },
         {
           "text": "Let's not boil the ocean. The useful change is the invite email, not a new platform.",
-          "rewrite": "Let's not boil the ocean. The useful change is the invite email, not a new platform. [owner] owns this by [date]. The number is [number].",
+          "rewrite": "[owner] not boil the ocean. The useful change is the invite email, not a new platform by [date]. The number is [number].",
           "hiding": "Missing the owner, the date, the number.",
           "score": 60,
           "findings": [
@@ -634,11 +585,11 @@
           "authorId": "U_PRIYA",
           "platform": "slack",
           "channelName": "#product",
-          "timestamp": 1793973900000
+          "timestamp": 1794749478571
         },
         {
           "text": "I want to ideate on a more holistic ecosystem story for the launch.",
-          "rewrite": "I want to ideate on a more holistic ecosystem story for the launch. [owner] owns this by [date]. The number is [number].",
+          "rewrite": "[owner] i want to ideate on a more holistic ecosystem story for the launch by [date]. The number is [number].",
           "hiding": "Missing the owner, the date, the number.",
           "score": 60,
           "findings": [
@@ -654,30 +605,16 @@
           "authorId": "U_PRIYA",
           "platform": "slack",
           "channelName": "#product",
-          "timestamp": 1792684200000
+          "timestamp": 1793865271429
         }
       ],
       "trend": [
         {
-          "bucket": "Oct 12",
-          "start": 1791763200000,
-          "avgScore": 60,
-          "count": 1,
-          "flagged": 1
-        },
-        {
-          "bucket": "Oct 19",
-          "start": 1792368000000,
-          "avgScore": 60,
-          "count": 1,
-          "flagged": 1
-        },
-        {
           "bucket": "Oct 26",
           "start": 1792972800000,
-          "avgScore": 2,
+          "avgScore": 60,
           "count": 1,
-          "flagged": 0
+          "flagged": 1
         },
         {
           "bucket": "Nov 2",
@@ -689,13 +626,20 @@
         {
           "bucket": "Nov 9",
           "start": 1794182400000,
-          "avgScore": 60,
-          "count": 1,
+          "avgScore": 31,
+          "count": 2,
           "flagged": 1
         },
         {
           "bucket": "Nov 16",
           "start": 1794787200000,
+          "avgScore": 60,
+          "count": 1,
+          "flagged": 1
+        },
+        {
+          "bucket": "Nov 23",
+          "start": 1795392000000,
           "avgScore": 2,
           "count": 1,
           "flagged": 0
@@ -737,7 +681,7 @@
       "worst": [
         {
           "text": "Let's take this offline. I don't want to boil the ocean in the group chat.",
-          "rewrite": "Let's take this offline. I don't want to boil the ocean in the group chat. [owner] owns this by [date]. The number is [number].",
+          "rewrite": "[owner] . I don't want to boil the ocean in the group chat by [date]. The number is [number].",
           "hiding": "hedges the commitment (\"take this offline\"). Missing the owner, the date, the number.",
           "score": 80,
           "findings": [
@@ -753,11 +697,11 @@
           "authorId": "T_SAMIRA",
           "platform": "telegram",
           "channelName": "Design Guild",
-          "timestamp": 1795111200000
+          "timestamp": 1795548857143
         },
         {
           "text": "Can we circle back on the logo after critique?",
-          "rewrite": "Can we circle back on the logo after critique? [owner] owns this by [date]. The number is [number].",
+          "rewrite": "[owner] can we on the logo after critique by [date]. The number is [number].",
           "hiding": "hedges the commitment (\"circle back\"). Missing the owner, the date, the number.",
           "score": 80,
           "findings": [
@@ -773,11 +717,11 @@
           "authorId": "T_SAMIRA",
           "platform": "telegram",
           "channelName": "Design Guild",
-          "timestamp": 1793905500000
+          "timestamp": 1794720250000
         },
         {
           "text": "The hero line is vague. I rewrote it to say what the product does.",
-          "rewrite": "The hero line is vague. I rewrote it to say what the product does. [owner] owns this by [date]. The number is [number].",
+          "rewrite": "[owner] the hero line is vague. I rewrote it to say what the product does by [date]. The number is [number].",
           "hiding": "Missing the owner, the date, the number.",
           "score": 60,
           "findings": [
@@ -793,41 +737,34 @@
           "authorId": "T_SAMIRA",
           "platform": "telegram",
           "channelName": "Design Guild",
-          "timestamp": 1794514500000
+          "timestamp": 1795144950000
         }
       ],
       "trend": [
         {
-          "bucket": "Oct 19",
-          "start": 1792368000000,
+          "bucket": "Nov 2",
+          "start": 1793577600000,
           "avgScore": 10,
           "count": 1,
           "flagged": 0
         },
         {
-          "bucket": "Oct 26",
-          "start": 1792972800000,
-          "avgScore": 0,
-          "count": 0,
-          "flagged": 0
-        },
-        {
-          "bucket": "Nov 2",
-          "start": 1793577600000,
-          "avgScore": 80,
-          "count": 1,
-          "flagged": 1
-        },
-        {
           "bucket": "Nov 9",
           "start": 1794182400000,
-          "avgScore": 60,
+          "avgScore": 80,
           "count": 1,
           "flagged": 1
         },
         {
           "bucket": "Nov 16",
           "start": 1794787200000,
+          "avgScore": 60,
+          "count": 1,
+          "flagged": 1
+        },
+        {
+          "bucket": "Nov 23",
+          "start": 1795392000000,
           "avgScore": 80,
           "count": 1,
           "flagged": 1
@@ -864,8 +801,8 @@
       "worst": [
         {
           "text": "I don't have a strong opinion on the banner color.",
-          "rewrite": "I don't have a strong opinion on the banner color. The date is [date]. The number is [number].",
-          "hiding": "Missing the date, the number.",
+          "rewrite": "I don't have a strong opinion on the banner color by [date].",
+          "hiding": "Missing the date.",
           "score": 10,
           "findings": [
             {
@@ -880,12 +817,12 @@
           "authorId": "U_EVAN",
           "platform": "slack",
           "channelName": "#product",
-          "timestamp": 1795014300000
+          "timestamp": 1795471450000
         },
         {
           "text": "PR is up. Tests cover the empty folder.",
-          "rewrite": "PR is up. Tests cover the empty folder. The date is [date]. The number is [number].",
-          "hiding": "Missing the date, the number.",
+          "rewrite": "PR is up. Tests cover the empty folder by [date].",
+          "hiding": "Missing the date.",
           "score": 10,
           "findings": [
             {
@@ -900,11 +837,11 @@
           "authorId": "U_EVAN",
           "platform": "slack",
           "channelName": "#product",
-          "timestamp": 1792587600000
+          "timestamp": 1793788371429
         },
         {
           "text": "Latency p95 went from 420ms to 180ms after the index.",
-          "rewrite": "Latency p95 went from 420ms to 180ms after the index. [owner] owns this by [date].",
+          "rewrite": "[owner] latency p95 went from 420ms to 180ms after the index by [date].",
           "hiding": "Missing the owner, the date.",
           "score": 6,
           "findings": [
@@ -920,48 +857,41 @@
           "authorId": "U_EVAN",
           "platform": "slack",
           "channelName": "#product",
-          "timestamp": 1793215800000
+          "timestamp": 1794245528571
         }
       ],
       "trend": [
         {
-          "bucket": "Oct 12",
-          "start": 1791763200000,
-          "avgScore": 0,
-          "count": 1,
-          "flagged": 0
-        },
-        {
-          "bucket": "Oct 19",
-          "start": 1792368000000,
-          "avgScore": 10,
-          "count": 1,
-          "flagged": 0
-        },
-        {
           "bucket": "Oct 26",
           "start": 1792972800000,
-          "avgScore": 6,
+          "avgScore": 0,
           "count": 1,
           "flagged": 0
         },
         {
           "bucket": "Nov 2",
           "start": 1793577600000,
-          "avgScore": 0,
+          "avgScore": 10,
           "count": 1,
           "flagged": 0
         },
         {
           "bucket": "Nov 9",
           "start": 1794182400000,
-          "avgScore": 0,
-          "count": 0,
+          "avgScore": 3,
+          "count": 2,
           "flagged": 0
         },
         {
           "bucket": "Nov 16",
           "start": 1794787200000,
+          "avgScore": 0,
+          "count": 0,
+          "flagged": 0
+        },
+        {
+          "bucket": "Nov 23",
+          "start": 1795392000000,
           "avgScore": 10,
           "count": 1,
           "flagged": 0
@@ -993,59 +923,45 @@
   ],
   "trend": [
     {
-      "bucket": "Oct 12",
-      "start": 1791763200000,
+      "bucket": "Oct 26",
+      "start": 1792972800000,
       "avgScore": 34,
       "count": 6,
       "flagged": 3
     },
     {
-      "bucket": "Oct 19",
-      "start": 1792368000000,
-      "avgScore": 48,
-      "count": 7,
-      "flagged": 5
-    },
-    {
-      "bucket": "Oct 26",
-      "start": 1792972800000,
-      "avgScore": 46.4,
-      "count": 5,
-      "flagged": 3
-    },
-    {
       "bucket": "Nov 2",
       "start": 1793577600000,
-      "avgScore": 46.6,
-      "count": 10,
-      "flagged": 6
+      "avgScore": 57.55555555555556,
+      "count": 9,
+      "flagged": 7
     },
     {
       "bucket": "Nov 9",
       "start": 1794182400000,
-      "avgScore": 63.5,
-      "count": 8,
-      "flagged": 8
+      "avgScore": 41.38461538461539,
+      "count": 13,
+      "flagged": 7
     },
     {
       "bucket": "Nov 16",
       "start": 1794787200000,
-      "avgScore": 50,
-      "count": 8,
-      "flagged": 6
+      "avgScore": 66.44444444444444,
+      "count": 9,
+      "flagged": 9
     },
     {
       "bucket": "Nov 23",
       "start": 1795392000000,
-      "avgScore": 56.666666666666664,
-      "count": 3,
-      "flagged": 2
+      "avgScore": 52.4,
+      "count": 10,
+      "flagged": 7
     }
   ],
   "worst": [
     {
       "text": "Let's circle back and take this offline so we can do a deep dive on the low-hanging fruit.",
-      "rewrite": "Let's circle back and take this offline so we can do a deep dive on the low-hanging fruit. [owner] owns this by [date]. The number is [number].",
+      "rewrite": "[owner] do a deep dive on the low-hanging fruit by [date]. The number is [number].",
       "hiding": "hedges the commitment (\"circle back\", \"take this offline\"). Missing the owner, the date, the number.",
       "score": 100,
       "findings": [
@@ -1061,11 +977,71 @@
       "authorId": "U_DANA",
       "platform": "slack",
       "channelName": "#leadership",
-      "timestamp": 1793112000000
+      "timestamp": 1794156457143
+    },
+    {
+      "text": "Thanks for your patience as steps are being taken on the payroll miss.",
+      "rewrite": "[owner] as steps are being taken on the payroll miss by [date]. The number is [number].",
+      "hiding": "buries the bad news (\"steps are being taken\"). pads instead of deciding (\"Thanks for your patience\"). Missing the owner, the date, the number.",
+      "score": 98,
+      "findings": [
+        {
+          "text": "Thanks for your patience as steps are being taken on the payroll miss.",
+          "start": 0,
+          "end": 70,
+          "tactic": "buried_news",
+          "why": "Throat-clearing before the point. Start with the point. No quantity. A direct note has a number. No date. \"Soon\" and \"when appropriate\" are not deadlines. No one is on the hook. Name the person who does the next action. Process language instead of the step."
+        }
+      ],
+      "authorName": "Lina Ortega",
+      "authorId": "U_LINA",
+      "platform": "slack",
+      "channelName": "#leadership",
+      "timestamp": 1795773000000
+    },
+    {
+      "text": "Mistakes were made during the rollout, and lessons were learned.",
+      "rewrite": "[owner] made Mistakes during the rollout, and [owner] named the change by [date]. The number is [number].",
+      "hiding": "avoids ownership (\"Mistakes were made\"). buries the bad news (\"lessons were learned\"). Missing the owner, the date, the number.",
+      "score": 98,
+      "findings": [
+        {
+          "text": "Mistakes were made during the rollout, and lessons were learned.",
+          "start": 0,
+          "end": 64,
+          "tactic": "buried_news",
+          "why": "The actor is missing. Name who did it. No quantity. A direct note has a number. No date. \"Soon\" and \"when appropriate\" are not deadlines. No one is on the hook. Name the person who does the next action. A lesson with no owner and no change."
+        }
+      ],
+      "authorName": "Lina Ortega",
+      "authorId": "U_LINA",
+      "platform": "slack",
+      "channelName": "#leadership",
+      "timestamp": 1793915800000
+    },
+    {
+      "text": "It was decided that the offsite will be paused.",
+      "rewrite": "[owner] decided that the offsite will be paused by [date]. The number is [number].",
+      "hiding": "avoids ownership (\"It was decided\"). Missing the owner, the date, the number.",
+      "score": 90,
+      "findings": [
+        {
+          "text": "It was decided that the offsite will be paused.",
+          "start": 0,
+          "end": 47,
+          "tactic": "no_owner",
+          "why": "Someone decided. The sentence hides who. No quantity. A direct note has a number. No date. \"Soon\" and \"when appropriate\" are not deadlines. No one is on the hook. Name the person who does the next action."
+        }
+      ],
+      "authorName": "Lina Ortega",
+      "authorId": "U_LINA",
+      "platform": "slack",
+      "channelName": "#leadership",
+      "timestamp": 1795340978571
     },
     {
       "text": "Let's circle back and leverage our synergies to move the needle.",
-      "rewrite": "Let's circle back and leverage our synergies to move the needle. [owner] owns this by [date]. The number is [number].",
+      "rewrite": "[owner] leverage our synergies to move the needle by [date]. The number is [number].",
       "hiding": "hedges the commitment (\"circle back\"). Missing the owner, the date, the number.",
       "score": 80,
       "findings": [
@@ -1081,67 +1057,7 @@
       "authorId": "U_DANA",
       "platform": "slack",
       "channelName": "#leadership",
-      "timestamp": 1795537200000
-    },
-    {
-      "text": "Let's take this offline. I don't want to boil the ocean in the group chat.",
-      "rewrite": "Let's take this offline. I don't want to boil the ocean in the group chat. [owner] owns this by [date]. The number is [number].",
-      "hiding": "hedges the commitment (\"take this offline\"). Missing the owner, the date, the number.",
-      "score": 80,
-      "findings": [
-        {
-          "text": "Let's take this offline. I don't want to boil the ocean in the group chat.",
-          "start": 0,
-          "end": 74,
-          "tactic": "hedge",
-          "why": "No quantity. A direct note has a number. No date. \"Soon\" and \"when appropriate\" are not deadlines. No one is on the hook. Name the person who does the next action. Moves the decision out of the room."
-        }
-      ],
-      "authorName": "Samira Qureshi",
-      "authorId": "T_SAMIRA",
-      "platform": "telegram",
-      "channelName": "Design Guild",
-      "timestamp": 1795111200000
-    },
-    {
-      "text": "We'll circle back on hiring after we close the loop with finance.",
-      "rewrite": "We'll circle back on hiring after we close the loop with finance. [owner] owns this by [date]. The number is [number].",
-      "hiding": "hedges the commitment (\"circle back\"). Missing the owner, the date, the number.",
-      "score": 80,
-      "findings": [
-        {
-          "text": "We'll circle back on hiring after we close the loop with finance.",
-          "start": 0,
-          "end": 65,
-          "tactic": "hedge",
-          "why": "No quantity. A direct note has a number. No date. \"Soon\" and \"when appropriate\" are not deadlines. No one is on the hook. Name the person who does the next action. Defers the conversation without a time."
-        }
-      ],
-      "authorName": "Marcus Hale",
-      "authorId": "U_MARCUS",
-      "platform": "document",
-      "channelName": "All-hands script",
-      "timestamp": 1794384300000
-    },
-    {
-      "text": "Can we circle back on the logo after critique?",
-      "rewrite": "Can we circle back on the logo after critique? [owner] owns this by [date]. The number is [number].",
-      "hiding": "hedges the commitment (\"circle back\"). Missing the owner, the date, the number.",
-      "score": 80,
-      "findings": [
-        {
-          "text": "Can we circle back on the logo after critique?",
-          "start": 0,
-          "end": 46,
-          "tactic": "hedge",
-          "why": "No quantity. A direct note has a number. No date. \"Soon\" and \"when appropriate\" are not deadlines. No one is on the hook. Name the person who does the next action. Defers the conversation without a time."
-        }
-      ],
-      "authorName": "Samira Qureshi",
-      "authorId": "T_SAMIRA",
-      "platform": "telegram",
-      "channelName": "Design Guild",
-      "timestamp": 1793905500000
+      "timestamp": 1795796400000
     }
   ]
 }

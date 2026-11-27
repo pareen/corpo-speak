@@ -61,7 +61,7 @@ export function renderMarkdown(report: Report): string {
     lines.push(`${formatStamp(example.timestamp)}`);
     lines.push("");
   }
-  lines.push("Reactions and public callouts are off until a channel opts in. Opting out deletes that person's stored messages and drops them from later reports.");
+  lines.push("Reactions are on where the bot is invited, unless an admin turns them off for that channel. On Telegram, opting out deletes that person's stored messages and drops them from later reports.");
   lines.push("");
   return lines.join("\n");
 }

@@ -8,6 +8,8 @@ const DIRECT = "The deploy failed because the lock timeout is 30s. I'll raise it
 
 afterEach(() => {
   delete process.env.CORPO_LLM_API_KEY;
+  delete process.env.CORPO_LLM_BASE_URL;
+  delete process.env.CORPO_LLM_PREFILTER;
   clearAnalysisCache();
 });
 
@@ -43,10 +45,44 @@ describe("structural heuristic", () => {
     expect(analysis.findings.some((finding) => finding.tactic === "deflection")).toBe(true);
   });
 
+  it("flags a passive decision that has a date and no owner", async () => {
+    const analysis = await analyzeText("A decision was made to pause deploys. The pause lasts through Friday.", { useLlm: false });
+    expect(analysis.flagged).toBe(true);
+    expect(analysis.score).toBeGreaterThanOrEqual(40);
+    expect(analysis.score).toBeLessThan(60);
+    expect(analysis.rewrite).toContain("[owner]");
+    expect(analysis.rewrite.toLowerCase()).toContain("pause");
+    expect(analysis.rewrite).not.toContain("[number]");
+    expect(analysis.hiding).not.toContain("the number");
+  });
+
+  it("does not demand a number from a specific owned message under the flag line", async () => {
+    const analysis = await analyzeText(DIRECT, { useLlm: false });
+    expect(analysis.score).toBeLessThan(40);
+    expect(analysis.hiding).not.toContain("the number");
+    expect(analysis.rewrite).not.toContain("[number]");
+  });
+
   it("still flags a non-committal stack with no owner, date, or number", async () => {
     const analysis = await analyzeText("Let's circle back and leverage our synergies to move the needle", { useLlm: false });
     expect(analysis.flagged).toBe(true);
     expect(analysis.findings.some((finding) => finding.tactic === "hedge" || finding.tactic === "no_owner" || finding.tactic === "no_commitment")).toBe(true);
+  });
+
+  it("calls a local base URL with no API key and falls back when the call fails", async () => {
+    delete process.env.CORPO_LLM_API_KEY;
+    process.env.CORPO_LLM_BASE_URL = "http://127.0.0.1:9/v1";
+    process.env.CORPO_LLM_PREFILTER = "false";
+    let authorization: string | null = "unset";
+    const analysis = await analyzeText(EVASIVE, {
+      fetchImpl: async (_url, init) => {
+        const headers = init?.headers as Record<string, string> | undefined;
+        authorization = headers?.Authorization ?? null;
+        return new Response("nope", { status: 500 });
+      },
+    });
+    expect(authorization).toBeNull();
+    expect(analysis.tier).toBe("heuristic");
   });
 
   it("uses the model rewrite when a key is set", async () => {

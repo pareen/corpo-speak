@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Corpo speak report</title>
+<link rel="icon" href="/favicon.svg">
 <style>
   :root {
     --paper: #f4efe4;
@@ -35,6 +36,8 @@
     width: 12px;
     background: var(--flag);
   }
+  nav.report-nav { display: flex; gap: 16px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; margin-bottom: 22px; }
+  nav.report-nav a { color: var(--brass); text-decoration: none; }
   main {
     width: min(1080px, calc(100% - 48px));
     margin: 32px auto 64px;
@@ -254,17 +257,18 @@
 </head>
 <body>
 <main>
+  <nav class="report-nav"><a href="/">Home</a><a href="/board.html">Board</a><a href="/install.html">Install</a></nav>
   <h1>Who is actually <em>saying</em> something.</h1>
   <p class="dek">47 messages from 7 people. 33 crossed the line (70%). The number under each name is how much jargon they carried, not a performance rating.</p>
   <p class="meta">
     <span>all platforms · all time</span>
     <span>Threshold 40</span>
-    <span>Generated 2026-11-27 16:32 UTC</span>
+    <span>Generated 2026-11-27 17:12 UTC</span>
   </p>
-  <section class="kpis"><div class="kpi"><span>Messages</span><strong>47</strong><em>scored in this range</em></div><div class="kpi"><span>Flagged</span><strong>33</strong><em>70%</em></div><div class="kpi"><span>Average</span><strong>49.3</strong><em>score out of 100</em></div><div class="kpi"><span>Heaviest</span><strong>Dana Cho</strong><em>by total score</em></div></section><blockquote class="hero">
+  <section class="kpis"><div class="kpi"><span>Messages</span><strong>47</strong><em>scored in this range</em></div><div class="kpi"><span>Flagged</span><strong>33</strong><em>70%</em></div><div class="kpi"><span>Average</span><strong>50.7</strong><em>score out of 100</em></div><div class="kpi"><span>Heaviest</span><strong>Dana Cho</strong><em>by total score</em></div></section><blockquote class="hero">
     <p class="quote"><mark title="hedge: No quantity. A direct note has a number. No date. &quot;Soon&quot; and &quot;when appropriate&quot; are not deadlines. No one is on the hook. Name the person who does the next action. Defers the conversation without a time. Moves the decision out of the room.">Let&#39;s circle back and take this offline so we can do a deep dive on the low-hanging fruit.</mark></p>
-    <p class="means">Direct: Let&#39;s circle back and take this offline so we can do a deep dive on the low-hanging fruit. [owner] owns this by [date]. The number is [number].</p>
-    <p class="who">Dana Cho · slack · #leadership · score 100 · Oct 27, 2026</p>
+    <p class="means">Direct: [owner] do a deep dive on the low-hanging fruit by [date]. The number is [number].</p>
+    <p class="who">Dana Cho · slack · #leadership · score 100 · Nov 8, 2026</p>
   </blockquote><h2>Leaderboard</h2>
   <div class="table-wrap"><table>
     <thead><tr><th></th><th>Person</th><th>Messages</th><th>Avg</th><th>Flag rate</th><th>Load</th><th>Pattern</th></tr></thead>
@@ -280,9 +284,9 @@
         <td class="rank">02</td>
         <td><span class="person">Lina Ortega</span><span class="sub">slack · document · #leadership, Hiring plan</span></td>
         <td>8</td>
-        <td>66<span class="bar hot"><i style="width:66%"></i></span></td>
+        <td>74.3<span class="bar hot"><i style="width:74.25%"></i></span></td>
         <td>100%</td>
-        <td>528</td>
+        <td>594</td>
         <td>mostly avoids ownership</td>
       </tr><tr>
         <td class="rank">03</td>
@@ -331,8 +335,8 @@
         <text x="24" y="161.5" text-anchor="end" font-size="11" fill="#6d645b" font-family="ui-monospace, Menlo, monospace">25</text><line x1="32" y1="111" x2="944" y2="111" stroke="#e4dacb" stroke-width="1"/>
         <text x="24" y="115" text-anchor="end" font-size="11" fill="#6d645b" font-family="ui-monospace, Menlo, monospace">50</text><line x1="32" y1="64.5" x2="944" y2="64.5" stroke="#e4dacb" stroke-width="1"/>
         <text x="24" y="68.5" text-anchor="end" font-size="11" fill="#6d645b" font-family="ui-monospace, Menlo, monospace">75</text><line x1="32" y1="18" x2="944" y2="18" stroke="#e4dacb" stroke-width="1"/>
-        <text x="24" y="22" text-anchor="end" font-size="11" fill="#6d645b" font-family="ui-monospace, Menlo, monospace">100</text><polyline fill="none" stroke="#1b1814" stroke-width="2.5" points="32.0,140.8 184.0,114.7 336.0,117.7 488.0,117.3 640.0,85.9 792.0,111.0 944.0,98.6"/><circle cx="32" cy="140.76" r="4" fill="#1b1814"><title>Oct 12: 34</title></circle><circle cx="184" cy="114.72" r="4" fill="#9c2c1a"><title>Oct 19: 48</title></circle><circle cx="336" cy="117.69600000000001" r="4" fill="#9c2c1a"><title>Oct 26: 46.4</title></circle><circle cx="488" cy="117.324" r="4" fill="#9c2c1a"><title>Nov 2: 46.6</title></circle><circle cx="640" cy="85.89" r="4" fill="#9c2c1a"><title>Nov 9: 63.5</title></circle><circle cx="792" cy="111" r="4" fill="#9c2c1a"><title>Nov 16: 50</title></circle><circle cx="944" cy="98.60000000000001" r="4" fill="#9c2c1a"><title>Nov 23: 56.7</title></circle><text x="32" y="228" text-anchor="middle" font-size="11" fill="#6d645b" font-family="ui-monospace, Menlo, monospace">Oct 12</text><text x="184" y="228" text-anchor="middle" font-size="11" fill="#6d645b" font-family="ui-monospace, Menlo, monospace">Oct 19</text><text x="336" y="228" text-anchor="middle" font-size="11" fill="#6d645b" font-family="ui-monospace, Menlo, monospace">Oct 26</text><text x="488" y="228" text-anchor="middle" font-size="11" fill="#6d645b" font-family="ui-monospace, Menlo, monospace">Nov 2</text><text x="640" y="228" text-anchor="middle" font-size="11" fill="#6d645b" font-family="ui-monospace, Menlo, monospace">Nov 9</text><text x="792" y="228" text-anchor="middle" font-size="11" fill="#6d645b" font-family="ui-monospace, Menlo, monospace">Nov 16</text><text x="944" y="228" text-anchor="middle" font-size="11" fill="#6d645b" font-family="ui-monospace, Menlo, monospace">Nov 23</text></svg></div>
-  <table class="sr-only"><caption>Weekly averages</caption><thead><tr><th>Week</th><th>Messages</th><th>Average</th><th>Flagged</th></tr></thead><tbody><tr><td>Oct 12</td><td>6</td><td>34</td><td>3</td></tr><tr><td>Oct 19</td><td>7</td><td>48</td><td>5</td></tr><tr><td>Oct 26</td><td>5</td><td>46.4</td><td>3</td></tr><tr><td>Nov 2</td><td>10</td><td>46.6</td><td>6</td></tr><tr><td>Nov 9</td><td>8</td><td>63.5</td><td>8</td></tr><tr><td>Nov 16</td><td>8</td><td>50</td><td>6</td></tr><tr><td>Nov 23</td><td>3</td><td>56.7</td><td>2</td></tr></tbody></table><h2>Tactics</h2><div class="phrases"><div class="phrase">
+        <text x="24" y="22" text-anchor="end" font-size="11" fill="#6d645b" font-family="ui-monospace, Menlo, monospace">100</text><polyline fill="none" stroke="#1b1814" stroke-width="2.5" points="32.0,140.8 260.0,96.9 488.0,127.0 716.0,80.4 944.0,106.5"/><circle cx="32" cy="140.76" r="4" fill="#1b1814"><title>Oct 26: 34</title></circle><circle cx="260" cy="96.94666666666666" r="4" fill="#9c2c1a"><title>Nov 2: 57.6</title></circle><circle cx="488" cy="127.02461538461539" r="4" fill="#9c2c1a"><title>Nov 9: 41.4</title></circle><circle cx="716" cy="80.41333333333334" r="4" fill="#9c2c1a"><title>Nov 16: 66.4</title></circle><circle cx="944" cy="106.536" r="4" fill="#9c2c1a"><title>Nov 23: 52.4</title></circle><text x="32" y="228" text-anchor="middle" font-size="11" fill="#6d645b" font-family="ui-monospace, Menlo, monospace">Oct 26</text><text x="260" y="228" text-anchor="middle" font-size="11" fill="#6d645b" font-family="ui-monospace, Menlo, monospace">Nov 2</text><text x="488" y="228" text-anchor="middle" font-size="11" fill="#6d645b" font-family="ui-monospace, Menlo, monospace">Nov 9</text><text x="716" y="228" text-anchor="middle" font-size="11" fill="#6d645b" font-family="ui-monospace, Menlo, monospace">Nov 16</text><text x="944" y="228" text-anchor="middle" font-size="11" fill="#6d645b" font-family="ui-monospace, Menlo, monospace">Nov 23</text></svg></div>
+  <table class="sr-only"><caption>Weekly averages</caption><thead><tr><th>Week</th><th>Messages</th><th>Average</th><th>Flagged</th></tr></thead><tbody><tr><td>Oct 26</td><td>6</td><td>34</td><td>3</td></tr><tr><td>Nov 2</td><td>9</td><td>57.6</td><td>7</td></tr><tr><td>Nov 9</td><td>13</td><td>41.4</td><td>7</td></tr><tr><td>Nov 16</td><td>9</td><td>66.4</td><td>9</td></tr><tr><td>Nov 23</td><td>10</td><td>52.4</td><td>7</td></tr></tbody></table><h2>Tactics</h2><div class="phrases"><div class="phrase">
         <div><b>avoids ownership</b><br><small>avoids ownership</small></div>
         <div class="track"><i style="width:100%"></i></div>
         <em>28</em>
@@ -350,35 +354,35 @@
         <em>2</em>
       </div></div><h2>Worst examples</h2><div class="examples"><article class="example">
         <p class="line"><mark title="hedge: No quantity. A direct note has a number. No date. &quot;Soon&quot; and &quot;when appropriate&quot; are not deadlines. No one is on the hook. Name the person who does the next action. Defers the conversation without a time. Moves the decision out of the room.">Let&#39;s circle back and take this offline so we can do a deep dive on the low-hanging fruit.</mark></p>
-        <p class="means">Direct: Let&#39;s circle back and take this offline so we can do a deep dive on the low-hanging fruit. [owner] owns this by [date]. The number is [number].</p>
+        <p class="means">Direct: [owner] do a deep dive on the low-hanging fruit by [date]. The number is [number].</p>
         <p class="who">hedges the commitment (&quot;circle back&quot;, &quot;take this offline&quot;). Missing the owner, the date, the number.</p>
-        <p class="who">Dana Cho · slack · #leadership · 100 · Oct 27, 2026</p>
+        <p class="who">Dana Cho · slack · #leadership · 100 · Nov 8, 2026</p>
+      </article><article class="example">
+        <p class="line"><mark title="buried_news: Throat-clearing before the point. Start with the point. No quantity. A direct note has a number. No date. &quot;Soon&quot; and &quot;when appropriate&quot; are not deadlines. No one is on the hook. Name the person who does the next action. Process language instead of the step.">Thanks for your patience as steps are being taken on the payroll miss.</mark></p>
+        <p class="means">Direct: [owner] as steps are being taken on the payroll miss by [date]. The number is [number].</p>
+        <p class="who">buries the bad news (&quot;steps are being taken&quot;). pads instead of deciding (&quot;Thanks for your patience&quot;). Missing the owner, the date, the number.</p>
+        <p class="who">Lina Ortega · slack · #leadership · 98 · Nov 27, 2026</p>
+      </article><article class="example">
+        <p class="line"><mark title="buried_news: The actor is missing. Name who did it. No quantity. A direct note has a number. No date. &quot;Soon&quot; and &quot;when appropriate&quot; are not deadlines. No one is on the hook. Name the person who does the next action. A lesson with no owner and no change.">Mistakes were made during the rollout, and lessons were learned.</mark></p>
+        <p class="means">Direct: [owner] made Mistakes during the rollout, and [owner] named the change by [date]. The number is [number].</p>
+        <p class="who">avoids ownership (&quot;Mistakes were made&quot;). buries the bad news (&quot;lessons were learned&quot;). Missing the owner, the date, the number.</p>
+        <p class="who">Lina Ortega · slack · #leadership · 98 · Nov 5, 2026</p>
+      </article><article class="example">
+        <p class="line"><mark title="no_owner: Someone decided. The sentence hides who. No quantity. A direct note has a number. No date. &quot;Soon&quot; and &quot;when appropriate&quot; are not deadlines. No one is on the hook. Name the person who does the next action.">It was decided that the offsite will be paused.</mark></p>
+        <p class="means">Direct: [owner] decided that the offsite will be paused by [date]. The number is [number].</p>
+        <p class="who">avoids ownership (&quot;It was decided&quot;). Missing the owner, the date, the number.</p>
+        <p class="who">Lina Ortega · slack · #leadership · 90 · Nov 22, 2026</p>
       </article><article class="example">
         <p class="line"><mark title="hedge: No quantity. A direct note has a number. No date. &quot;Soon&quot; and &quot;when appropriate&quot; are not deadlines. No one is on the hook. Name the person who does the next action. Defers the conversation without a time.">Let&#39;s circle back and leverage our synergies to move the needle.</mark></p>
-        <p class="means">Direct: Let&#39;s circle back and leverage our synergies to move the needle. [owner] owns this by [date]. The number is [number].</p>
+        <p class="means">Direct: [owner] leverage our synergies to move the needle by [date]. The number is [number].</p>
         <p class="who">hedges the commitment (&quot;circle back&quot;). Missing the owner, the date, the number.</p>
-        <p class="who">Dana Cho · slack · #leadership · 80 · Nov 24, 2026</p>
-      </article><article class="example">
-        <p class="line"><mark title="hedge: No quantity. A direct note has a number. No date. &quot;Soon&quot; and &quot;when appropriate&quot; are not deadlines. No one is on the hook. Name the person who does the next action. Moves the decision out of the room.">Let&#39;s take this offline. I don&#39;t want to boil the ocean in the group chat.</mark></p>
-        <p class="means">Direct: Let&#39;s take this offline. I don&#39;t want to boil the ocean in the group chat. [owner] owns this by [date]. The number is [number].</p>
-        <p class="who">hedges the commitment (&quot;take this offline&quot;). Missing the owner, the date, the number.</p>
-        <p class="who">Samira Qureshi · telegram · Design Guild · 80 · Nov 19, 2026</p>
-      </article><article class="example">
-        <p class="line"><mark title="hedge: No quantity. A direct note has a number. No date. &quot;Soon&quot; and &quot;when appropriate&quot; are not deadlines. No one is on the hook. Name the person who does the next action. Defers the conversation without a time.">We&#39;ll circle back on hiring after we close the loop with finance.</mark></p>
-        <p class="means">Direct: We&#39;ll circle back on hiring after we close the loop with finance. [owner] owns this by [date]. The number is [number].</p>
-        <p class="who">hedges the commitment (&quot;circle back&quot;). Missing the owner, the date, the number.</p>
-        <p class="who">Marcus Hale · document · All-hands script · 80 · Nov 11, 2026</p>
-      </article><article class="example">
-        <p class="line"><mark title="hedge: No quantity. A direct note has a number. No date. &quot;Soon&quot; and &quot;when appropriate&quot; are not deadlines. No one is on the hook. Name the person who does the next action. Defers the conversation without a time.">Can we circle back on the logo after critique?</mark></p>
-        <p class="means">Direct: Can we circle back on the logo after critique? [owner] owns this by [date]. The number is [number].</p>
-        <p class="who">hedges the commitment (&quot;circle back&quot;). Missing the owner, the date, the number.</p>
-        <p class="who">Samira Qureshi · telegram · Design Guild · 80 · Nov 5, 2026</p>
+        <p class="who">Dana Cho · slack · #leadership · 80 · Nov 27, 2026</p>
       </article></div>
   <p class="colophon">
     A high score means the message avoids being specific, direct, or owned. The structural heuristic looks for a missing owner, date, and number, plus hedges and passive constructions. With <code>CORPO_LLM_API_KEY</code> the model judges the whole message and writes the direct version.
-    Emoji reactions stay off until a channel opts in. A person who opts out is deleted from storage and left out of this report.
+    Reactions are on in channels the bot has joined, unless an admin turns them off for that channel. Telegram opt-out deletes that person's stored messages and leaves them out of this report. Slack has no personal opt-out.
   </p>
+  <footer>Made by <a href="https://x.com/pareen" target="_blank" rel="noopener">@pareen</a></footer>
 </main>
-<footer>Made by <a href="https://x.com/pareenl" target="_blank" rel="noopener">@pareen</a></footer>
 </body>
 </html>

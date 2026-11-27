@@ -28,18 +28,19 @@ cp .env.example .env
 | `CORPO_THRESHOLD` | Default `40`. At or above this, the message is evasive. |
 | `CORPO_STORAGE` | `auto` (default), `sqlite`, `postgres`, or `none`. |
 | `CORPO_DB_PATH` | SQLite file. Set this for Docker or a long-running VM. |
-| `CORPO_DATABASE_URL` or `DATABASE_URL` | Your Postgres (Neon, Supabase, RDS, or anything with a URL). Used when storage is `postgres`, or `auto` and no SQLite path is set. |
-| `CORPO_RETENTION` | `full` (default), `scores` (spans and score only), or `none`. |
+| `CORPO_DATABASE_URL` or `DATABASE_URL` | Your Postgres. Required for culture cards and live reports on a webhook host. A free database: create a project at https://neon.tech and copy the connection string. `auto` uses this instead of SQLite when it is set. |
+| `CORPO_RETENTION` | `full` (default), `scores` (score, tactics, and spans capped at 80 characters, never the full message or the rewrite), or `none`. |
 | `CORPO_RETENTION_DAYS` | Default `90`. `0` keeps rows. |
 | `SLACK_BOT_TOKEN` | `xoxb-…` |
 | `SLACK_APP_TOKEN` | `xapp-…` with `connections:write`, only for Socket Mode. |
 | `SLACK_SIGNING_SECRET` | Required for the Vercel webhook routes. |
 | `SLACK_REACTION` | Default `dart`. A custom emoji name is fine. Unknown names still post if Slack has them. |
-| `SLACK_REACTION_CHANNELS` | Webhook mode only. Comma-separated channel IDs, or `*`. Empty means never react. |
+| `SLACK_REACTION_CHANNELS` | Unset or `*` reacts in every channel the bot is in. A comma-separated list of channel IDs restricts that. `none` reacts nowhere. |
 | `TELEGRAM_BOT_TOKEN` | From BotFather. |
 | `TELEGRAM_REACTION` | Default `👀`. Must be in Telegram's reaction set. `🎯` is not. It is only valid for dice. |
 | `TELEGRAM_WEBHOOK_SECRET` | Required before `/api/telegram` accepts updates. |
-| `TELEGRAM_REACTION_CHATS` | Webhook mode. Chat IDs, or `*`. |
+| `TELEGRAM_REACTION_CHATS` | Unset or `*` reacts in every chat. A list of chat IDs restricts that. `none` reacts nowhere. |
+| `BLOB_READ_WRITE_TOKEN` | Only if this deployment hosts its own board. Leave it blank to publish to the shared board. |
 
 What the model receives is described in `SECURITY.md`.
 
@@ -57,16 +58,17 @@ Publish is the only way onto the public board. It posts a signed aggregate to `C
 
 ## 3. Slack app
 
-**Socket Mode (a process that stays up).** Create the app from `slack/manifest.yml`. Install it. Put the bot token and the app-level token in the environment. Invite the bot. In the channel, `/corpo enable`. There is no personal opt-out on Slack.
+**Socket Mode (a process that stays up).** Create the app from `slack/manifest.socket.yml`. Install it. Put the bot token and the app-level token in the environment. Invite the bot. Reactions are on in every channel it joins. A workspace admin runs `/corpo disable` to turn them off for one channel. Slack has no personal opt-out.
 
-**Webhooks (Vercel or any HTTPS host).** Use a Slack app with Socket Mode off.
+**Webhooks (Vercel or any HTTPS host).** Create the app from `slack/manifest.webhook.yml`. Replace every `YOUR-HOST` with your origin, with no trailing slash, before you paste the manifest.
 
-- Event Subscriptions request URL: `https://<your host>/api/slack/events`
-- Slash command `/corpo` request URL: `https://<your host>/api/slack/command`
+- Event Subscriptions request URL: `https://YOUR-HOST/api/slack/events`
+- Slash command and button URL: `https://YOUR-HOST/api/slack/command`
 - Set `SLACK_SIGNING_SECRET` and `SLACK_BOT_TOKEN`.
-- Reactions only fire for channels listed in `SLACK_REACTION_CHANNELS`.
+- Set `CORPO_DATABASE_URL` or cards and live reports cannot be built. The command says so and names Neon.
+- Leave `SLACK_REACTION_CHANNELS` unset to react everywhere the bot is invited.
 
-Bot scopes are listed in `slack/manifest.yml`: history, names, `chat:write`, `reactions:write`, `files:write`, `commands`. `/corpo card` uploads the PNG and shows Publish to board.
+Bot scopes are in both manifests: history, names, `chat:write`, `reactions:write`, `files:write`, `commands`. `/corpo card` uploads the PNG. `/corpo publish 30d` posts the aggregate. `enable` and `disable` check `users.info` for `is_admin` or `is_owner`.
 
 ## 4. Telegram
 
@@ -96,9 +98,9 @@ Import the repository in the Vercel dashboard (your team, your project). Framewo
 
 The public repo is https://github.com/pareen/corpo-speak. Fork it at https://github.com/pareen/corpo-speak/fork. The site reads that repo URL from `site-config.js`.
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/pareen/corpo-speak&project-name=corpo-speak&env=CORPO_LLM_API_KEY,CORPO_LLM_BASE_URL,SLACK_BOT_TOKEN,SLACK_SIGNING_SECRET,SLACK_REACTION_CHANNELS,TELEGRAM_BOT_TOKEN,TELEGRAM_WEBHOOK_SECRET,TELEGRAM_REACTION_CHATS,CORPO_ORG_NAME,CORPO_ORG_WEBSITE,CORPO_CAREERS_URL,CORPO_DATABASE_URL)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/pareen/corpo-speak&project-name=corpo-speak&env=CORPO_LLM_API_KEY,CORPO_LLM_BASE_URL,CORPO_LLM_MODEL,CORPO_LLM_PREFILTER,CORPO_THRESHOLD,CORPO_STORAGE,CORPO_RETENTION,CORPO_RETENTION_DAYS,CORPO_DATABASE_URL,SLACK_BOT_TOKEN,SLACK_SIGNING_SECRET,SLACK_REACTION,SLACK_REACTION_CHANNELS,TELEGRAM_BOT_TOKEN,TELEGRAM_WEBHOOK_SECRET,TELEGRAM_REACTION,TELEGRAM_REACTION_CHATS,CORPO_ORG_NAME,CORPO_ORG_WEBSITE,CORPO_ORG_SECTOR,CORPO_ORG_LOGO,CORPO_HIRING,CORPO_CAREERS_URL,CORPO_PUBLIC_URL,CORPO_BOARD_URL,BLOB_READ_WRITE_TOKEN)
 
-The button creates a project on the Vercel account of the person who clicks it. Leave the database URL empty to store nothing. After you fork, point the clone URL at your fork if you want the project to track your copy.
+The button creates a project on the Vercel account of the person who clicks it. Set `CORPO_DATABASE_URL` if you want cards. A free Postgres string comes from https://neon.tech. Leave it empty to score and react without storing messages. `BLOB_READ_WRITE_TOKEN` is only for hosting your own board. After you fork, point the clone URL at your fork if you want the project to track your copy.
 
 From a checkout, without GitHub:
 

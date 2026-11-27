@@ -39,6 +39,7 @@ const PASSIVE: Array<{ re: RegExp; why: string; tactic: Tactic }> = [
   { re: /\b(is|are) being (looked into|reviewed|assessed|evaluated)\b/i, why: "Review is not a result.", tactic: "no_commitment" },
   { re: /\bwill be shared\b/i, why: "The fact exists and is being withheld.", tactic: "buried_news" },
   { re: /\bwas felt\b/i, why: "A feeling with no person attached.", tactic: "no_owner" },
+  { re: /\b(was|were) made\b/i, why: "Passive. Name who did it.", tactic: "no_owner" },
 ];
 
 const PADDING = /\b(just wanted to|hope this (email )?finds you|thanks for your patience|as you know|per my last|circling back|gentle reminder|friendly reminder|at the end of the day)\b/i;
@@ -83,6 +84,7 @@ export function evaluateHeuristic(text: string, options: { threshold?: number; c
   const date = DATE.test(trimmed);
   const owner = hasOwner(trimmed);
   const candour = BAD_NEWS.test(trimmed);
+  const passive = PASSIVE.some((item) => item.re.test(trimmed));
   const nominals = (trimmed.match(/\b\w+(tion|sion|ment|ness|ance|ence|ity)\b/gi) ?? []).length;
   const nominalRatio = words === 0 ? 0 : nominals / words;
   if (nominalRatio >= 0.18 && words >= 8) {
@@ -132,11 +134,14 @@ export function evaluateHeuristic(text: string, options: { threshold?: number; c
   if (owner && hedgeCount === 0) score -= 14;
   else if (owner && hedgeCount > 0) score -= 6;
   if (candour && (number || owner) && hedgeCount === 0 && owner) score -= 8;
+  if (!owner && passive) score += 22;
   score = clamp(Math.round(score), 0, 100);
 
-  const questions = directQuestions({ number, date, owner, context: options.context });
-  const hiding = hidingLine(trimmed, findings, { number, date, owner });
-  const rewrite = roughRewrite(trimmed, { number, date, owner });
+  const concreteAct = /\b(pause|failed|shipped|cut|decided|raised|hired|fired|launched|broke)\b/i.test(trimmed);
+  const askNumber = !number && score >= threshold && !(owner && date && hedgeCount === 0) && !(date && hedgeCount === 0 && concreteAct);
+  const questions = directQuestions({ number, date, owner, context: options.context, askNumber });
+  const hiding = hidingLine(trimmed, findings, { number, date, owner, askNumber });
+  const rewrite = roughRewrite(trimmed, { number, date, owner, askNumber });
   const dimensions = dimensionsFrom(score, { number, date, owner, candour, nominalRatio, deflection: Boolean(unanswered) });
   return finish(trimmed, score, threshold, "heuristic", mergeFindings(trimmed, dedupe(findings)), hiding, questions, rewrite, options.context, dimensions);
 }
@@ -181,16 +186,16 @@ function unansweredQuestion(text: string, context?: string): string | null {
   return null;
 }
 
-function directQuestions(facts: { number: boolean; date: boolean; owner: boolean; context?: string }): string[] {
+function directQuestions(facts: { number: boolean; date: boolean; owner: boolean; context?: string; askNumber: boolean }): string[] {
   const questions: string[] = [];
   if (!facts.owner) questions.push("Who does the next action?");
   if (!facts.date) questions.push("By when?");
-  if (!facts.number) questions.push("How much, or how many?");
+  if (facts.askNumber) questions.push("How much, or how many?");
   if (facts.context && /\bwhat (happened|broke|failed)\b/i.test(facts.context)) questions.push("What actually happened?");
   return questions.slice(0, 4);
 }
 
-function hidingLine(text: string, findings: Finding[], facts: { number: boolean; date: boolean; owner: boolean }): string {
+function hidingLine(text: string, findings: Finding[], facts: { number: boolean; date: boolean; owner: boolean; askNumber: boolean }): string {
   const quoted = new Map<Tactic, string[]>();
   for (const finding of findings) {
     if (finding.start === 0 && finding.end === text.length) continue;
@@ -201,7 +206,7 @@ function hidingLine(text: string, findings: Finding[], facts: { number: boolean;
     quoted.set(finding.tactic, list);
   }
   const parts = [...quoted.entries()].map(([tactic, quotes]) => `${tacticLabel(tactic)} (${quotes.map((quote) => `"${quote}"`).join(", ")})`);
-  const missing = [!facts.owner ? "the owner" : "", !facts.date ? "the date" : "", !facts.number ? "the number" : ""].filter(Boolean);
+  const missing = [!facts.owner ? "the owner" : "", !facts.date ? "the date" : "", facts.askNumber ? "the number" : ""].filter(Boolean);
   if (missing.length > 0) parts.push(`Missing ${missing.join(", ")}.`);
   if (parts.length === 0) {
     return facts.number && facts.owner ? "The message states a fact and an owner." : "A hedge is doing the work of a decision.";
@@ -209,19 +214,33 @@ function hidingLine(text: string, findings: Finding[], facts: { number: boolean;
   return parts.join(". ").replace(/\.\./g, ".");
 }
 
-function roughRewrite(text: string, facts: { number: boolean; date: boolean; owner: boolean }): string {
-  const clean = text.trim().replace(/\s+/g, " ");
-  if (facts.number && facts.date && facts.owner && !PADDING.test(clean) && !HEDGE_PATTERNS.some((hedge) => hedge.re.test(clean))) {
-    return clean;
+function roughRewrite(text: string, facts: { number: boolean; date: boolean; owner: boolean; askNumber: boolean }): string {
+  const original = text.trim().replace(/\s+/g, " ");
+  if (facts.number && facts.date && facts.owner && !PADDING.test(original) && !HEDGE_PATTERNS.some((hedge) => hedge.re.test(original)) && !PASSIVE.some((item) => item.re.test(original))) {
+    return original;
   }
-  const extras = [
-    !facts.owner && !facts.date ? "[owner] owns this by [date]." : "",
-    !facts.owner && facts.date ? "[owner] owns the next step." : "",
-    facts.owner && !facts.date ? "The date is [date]." : "",
-    !facts.number ? "The number is [number]." : "",
-  ].filter(Boolean);
-  const sentence = /[.!?]$/.test(clean) ? clean : `${clean}.`;
-  return [sentence, ...extras].join(" ");
+  let body = original;
+  body = body.replace(/\b(A|The) decision was made to\b/gi, "[owner] decided to");
+  body = body.replace(/\b(mistakes|errors) were made\b/gi, "[owner] made $1");
+  body = body.replace(/\bit was (decided|determined|agreed|felt)\b/gi, "[owner] $1");
+  body = body.replace(/\blessons were learned\b/gi, "[owner] named the change");
+  for (const hedge of HEDGE_PATTERNS) body = body.replace(hedge.re, " ");
+  body = body.replace(PADDING, " ");
+  body = body.replace(/\b(let's|let us)\b/gi, " ");
+  body = body.replace(/\s+/g, " ").replace(/\s+([,.!?])/g, "$1").trim();
+  let guard = 0;
+  while (guard < 6 && /^(and|so|to|we can|we will|we should)\b[, ]*/i.test(body)) {
+    body = body.replace(/^(and|so|to|we can|we will|we should)\b[, ]*/i, "").trim();
+    guard += 1;
+  }
+  if (!facts.owner && !/\[owner\]/i.test(body)) {
+    body = body ? `[owner] ${body.charAt(0).toLowerCase()}${body.slice(1)}` : "[owner] states the fact";
+  }
+  body = body.replace(/\s+/g, " ").trim();
+  if (body && !/[.!?]$/.test(body)) body += ".";
+  if (!facts.date && !/\[date\]/i.test(body)) body = `${body.replace(/[.!?]$/, "")} by [date].`;
+  if (facts.askNumber && !/\[number\]/i.test(body)) body = `${body} The number is [number].`;
+  return body.replace(/\s+/g, " ").trim();
 }
 
 function dimensionsFrom(

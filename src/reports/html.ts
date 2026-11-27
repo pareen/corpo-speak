@@ -12,6 +12,7 @@ export function renderHtml(report: Report): string {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Corpo speak report</title>
+<link rel="icon" href="/favicon.svg">
 <style>
   :root {
     --paper: #f4efe4;
@@ -43,6 +44,8 @@ export function renderHtml(report: Report): string {
     width: 12px;
     background: var(--flag);
   }
+  nav.report-nav { display: flex; gap: 16px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; margin-bottom: 22px; }
+  nav.report-nav a { color: var(--brass); text-decoration: none; }
   main {
     width: min(1080px, calc(100% - 48px));
     margin: 32px auto 64px;
@@ -262,6 +265,7 @@ export function renderHtml(report: Report): string {
 </head>
 <body>
 <main>
+  <nav class="report-nav"><a href="/">Home</a><a href="/board.html">Board</a><a href="/install.html">Install</a></nav>
   <h1>Who is actually <em>saying</em> something.</h1>
   <p class="dek">${escapeHtml(intro(report))}</p>
   <p class="meta">
@@ -276,10 +280,10 @@ export function renderHtml(report: Report): string {
   }
   <p class="colophon">
     A high score means the message avoids being specific, direct, or owned. The structural heuristic looks for a missing owner, date, and number, plus hedges and passive constructions. With <code>CORPO_LLM_API_KEY</code> the model judges the whole message and writes the direct version.
-    Emoji reactions stay off until a channel opts in. A person who opts out is deleted from storage and left out of this report.
+    Reactions are on in channels the bot has joined, unless an admin turns them off for that channel. Telegram opt-out deletes that person's stored messages and leaves them out of this report. Slack has no personal opt-out.
   </p>
+  <footer>Made by <a href="https://x.com/pareen" target="_blank" rel="noopener">@pareen</a></footer>
 </main>
-<footer>Made by <a href="https://x.com/pareenl" target="_blank" rel="noopener">@pareen</a></footer>
 </body>
 </html>
 `;
